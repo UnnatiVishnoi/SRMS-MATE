@@ -1,0 +1,50 @@
+{
+  "summary": "Phase 3 testing complete. Backend: 17/17 new tests PASS (users list, machine assigned_staff_name enrichment on list/detail/POST/PUT, GridFS-backed manuals with streaming + delete, chat {reply, sources[]} shape). Frontend: theme-toggle + dark mode + persistence, /scan nav, md-assigned Select of users, machine-detail assigned_staff_name display, chat backend integration all work. TWO frontend bugs found: (1) CRITICAL: AIChat.jsx drops sources[] from message state so chat-source-* chips never render (blocks pdf-preview-modal entirely); (2) MEDIUM: /scan Start-scanning gets React removeChild PAGEERR from html5-qrcode and leaves UI in a stuck state (neither qr-stop-btn nor qr-error appears).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/machines", "issue": "Response body does NOT include assigned_staff_name (fields are set only on GET/PUT). Minor inconsistency; not a functional blocker because UI does a fresh GET or PUT afterwards."},
+      {"endpoint": "POST /api/machines/{id}/manuals", "issue": "Still reads full upload into memory before enforcing the 15 MB cap (same as iter_4). Optional streaming/pre-check."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AIChat", "issue": "CRITICAL: send() sets `{ role: 'assistant', content: data.reply }` and drops data.sources — so the {sources && sources.length > 0} branch below never renders, meaning chat-source-{i}-{si} chips never appear. Fix: include sources in the state object. (AIChat.jsx line ~44).", "selector": "[data-testid^=\"chat-source-\"]", "priority": "HIGH"},
+      {"component": "ScanQR", "issue": "MEDIUM: Clicking 'Start scanning' in a headless-with-camera-permission environment throws a React `removeChild` PAGEERR from html5-qrcode. Neither qr-stop-btn nor qr-error state appears, so the UI is stuck showing 'Start scanning' after a failed init. Wrap failures (including inst.start throw) so setError() runs and setScanning(false) is called; also consider guarding cleanup in useEffect return with try/catch (already done for stop/clear, but the Html5Qrcode DOM injection can outlive React's tree).", "selector": "[data-testid=\"qr-start-btn\"]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Chat → PDF preview modal", "issue": "Because sources are dropped, clicking a source chip and opening pdf-preview-modal / pdf-preview-iframe cannot be exercised at all. Backend returns valid sources (verified via pytest); fix is one-line in AIChat.jsx.", "affected_selectors": ["[data-testid=\"pdf-preview-modal\"]", "[data-testid=\"pdf-preview-iframe\"]", "[data-testid^=\"chat-source-\"]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase3.py",
+    "/app/test_reports/pytest/phase3_results.xml"
+  ],
+  "action_items": [
+    "AIChat.jsx: change `setMessages((m) => [...m, { role: 'assistant', content: data.reply }])` to include `sources: data.sources || []` so source chips render.",
+    "ScanQR.jsx: guarantee `setScanning(false)` and populate `qr-error` when Html5Qrcode.start fails or when the internal media pipeline throws a DOM error; wrap `stop/clear` to gracefully handle nodes already removed by React.",
+    "Optional: return assigned_staff_name on POST /api/machines for consistency with GET and PUT.",
+    "Optional (still open from iter_2/iter_4): timedelta_months uses days=30*n so 'last 6 months' labels can drift/duplicate around 31-day months."
+  ],
+  "critical_code_review_comments": [
+    "AIChat.jsx send() drops API response fields — a defensive spread `...data` or explicit `sources: data.sources` would eliminate this whole class of bug.",
+    "ScanQR relies on the third-party library to inject/remove <video>/<canvas> inside a React-managed div. Two things worth tightening: (a) render the scanner into an unmanaged sibling that React never touches, or (b) key the container by scanning state to force full remount.",
+    "server.py POST /machines returns the created doc without the enrichment step used in GET/PUT — a small helper `_enrich_machine(doc)` would keep the four code paths consistent.",
+    "server.py stream_manual reads the entire GridFS blob into memory before returning FastResponse. For real 15 MB PDFs that's OK, but a StreamingResponse iterating over open_download_stream chunks would scale better.",
+    "AsyncIOMotorGridFSBucket is created at import time in server.py — good. Consider closing the bucket alongside client.close() on shutdown for cleanliness (minor)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_phase3.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (17/17 phase3 pytest, plus regression items all pass)",
+    "frontend": "6/7 flows OK — theme toggle + persistence, dark mode surface on dashboard/inventory/detail, nav-scan navigation, md-assigned dropdown with users, machine detail shows assigned name, chat reply arrives with (Source: ...) citation in text. 1 flow blocked: chat source chips + PDF preview modal (AIChat state bug). 1 flow flaky in headless: /scan Start button transitions."
+  },
+  "test_credentials": "Admin admin@srms-mate.ai/Admin@12345; Engineer engineer@srms-mate.ai/Engineer@123; Staff staff@srms-mate.ai/Staff@123",
+  "seed_data_creation": "Test uploaded and deleted three throwaway PDFs (TEST_phase3_stream.pdf, TEST_p3_gridfs.pdf, TEST_p3_sources.pdf) via backend tests. Also created/deleted two throwaway machines (TEST_ Phase3 Assigned, TEST_ Phase3 Reassign). No residual data. SRMS-1000 still has residual 'newman.pdf' manual and Riya Sharma assigned (from main-agent Phase 3 testing — matches agent_to_agent_context_note).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend Phase 3 fully green (17/17). The ONLY blocker for full frontend Phase 3 sign-off is the one-line AIChat.jsx sources drop bug. Once fixed, re-run: (a) login as admin, (b) open chat, (c) ask 'What does Error Code E204 mean?' (SRMS-1000 has newman.pdf uploaded), (d) verify [data-testid^='chat-source-'] renders at least one chip, (e) click the chip and verify [data-testid='pdf-preview-modal'] + [data-testid='pdf-preview-iframe'] appear with src including `#page=<n>`, (f) close via [data-testid='pdf-preview-close']. For QR: because headless has no real camera, best real-user validation is on-device — but the Start handler should at minimum populate [data-testid='qr-error'] or [data-testid='qr-stop-btn'] on click.",
+  "rca of the issue": "AIChat.jsx line ~44: after `const { data } = await api.post('/chat', ...)`, the code stores only `content: data.reply` into messages state. Consequently, the JSX conditional `{m.sources && m.sources.length > 0 && (...)}` at line ~113 is unreachable because m.sources is always undefined. Backend correctly returns `{reply, sources: [...]}` (verified: sources[0].filename == 'newman.pdf', sources[0].page == 1 for E204 query). One-line fix: `setMessages((m) => [...m, { role: 'assistant', content: data.reply, sources: data.sources || [] }])`."
+}
