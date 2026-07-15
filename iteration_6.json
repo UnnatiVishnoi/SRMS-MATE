@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 3 RETEST after 3 critical fixes: all pass. Backend 17/17 pytest PASS including the newly asserted POST /api/machines assigned_staff_name field. Frontend: (1) AIChat now emits chat-source-2-0 chip 'newman.pdf · p.1' under the E204 assistant reply, (2) clicking the chip opens pdf-preview-modal + pdf-preview-iframe with src ending in '/api/manuals/218c67ee.../file#page=1&toolbar=0&navpanes=0' and pdf-preview-close dismisses the modal, (3) /scan Start button transitions cleanly to qr-stop-btn (headless Chromium fake camera path) — UI is NOT stuck on 'Start scanning' anymore. Regressions (theme toggle html.dark class flip, chat structured sources contract, /scan navigation, POST/PUT machine enrichment) all green.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/machines/{id}/manuals", "issue": "Still reads full upload into memory before enforcing 15 MB cap (pre-existing, non-blocking)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase3.py",
+    "/app/test_reports/pytest/phase3_retest_results.xml"
+  ],
+  "action_items": [
+    "None for the 3 fixes under retest. All resolved. Optional carry-overs from prior iterations remain: (a) stream GridFS chunks in /manuals/{id}/file for scalability, (b) timedelta_months uses days=30*n in maintenance_trend which can drift over long spans."
+  ],
+  "critical_code_review_comments": [
+    "AIChat.jsx state merge is now correct (sources included). A defensive `...data` spread would eliminate the whole class of dropped-field bugs.",
+    "ScanQR.jsx nested try/catch around inst.start correctly resets scanning=false and surfaces qr-error. Consider ALSO keying the scanner region by `scanning` state so React fully remounts the div if html5-qrcode's DOM injections outlive the React tree — protects against removeChild races on rapid start/stop.",
+    "server.py enrichment logic is duplicated in 4 machine endpoints — a `_enrich_machine(doc)` helper would DRY it up. Now all 4 paths return assigned_staff_name consistently."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_phase3.py (strengthened POST /machines assertion to demand assigned_staff_name on response)"
+  ],
+  "success_rate": {
+    "backend": "100% (17/17 pytest incl. POST /machines assigned_staff_name)",
+    "frontend": "100% on the 3 retest items — chat sources render, pdf-preview modal + iframe open with correct #page= src and close, /scan transitions to qr-stop-btn (no stuck Start). Regressions: theme toggle OK, inventory nav OK, /api/users OK (implicit via md-assigned + backend test)."
+  },
+  "test_credentials": "Admin admin@srms-mate.ai/Admin@12345; Engineer engineer@srms-mate.ai/Engineer@123; Staff staff@srms-mate.ai/Staff@123",
+  "seed_data_creation": "test_phase3.py creates and deletes throwaway machines (TEST_ Phase3 Assigned/Reassign) and PDFs (TEST_phase3_stream.pdf, TEST_p3_gridfs.pdf, TEST_p3_sources.pdf). No residual data. SRMS-1000 continues to hold newman.pdf which is used by the chat E204 flow.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 3 fully green after the 3 fixes: AIChat state includes sources, ScanQR nested try/catch on inst.start, POST /machines returns assigned_staff_name. If future changes touch AIChat state shape, re-verify the chip render pattern chat-source-{i}-{si}. If ScanQR is refactored, re-verify both failure paths: (a) headless-no-camera should surface qr-error, (b) headless-with-camera should surface qr-stop-btn — either is acceptable, but the UI must never stay on qr-start-btn after a start() attempt.",
+  "rca of the issue": "Prior iteration bugs (AIChat sources dropped, /scan stuck on Start, POST /machines missing assigned_staff_name) are all verified fixed by inspection AND runtime: (1) AIChat.jsx line 44 now passes `sources: data.sources || []`; the chip [data-testid=chat-source-2-0] renders correctly. (2) ScanQR.jsx wraps inst.start in a nested try/catch that resets scanning=false and populates qr-error on failure; in headless with fake camera the start succeeds and qr-stop-btn appears. (3) server.py create_machine now runs the same user-lookup enrichment as GET/PUT (lines 245-252) — pytest asserts POST response contains assigned_staff_name equal to the user's name."
+}

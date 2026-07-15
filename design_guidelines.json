@@ -1,0 +1,98 @@
+{
+  "theme": "light",
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "IBM Plex Sans",
+    "strategy": "High legibility, professional clinical aesthetic. Manrope provides clean, authoritative headings, while IBM Plex Sans excels at data-dense readability in tables and charts.",
+    "hierarchy": {
+      "h1": "text-4xl font-extrabold tracking-tight",
+      "h2": "text-2xl font-bold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "body": "text-sm leading-relaxed",
+      "labels": "text-xs font-semibold uppercase tracking-[0.1em]"
+    }
+  },
+  "colors": {
+    "strategy": "Clinical & Trustworthy. Color is used strictly for meaning (Three-Second Rule) and hierarchy, avoiding unnecessary decoration.",
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "primary": "#0369A1",
+    "secondary": "#0D9488",
+    "status": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "muted": "#94A3B8"
+    },
+    "borders": "#E2E8F0"
+  },
+  "surfaces_and_materials": {
+    "cards": "Solid flat #FFFFFF, border border-slate-200, shadow-sm, rounded-xl. (Medical constraint: No glass on data surfaces to prevent visual refraction)",
+    "floating_elements": "Optical Clarity Glassmorphism: bg-white/85 backdrop-blur-xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.08)]. Use for Top Navbar and AI Chatbot.",
+    "sidebar": "Deep Medical Slate: bg-slate-900 text-slate-300. Active items: bg-slate-800 text-white border-l-4 border-sky-500."
+  },
+  "layout_and_grids": {
+    "dashboard_kpi": "Bento-style tight grid: grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4. Every pixel utilized.",
+    "main_content": "p-6 lg:p-8 space-y-6",
+    "cards_padding": "p-5 or p-6 for comfortable breathing room around data."
+  },
+  "components": {
+    "buttons": "Pill-shaped or rounded-lg. Primary uses #0369A1. Strong hover states (e.g., hover:bg-sky-800 hover:shadow-md transition-all duration-200).",
+    "badges": "Semantic colors (Green for Available, Red for Out of Service, Amber for Maintenance). px-2.5 py-0.5 rounded-full text-xs font-medium.",
+    "tables": "High density, clean borders. border-b border-slate-100 on rows, hover:bg-slate-50. Use IBM Plex Sans.",
+    "ai_chatbot": "Floating action button (bottom-right) expanding into a sleek chat panel using Glassmorphism. Avatar: Medical cross or subtle robot icon.",
+    "charts": "Recharts. Clean tooltips, subtle grid lines (strokeDasharray='3 3'), semantic colors matching the metrics."
+  },
+  "motion_and_interaction": {
+    "hover_states": "Cards lift slightly (-translate-y-0.5) with elevated shadow. Buttons darken and scale slightly (scale-95 on active).",
+    "page_transitions": "Subtle fade-in and slide-up (framer-motion).",
+    "loading": "Skeleton loaders matching the shape of KPI cards and table rows, pulsating gently."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.pexels.com/photos/11288795/pexels-photo-11288795.jpeg",
+      "category": "Auth Background",
+      "description": "Modern, symmetrical hospital corridor. Great for the login page split-screen background."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1516549655169-df83a0774514?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxob3NwaXRhbCUyMG1lZGljYWwlMjBlcXVpcG1lbnR8ZW58MHx8fHwxNzg0MTM2MzU1fDA&ixlib=rb-4.1.0&q=85",
+      "category": "Machine Profile Default Image",
+      "description": "Clean white medical equipment photo to use as a placeholder for machine detail pages."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1666886573264-38075cc56104?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxoZWFsdGhjYXJlJTIwcHJvZmVzc2lvbmFsJTIwdXNpbmclMjB0YWJsZXR8ZW58MHx8fHwxNzg0MTM2MzU1fDA&ixlib=rb-4.1.0&q=85",
+      "category": "Dashboard Empty State / Banner",
+      "description": "Healthcare professional using a device, good for a 'Welcome back' dashboard banner or empty state illustration."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Build a 2-column Auth page. Left: clean login form with role selector (Admin, Bio-Engineer, Staff). Right: Auth Background image with a slight dark/blue overlay.",
+    "Implement the main Dashboard layout with a dark sidebar (Slate-900) and a floating glassmorphism top navbar.",
+    "Build 6 KPI Cards at the top (Total, Available, Maintenance, Repair, Out of Service, Upcoming). Use Phosphor icons.",
+    "Integrate Recharts: 'Machines by Department' (Bar/Pie) and 'Maintenance Trends' (Line).",
+    "Create a Data Table for 'Machine Inventory'. Include columns for ID, Name, Department, Status (colored badges), and Next Maintenance.",
+    "Implement an interactive sliding panel or modal for 'Machine Profile' containing details, health score, and a QR code placeholder.",
+    "Build the 'Floating AI Assistant' in the bottom right. It must be accessible on all authenticated pages. Make it look distinct using the Glassmorphism surface rules.",
+    "Ensure the UI uses 'Manrope' for headings and 'IBM Plex Sans' for data density.",
+    "Install and use `lucide-react` or `@phosphor-icons/react` for crisp clinical iconography."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Make creative, distinctive frontends that surprise and delight.",
+    "Do not use dark colors as gradients. Keep surfaces flat or use subtle optical glass.",
+    "Don't make generic centered layouts. Use grid-based bento layouts and optical alignment.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT apply universal transition (transition: all). Add transitions for specific interactive elements only.",
+    "You MUST NOT center align the app container in global CSS.",
+    "Always use modern button styles (pill-shaped or rounded-lg) with interaction animations.",
+    "NEVER use AI assistant Emoji characters (like 🤖🧠💭) for icons. Use proper SVG icon libraries.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use generous spacing (2-3x normal) where appropriate, except in dense data tables.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid='login-submit-button').",
+    "Use `sonner` for toast notifications."
+  ]
+}

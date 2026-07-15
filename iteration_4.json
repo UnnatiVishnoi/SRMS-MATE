@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 2b RETEST — all 3 critical regression fixes verified end-to-end (backend + UI). Backend pytest suite is 23/23 passing (was 22/23). Manual RAG chat now returns a coherent answer with proper source citation. Machine Detail page loads cleanly (no more React 'destroy is not a function' crash) and Edit/Delete/Manual Upload/RAG citation flows are all exercised successfully from the UI.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/machines/{id}/manuals", "issue": "Server reads the full upload into memory before enforcing the 15 MB cap (still returns 400, but bandwidth/RAM already consumed). Optional: pre-check Content-Length or stream to spooled temp file."},
+      {"endpoint": "GET /api/dashboard/stats", "issue": "timedelta_months uses days=30*n so 'last 6 months' labels can drift/duplicate around 31-day months (previously flagged in iter_2 — still present)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase2b.py",
+    "/app/test_reports/pytest/phase2b_results.xml"
+  ],
+  "action_items": [
+    "Nothing blocking — all Phase 2b RETEST items pass.",
+    "Optional: address the two minor items above (upload size streaming pre-check, dashboard trend month math).",
+    "Optional cleanup: seeded 12 machines still show 1 with `location='ICU-RETEST-42'` on SRMS-1000 (Philips IntelliVue MX800) from the Edit-flow verification — safe to leave or revert."
+  ],
+  "critical_code_review_comments": [
+    "server.py:610 (`(m.get('next_maintenance_date') or '-')[:10]`) — fix is correct and defensive. Consider auditing all similar `.get(k, default)[:n]` chains elsewhere for the same None-vs-missing pitfall (dashboard/report code paths look clean).",
+    "server.py reports endpoints now wrap `build_report(...)` in try/except ValueError -> HTTPException(400) — good. Suggest also validating the `fmt` param via a Literal type in the FastAPI path to catch this at the schema layer.",
+    "ManualUpload.jsx `useEffect(() => { load(); }, [machineId])` — fix is correct. Add an eslint rule (`react-hooks/exhaustive-deps` + custom `no-promise-return-in-effect`) to prevent regressions.",
+    "Reports.jsx download button testids are `dl-{slug}-{fmt}` (e.g. dl-inventory-csv). Documenting this so future tests use the exact pattern instead of `dl-{fmt}`.",
+    "server.py:490 still reads full file to memory before size check — see minor issue."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (23/23 pytest)", "frontend": "100% of retest items exercised: Machine Detail load, Edit persist, Manual Upload, Manual Delete, RAG chat with citation, Add + Delete throwaway machine, Reports page renders 3 cards, Alerts bell + grouped panel"},
+  "test_credentials": "Admin admin@srms-mate.ai/Admin@12345; Engineer engineer@srms-mate.ai/Engineer@123; Staff staff@srms-mate.ai/Staff@123",
+  "seed_data_creation": "Test flow uploaded then removed 'retest_manual_e204.pdf'. Also created and deleted throwaway 'DeleteMe Alpha' machine. One residual: SRMS-1000 location was edited from 'ICU-Bed 04' to 'ICU-RETEST-42' during the Edit verification and NOT reverted.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Both prior critical bugs (chat 500 on null next_maintenance_date; ManualUpload useEffect promise-return causing React crash) are fully fixed. Phase 2b backend suite (/app/backend/tests/test_phase2b.py) is 23/23 green. Reports Excel button uses text 'Excel' (not 'XLSX') and testids follow pattern `dl-{slug}-{fmt}` (e.g. dl-maintenance-pdf). Chat FAB is the last `button.fixed` at bottom-right and accepts a plain `<input placeholder='Ask about a machine...'>` (not a textarea). Machine Dialog submit uses data-testid='md-submit' with text 'Add machine' or 'Save changes'. Location field must be located via label proximity — there is no dedicated data-testid on the location input.",
+  "rca of the issue": "N/A — all issues from iteration_3 are resolved. Independent verification: (a) created a machine via POST /api/machines with only required fields (next_maintenance_date came back null) then POST /api/chat returned 200 with a coherent inventory-aware reply; (b) navigated to /machines/:id with an uploaded manual list rendering — no console PAGEERR was captured across the entire flow; (c) GET /api/reports/inventory.docx now returns 400 with JSON `{\"detail\":\"Unsupported format\"}` instead of 500."
+}
