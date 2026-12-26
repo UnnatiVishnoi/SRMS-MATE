@@ -1,0 +1,58 @@
+cheat_sheet.txt
+backend/createFiles.sh
+
+# Node modules
+node_modules/
+
+# Fichiers binaire 
+**/__pycache__/*
+
+# Les migrations sont désormais versionnées (ne pas ignorer)
+# backend/*/migrations/0*.py
+
+# Fichier de stockage des images et des différents types de fichiers complémentaires 
+backend/media/*/*
+!backend/media/cron_logs/cron.log
+
+# Variables d'environnement
+*.env*
+!.env.*.example
+
+# Suppression du venv backend
+backend/venv/
+backend/.venv/
+
+venv/
+.venv/
+
+# Fichiers d'IDE
+*/.idea
+
+# distribution
+frontend/dist/*
+
+# Fichiers de configuration de Visual Studio Code
+.vscode/
+
+# Configuration locale Claude Code (outils, permissions machine)
+.claude/
+
+# Coverage / Fichiers de log de test
+frontend/coverage/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Coverage and test artifacts
+.coverage
+**/.coverage
+coverage/
+**/coverage/
+
+# Local databases
+*.sqlite3
+*.db
+
+# Runtime logs
+backend/media/cron_logs/cron.log
