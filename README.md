@@ -1,218 +1,276 @@
-# GIMAO - Gestion Informatisée de la Maintenance Assistée par Ordinateur
+# Smart Hospital Management System
 
-GIMAO est une application web de GMAO (Gestion de la Maintenance Assistée par Ordinateur) conçue pour centraliser et simplifier la gestion des interventions techniques au sein d'une organisation.
+A comprehensive web-based **Hospital Equipment & Maintenance Management System** designed to streamline technical maintenance operations, equipment monitoring, work orders, inventory management, and maintenance workflows within healthcare organizations.
 
-Le système couvre l'ensemble du cycle de maintenance :
-- les **opérateurs** signalent les pannes via des Demandes d'Intervention (DI) ;
-- le **responsable GMAO** analyse les DI, crée les Bons de Travail (BT) et les affecte aux techniciens ;
-- les **techniciens** consultent, renseignent et clôturent leurs interventions ;
-- le **magasinier** gère les stocks de consommables et les approvisionnements.
+The platform centralizes the complete maintenance lifecycle — from reporting equipment failures to assigning technicians, tracking repairs, managing spare parts, and monitoring maintenance activities.
 
----
+## Key Highlights
 
-## Sommaire
-
-- [Installation rapide](#installation-rapide)
-- [Fonctionnalités](#fonctionnalités)
-- [Architecture technique](#architecture-technique)
-- [Prérequis](#prérequis)
-- [Installation en développement](#installation-en-développement)
-- [Déploiement en production](#déploiement-en-production)
-- [Variables d'environnement](#variables-denvironnement)
-- [Structure du projet](#structure-du-projet)
-- [Commandes de gestion](#commandes-de-gestion)
-- [Tests](#tests)
-- [API](#api)
-- [Contribuer](#contribuer)
+- **Maintenance Requests:** Report equipment failures and submit maintenance requests with optional photos.
+- **Work Order Management:** Review requests, generate work orders, and assign technicians.
+- **Equipment Management:** Maintain equipment records, locations, operational statuses, and maintenance histories.
+- **Inventory Management:** Track consumables, stock movements, purchases, and minimum-stock alerts.
+- **Role-Based Access Control:** Manage permissions for operators, technicians, storekeepers, and maintenance managers.
+- **Maintenance Scheduling:** Visualize planned interventions through a calendar and timeline.
+- **Reports & Analytics:** Export equipment, maintenance, and inventory data to Excel.
+- **Automated Tasks:** Run scheduled maintenance updates and token cleanup.
 
 ---
 
-## Installation rapide
+## Table of Contents
 
-Pour installer l'application sans passer par les commandes Docker manuelles, un script d'installation automatisé est fourni à la racine du projet.
-
-### 1. Prérequis
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop) installé et lancé (attendre que l'icône de la baleine soit stable).
-
-### 2. Installation
-
-1. Récupérer le projet (clone Git ou téléchargement du dossier).
-2. Ouvrir le dossier du projet.
-3. Double-cliquer sur **`install.bat`**.
-4. Attendre la fin du script : l'application s'ouvre automatiquement dans le navigateur sur `http://localhost`.
-
-Un seul compte est créé automatiquement, avec le rôle Responsable GMAO :
-- Identifiant : `responsable`
-- Aucun mot de passe par défaut : il est défini à la première connexion.
-
-Aucune donnée n'est préchargée. Un jeu de données de démonstration peut être chargé depuis l'application (bouton dédié sur le tableau de bord, réservé au Responsable GMAO), voir [Commandes de gestion](#commandes-de-gestion).
-
-### 3. Mettre à jour l'application
-
-Une fois installée, pour récupérer une nouvelle version : double-cliquer sur **`update.bat`**, à la racine du projet. Les données existantes sont conservées.
-
-### Aller plus loin
-
-Le script `install.bat` s'appuie sur Docker Compose et les images publiées sur Docker Hub. Pour comprendre en détail ce qu'il fait, l'adapter, ou pour un déploiement manuel (variables d'environnement, initialisation des données, gestion des conteneurs), voir la section [Déploiement en production](#déploiement-en-production).
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Installation](#installation)
+- [Development Setup](#development-setup)
+- [Production Deployment](#production-deployment)
+- [Environment Variables](#environment-variables)
+- [Project Structure](#project-structure)
+- [API Documentation](#api-documentation)
+- [Testing](#testing)
+- [Management Commands](#management-commands)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## Fonctionnalités
+## Features
 
-### Cycle de maintenance
+### 1. Maintenance Request & Work Order Management
 
-- Création de Demandes d'Intervention (DI) par les opérateurs avec description de la panne et photo optionnelle.
-- Validation ou refus des DI par le responsable.
-- Génération de Bons de Travail (BT) à partir des DI validées.
-- Affectation d'un ou plusieurs techniciens à un BT.
-- Suivi des statuts : `assigné` → `en cours` → `terminé` → `clos`.
-- Timeline calendaire des interventions planifiées.
+- Create maintenance requests with descriptions and optional images.
+- Review, approve, or reject submitted requests.
+- Generate work orders from approved requests.
+- Assign one or multiple technicians to work orders.
+- Track intervention statuses:
+  - Assigned
+  - In Progress
+  - Completed
+  - Closed
+- Schedule and visualize maintenance interventions through a calendar timeline.
 
-### Gestion des équipements
+### 2. Equipment Management
 
-- Catalogue d'équipements avec modèle, fabricant, localisation (site / bâtiment / salle).
-- Statuts d'équipement (en service, en panne, en maintenance, hors service).
-- Compteurs de maintenance (heures, kilomètres, cycles) avec seuils d'alerte.
-- Historique des pannes et des interventions par équipement.
+- Maintain a centralized equipment catalogue.
+- Store equipment models, manufacturers, and locations.
+- Track equipment status:
+  - Operational
+  - Out of Order
+  - Under Maintenance
+  - Decommissioned
+- Monitor maintenance counters, including hours, kilometres, and cycles.
+- Configure maintenance thresholds and alerts.
+- Access equipment failure and maintenance history.
 
-### Stocks et approvisionnements
+### 3. Inventory & Stock Management
 
-- Gestion des consommables par magasin.
-- Enregistrement des achats avec distribution par magasin.
-- Suivi des entrées/sorties de stock à chaque BT.
-- Alertes de seuil minimal de stock.
+- Manage consumables across multiple stores.
+- Record purchases and distribute supplies between stores.
+- Track stock movements associated with work orders.
+- Monitor stock entries and withdrawals.
+- Generate alerts when inventory reaches minimum thresholds.
 
-### Gestion des utilisateurs
+### 4. User & Permission Management
 
-- Rôles : `Opérateur prod`, `Technicien prod`, `Technicien maintenance`, `Magasinier`, `Responsable GMAO`.
-- Gestion des permissions par module et par action (lecture, écriture, suppression).
-- Journalisation des actions (table, type d'opération, utilisateur, champs modifiés, date).
+The application supports the following roles:
 
-### Exports et rapports
+| Role | Responsibility |
+|---|---|
+| Production Operator | Submit maintenance requests |
+| Production Technician | Handle assigned production-related interventions |
+| Maintenance Technician | Perform maintenance interventions |
+| Storekeeper | Manage consumables and inventory |
+| Maintenance Manager | Manage requests, work orders, users, and operations |
 
-- Export des données (équipements, interventions, stocks) au format Excel.
-- Swagger UI disponible à `/api/swagger/` pour explorer l'API.
+Additional capabilities:
+
+- Module-level and action-level permissions.
+- Read, write, and delete access controls.
+- Activity logging with user, operation type, modified fields, and timestamps.
+
+### 5. Reports & Data Export
+
+- Export equipment records to Excel.
+- Export maintenance and intervention data.
+- Export inventory information.
+- Explore API endpoints through interactive Swagger documentation.
+
+### 6. Automated Maintenance Tasks
+
+Scheduled background tasks include:
+
+| Task | Purpose |
+|---|---|
+| `update_bt_status` | Automatically update work order statuses |
+| `update_counter` | Update equipment maintenance counters |
+| `update_calendar_counters` | Refresh upcoming maintenance dates |
+| `delete_useless_tokens` | Clean up expired authentication tokens |
 
 ---
 
-## Architecture technique
+## Technology Stack
 
-| Couche | Technologie | Version |
-|--------|-------------|---------|
-| Backend | Python + Django + Django REST Framework | Python 3.9, Django 4.2 |
-| Base de données | MariaDB | 10.6 |
-| Frontend | Vue.js + Vuetify | Vue 3, Vuetify 3 |
-| Serveur web | Nginx | alpine |
-| Conteneurisation | Docker + Docker Compose | - |
-| Authentification | Token personnalisé (middleware `ApiTokenMiddleware`) | - |
+| Layer | Technology |
+|---|---|
+| Backend | Python, Django, Django REST Framework |
+| Frontend | Vue.js 3, Vuetify 3 |
+| Database | MariaDB 10.6 |
+| Web Server | Nginx |
+| Containerization | Docker, Docker Compose |
+| Authentication | Custom Token Authentication |
+| API Documentation | Swagger UI, ReDoc |
+| Backend Testing | Pytest |
+| Frontend Testing | Vitest |
+| State Management | Vuex |
+| Routing | Vue Router |
+| Charts | Vue3 ApexCharts |
+| Calendar | Vue Cal |
 
-### Composants frontend notables
+### Architecture
 
-- `vue-cal` : calendrier/timeline des interventions
-- `vue3-apexcharts` : graphiques et indicateurs du tableau de bord
-- `vuex` : état global (utilisateur connecté, permissions)
-- `vue-router` : navigation SPA
+The application follows a frontend-backend architecture:
 
-### Tâches planifiées (cron)
-
-- `update_bt_status` : mise à jour automatique des statuts de BT (midi et minuit)
-- `update_counter` : mise à jour des compteurs d'équipements (3h00)
-- `update_calendar_counters` : actualisation des dates de prochaine maintenance (minuit)
-- `delete_useless_tokens` : nettoyage des tokens expirés (minuit)
+- **Frontend:** Vue.js single-page application.
+- **Backend:** Django REST Framework providing REST APIs and business logic.
+- **Database:** MariaDB for persistent application data.
+- **Nginx:** Reverse proxy and web server.
+- **Docker:** Containerized application services.
 
 ---
 
-## Prérequis
+## Installation
 
-### Pour le développement
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Docker Compose
+- Git
+
+### Quick Installation (Windows)
+
+An automated installation script is provided in the project root.
+
+1. Clone or download the repository.
+2. Open the project directory.
+3. Make sure Docker Desktop is running.
+4. Double-click `install.bat`.
+5. Wait for the installation to finish.
+
+The application should open automatically in your browser at:
+
+`http://localhost`
+
+A default maintenance manager account is created:
+
+| Field | Value |
+|---|---|
+| Username | `responsable` |
+| Password | Set during first login |
+
+No demonstration data is preloaded. A demonstration dataset can optionally be loaded through the application by an authorized maintenance manager.
+
+### Updating the Application
+
+To update an existing installation, run:
+
+`update.bat`
+
+Existing application data is preserved by the update process as documented by the project.
+
+---
+
+## Development Setup
+
+### Prerequisites
 
 - Python 3.9+
 - Node.js 18+
-- Docker et Docker Compose (pour lancer MariaDB localement)
-- `mysqlclient` requiert `libmysqlclient-dev` sur Linux ou les Microsoft C++ Build Tools sur Windows
+- Docker and Docker Compose
+- MySQL/MariaDB development libraries for `mysqlclient` where required
 
-### Pour la production
-
-- Docker et Docker Compose
-- Un fichier `.env.prod` à la racine du projet (voir [Variables d'environnement](#variables-denvironnement))
-
----
-
-## Installation en développement
-
-### 1. Cloner le dépôt
+### 1. Clone the Repository
 
 ```bash
-git clone <url-du-depot>
-cd GIMAO
+git clone https://github.com/UnnatiVishnoi/SRMS-MATE.git
+cd SRMS-MATE
 ```
 
-### 2. Lancer l'environnement complet avec Docker
+### 2. Start the Development Environment
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
 ```
 
-Services disponibles :
-- Frontend : `http://localhost:8081`
-- Backend (API) : `http://localhost:8000`
-- phpMyAdmin : `http://localhost:8080`
-- Locust (tests de charge) : `http://localhost:8089`
+### 3. Access the Services
 
-### 3. Développement sans Docker
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:8081 |
+| Backend API | http://localhost:8000 |
+| phpMyAdmin | http://localhost:8080 |
+| Locust | http://localhost:8089 |
 
-#### Backend
+### 4. Run Without Docker
+
+**Backend**
 
 ```bash
 cd backend
+
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py init_data       # Crée les rôles et permissions de base
+python manage.py init_data
 python manage.py runserver
 ```
 
-#### Frontend
+**Frontend**
 
 ```bash
 cd frontend
+
 npm install
 npm run serve
 ```
 
-Le frontend est configuré pour proxyfier les requêtes `/api` vers `http://localhost:8000` (via `vue.config.js`).
+The frontend development configuration proxies `/api` requests to the Django backend at `http://localhost:8000`.
 
 ---
 
-## Déploiement en production
+## Production Deployment
 
-### 1. Préparer le fichier d'environnement
+### 1. Configure Environment Variables
 
-Copier et adapter le fichier d'exemple :
+Create the production environment file using the provided example:
 
 ```bash
-cp .env.prod.example .env.prod   # si un exemple est fourni
-# ou créer .env.prod manuellement (voir section Variables d'environnement)
+cp .env.prod.example .env.prod
 ```
 
-Sous Windows, copier également le fichier pour la substitution Docker Compose :
+Update the values according to your environment.
+
+For Windows PowerShell, create the Compose substitution file if required:
 
 ```powershell
 Copy-Item .env.prod .env
 ```
 
-### 2. Construire et démarrer les conteneurs
+### 2. Build and Start the Application
 
 ```bash
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-L'application est accessible sur `http://localhost`.
-phpMyAdmin est disponible sur `http://localhost:8080`.
+The application should be available at:
 
-### 3. Initialiser les données (premier lancement uniquement)
+- Application: `http://localhost`
+- phpMyAdmin: `http://localhost:8080`
 
-Si la base de données est vide, les migrations et l'initialisation sont exécutées automatiquement au démarrage du conteneur backend. En cas d'erreur de migration, exécuter dans l'ordre :
+### 3. Initialize the Database
+
+Migrations and initial data setup are configured to run automatically during backend startup.
+
+If manual initialization is required, use:
 
 ```bash
 docker exec -it gimao-prod-backend-1 python manage.py migrate tasks --fake
@@ -220,140 +278,190 @@ docker exec -it gimao-prod-backend-1 python manage.py migrate
 docker exec -it gimao-prod-backend-1 python manage.py init_data
 ```
 
-### 4. Charger les données de démonstration (optionnel)
+### 4. Load Demonstration Data (Optional)
 
 ```bash
 docker exec -it gimao-prod-backend-1 python manage.py seed_tp_data
 ```
 
-Cette commande purge les données utilisateur existantes et recharge un jeu de données complet (utilisateurs, équipements, interventions, stocks).
+**Warning:** This command purges existing user data before loading the demonstration dataset. Do not run it on a production database containing data you need to preserve.
 
-### Persistance des données
+### Data Persistence
 
-Les données de la base sont stockées dans le volume Docker `db_data`. Elles survivent à `docker compose down` et sont restaurées au prochain `docker compose up`. Pour supprimer définitivement les données :
+Application database data is stored in the Docker volume `db_data`.
+
+To stop the containers without deleting persistent data:
+
+```bash
+docker compose -f docker-compose.prod.yml down
+```
+
+To remove containers and persistent volumes:
 
 ```bash
 docker compose -f docker-compose.prod.yml down -v
 ```
 
+**Warning:** Removing volumes permanently deletes the database data stored in them.
+
 ---
 
-## Variables d'environnement
+## Environment Variables
 
-Créer un fichier `.env.prod` à la racine du projet. Ce fichier ne doit **jamais être versionné** (il est dans `.gitignore`).
+Create `.env.prod` in the project root.
+
+Never commit real environment files, passwords, or secret keys to Git.
 
 | Variable | Description |
-|----------|-------------|
-| `SECRET_KEY` | Clé secrète Django. Générer avec `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"` |
-| `MYSQL_DATABASE` | Nom de la base de données |
-| `MYSQL_USER` | Utilisateur MariaDB |
-| `MYSQL_PASSWORD` | Mot de passe de l'utilisateur MariaDB |
-| `MYSQL_ROOT_PASSWORD` | Mot de passe root MariaDB |
-| `DJANGO_SUPERUSER_USERNAME` | Nom du compte Django Admin créé automatiquement au démarrage |
-| `DJANGO_SUPERUSER_PASSWORD` | Mot de passe du compte Django Admin |
-| `DJANGO_SUPERUSER_EMAIL` | Email du compte Django Admin |
+|---|---|
+| `SECRET_KEY` | Django secret key |
+| `MYSQL_DATABASE` | Database name |
+| `MYSQL_USER` | MariaDB username |
+| `MYSQL_PASSWORD` | MariaDB user password |
+| `MYSQL_ROOT_PASSWORD` | MariaDB root password |
+| `DJANGO_SUPERUSER_USERNAME` | Initial administrator username |
+| `DJANGO_SUPERUSER_PASSWORD` | Initial administrator password |
+| `DJANGO_SUPERUSER_EMAIL` | Initial administrator email |
 
-Les variables `DB_HOST` et `DB_PORT` sont injectées directement par `docker-compose.prod.yml` (valeurs `db` et `3306`) et n'ont pas besoin d'être dans `.env.prod`.
+Generate a Django secret key using:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+The database host and port are configured through `docker-compose.prod.yml`:
+
+- `DB_HOST`: `db`
+- `DB_PORT`: `3306`
 
 ---
 
-## Structure du projet
+## Project Structure
 
-```
-GIMAO/
-├── backend/                    # Application Django
-│   ├── donnees/                # Données de référence (fabricants, fournisseurs, localisations)
-│   ├── equipement/             # Équipements, compteurs, statuts, pannes
-│   ├── exportData/             # Exports Excel
-│   ├── gimao/                  # Configuration Django (settings, urls, middleware)
-│   ├── maintenance/            # Demandes d'intervention (DI) et Bons de Travail (BT)
-│   ├── security/               # Tokens d'authentification, logs d'activité
-│   ├── stock/                  # Consommables, magasins, fournitures
-│   ├── tasks/                  # Tâches planifiées (cron jobs)
-│   │   └── management/commands/
-│   │       ├── init_data.py    # Initialisation des rôles et permissions
-│   │       └── seed_tp_data.py # Chargement d'un jeu de données de démonstration
-│   ├── tests/                  # Tests unitaires et d'intégration (pytest)
-│   ├── utilisateur/            # Modèle utilisateur, rôles, permissions, middleware
+```text
+SRMS-MATE/
+│
+├── backend/
+│   ├── donnees/              # Reference data
+│   ├── equipement/           # Equipment management
+│   ├── exportData/           # Excel exports
+│   ├── gimao/                # Django configuration
+│   ├── maintenance/          # Maintenance requests and work orders
+│   ├── security/             # Authentication and activity logs
+│   ├── stock/                # Inventory management
+│   ├── tasks/                # Scheduled background tasks
+│   ├── tests/                # Backend tests
+│   ├── utilisateur/          # Users, roles, permissions
 │   ├── Dockerfile.dev
 │   ├── Dockerfile.prod
 │   └── requirements.txt
 │
-├── frontend/                   # Application Vue.js
+├── frontend/
 │   └── src/
-│       ├── assets/             # Images, polices
-│       ├── components/         # Composants réutilisables (formulaires, tableaux, etc.)
-│       │   ├── common/         # BaseForm, FormField, FormSelect, DataTable…
-│       │   └── Forms/          # Formulaires métier (équipements, BT, DI, stocks…)
-│       ├── composables/        # Logique réutilisable (useApi, usePermissions…)
-│       ├── store/              # Vuex (état global : utilisateur, permissions)
-│       ├── router/             # Routes de l'application
-│       ├── utils/              # Constantes, helpers
-│       └── views/              # Pages de l'application
-│           ├── Auth/           # Connexion
-│           ├── Calendar/       # Timeline des interventions
-│           ├── Dashboard/      # Tableau de bord
-│           ├── DataManagement/ # Gestion des données de référence
-│           ├── Equipments/     # Gestion des équipements
-│           ├── Failures/       # Pannes
-│           ├── Interventions/  # DI et BT
-│           ├── Notices/        # Notices techniques
-│           ├── Stocks/         # Stocks et approvisionnements
-│           └── Users/          # Gestion des utilisateurs et permissions
+│       ├── assets/
+│       ├── components/
+│       ├── composables/
+│       ├── store/
+│       ├── router/
+│       ├── utils/
+│       └── views/
 │
 ├── nginx/
-│   └── nginx.conf              # Configuration du reverse proxy
+│   └── nginx.conf
 │
-├── docker-compose.dev.yml      # Environnement de développement
-└── docker-compose.prod.yml     # Environnement de production
-```
-
-### Architecture backend (Django apps)
-
-Chaque application Django suit la structure standard DRF :
-
-```
-<app>/
-├── models.py           # Modèles de données
-├── api/
-│   ├── serializers.py  # Sérialisation DRF
-│   ├── viewsets.py     # Vues API (CRUD)
-│   └── urls.py         # Routes de l'app
-└── migrations/         # Migrations de base de données
+├── docker-compose.dev.yml
+├── docker-compose.prod.yml
+├── .env.prod.example
+└── README.md
 ```
 
 ---
 
-## Commandes de gestion
+## API Documentation
 
-### `init_data`
+The REST API is documented using `drf-yasg`.
 
-Crée les rôles (`Opérateur prod`, `Technicien prod`, `Technicien maintenance`, `Magasinier`, `Responsable GMAO`), les modules et les permissions associées. Idempotente : peut être relancée sans risque.
+When the application is running, the following endpoints are available:
+
+| Documentation | Endpoint |
+|---|---|
+| Swagger UI | `/api/swagger/` |
+| ReDoc | `/api/redoc/` |
+| JSON Schema | `/api/swagger.json` |
+
+### Authentication
+
+API requests, except login, require an authentication token.
+
+Include the token in the HTTP request header:
+
+```http
+Authorization: Token <your-token>
+```
+
+Obtain a token using:
+
+```http
+POST /api/auth/login/
+```
+
+### Main API Resources
+
+| Resource | Endpoint |
+|---|---|
+| Authentication | `/api/auth/` |
+| Users | `/api/utilisateurs/` |
+| Equipment | `/api/equipements/` |
+| Maintenance Requests | `/api/demandes/` |
+| Work Orders | `/api/bons-de-travail/` |
+| Consumables | `/api/consommables/` |
+| Manufacturers | `/api/fabricants/` |
+| Suppliers | `/api/fournisseurs/` |
+| Inventory | `/api/fournitures/` |
+| Exports | `/api/export/` |
+
+---
+
+## Management Commands
+
+### Initialize Application Data
 
 ```bash
 python manage.py init_data
 ```
 
+This command creates the initial roles, modules, and associated permissions.
+
+It is designed to be idempotent and can be executed multiple times.
+
+### Load Demonstration Dataset
+
+```bash
+python manage.py seed_tp_data
+```
+
+This command loads the demonstration dataset. Review its data-purging behavior before executing it.
+
 ---
 
-## Tests
+## Testing
 
-### Tests backend (pytest)
+### Backend Tests
 
 ```bash
 cd backend
 pytest
 ```
 
-Les tests utilisent une base de données SQLite en mémoire définie dans `gimao/settings_test.py`. La configuration pytest est dans `pytest.ini`.
+The backend tests use an in-memory SQLite database configured in `gimao/settings_test.py`.
 
-Pour générer un rapport de couverture :
+Generate an HTML coverage report:
 
 ```bash
 pytest --cov=. --cov-report=html
 ```
 
-### Tests frontend (Vitest)
+### Frontend Tests
 
 ```bash
 cd frontend
@@ -362,75 +470,37 @@ npm run test
 
 ---
 
-## API
+## Contributing
 
-La documentation interactive de l'API est générée automatiquement par `drf-yasg` et disponible aux adresses suivantes lorsque l'application est en cours d'exécution :
+Contributions, bug reports, and feature suggestions are welcome.
 
-- Swagger UI : `http://localhost/api/swagger/`
-- ReDoc : `http://localhost/api/redoc/`
-- Schéma JSON : `http://localhost/api/swagger.json`
+### Contribution Guidelines
 
-### Authentification
+1. Fork the repository.
+2. Create a feature branch:
 
-Toutes les requêtes API (hors login) nécessitent un token dans l'en-tête HTTP :
-
-```
-Authorization: Token <votre-token>
+```bash
+git checkout -b feature/your-feature-name
 ```
 
-Le token est obtenu via `POST /api/auth/login/` avec les identifiants de l'utilisateur.
+3. Follow the existing naming conventions.
+4. Add or update relevant tests.
+5. Verify that the tests pass.
+6. Submit a pull request describing your changes.
 
-### Principaux endpoints
+### Code Conventions
 
-| Ressource | Endpoint |
-|-----------|----------|
-| Authentification | `/api/auth/` |
-| Utilisateurs | `/api/utilisateurs/` |
-| Équipements | `/api/equipements/` |
-| Demandes d'intervention | `/api/demandes/` |
-| Bons de travail | `/api/bons-de-travail/` |
-| Consommables | `/api/consommables/` |
-| Fabricants / Fournisseurs | `/api/fabricants/`, `/api/fournisseurs/` |
-| Stocks (fournitures) | `/api/fournitures/` |
-| Exports | `/api/export/` |
+- Python: Follow PEP 8 and existing Django conventions.
+- Vue.js: Follow the established component and naming patterns.
+- Keep business logic out of Vue views; use composables where appropriate.
+- Route API calls through the existing `useApi` composable.
 
 ---
 
-## Contribuer
+## License
 
-### Processus de contribution
+This project is distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-1. Forker le dépôt et créer une branche depuis `main` :
-   ```bash
-   git checkout -b feature/nom-de-la-fonctionnalite
-   ```
+Any modifications or use of the software as an online service are subject to the applicable terms of this license.
 
-2. Respecter les conventions de nommage existantes (noms de variables en français côté Django, composants Vue en PascalCase).
-
-3. Écrire ou mettre à jour les tests concernés.
-
-4. S'assurer que tous les tests passent avant de soumettre une Pull Request.
-
-5. Décrire clairement les changements apportés dans la Pull Request.
-
-### Ajouter une nouvelle app Django
-
-1. Créer l'app : `python manage.py startapp <nom>`
-2. L'ajouter dans `INSTALLED_APPS` de `gimao/settings.py`
-3. Créer la structure `api/serializers.py`, `api/viewsets.py`, `api/urls.py`
-4. Inclure les URLs dans `gimao/urls.py`
-
-### Conventions de code
-
-- Python : PEP 8, noms de champs Django en `camelCase` par cohérence avec l'existant
-- Vue.js : Options API ou Composition API selon le contexte du composant existant
-- Pas de logique métier dans les vues Vue, utiliser les composables (`src/composables/`)
-- Les appels API passent tous par le composable `useApi` (`src/composables/useApi.js`)
-
----
-
-## Licence
-
-Ce projet est distribué sous licence **GNU Affero General Public License v3 (AGPL-3.0)**.
-
-Toute modification ou utilisation du code (y compris pour offrir le logiciel en tant que service en ligne) impose de publier le code source modifié sous la même licence. Voir le fichier [LICENSE](LICENSE) pour le texte complet.
+See the [`LICENSE`](LICENSE) file for the complete license text.
