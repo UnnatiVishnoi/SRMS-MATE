@@ -91,6 +91,7 @@ export default {
       logo: require("@/assets/images/LogoGIMAO.png"),
       navigationItems: [
         { name: "Dashboard", icon: "mdi-view-dashboard", title: "Tableau de bord", requiresPermission: null },
+        { name: "AIAssistant", icon: "mdi-robot-outline", title: "Assistant IA", requiresPermission: "eq:viewList" },
         { name: "EquipmentList", icon: "mdi-tools", title: "Équipements", requiresPermission: "eq:viewList" },
         { name: "FailureList", icon: "mdi-alert", title: "Demandes d'interventions (DI)", requiresPermission: "di:viewList" },
         { name: "InterventionList", icon: "mdi-wrench", title: "Bons de travail (BT)", requiresPermission: "bt:viewList" },

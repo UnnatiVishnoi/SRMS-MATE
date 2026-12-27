@@ -40,6 +40,8 @@ services:
       - db
     environment:
       - DJANGO_SETTINGS_MODULE=gimao.settings
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
       - LOCUST_PASSWORD=locust123
       - LOCUST_RESPONSABLE_USERNAME=locust_responsable
       - LOCUST_TECHNICIEN_USERNAME=locust_technicien

@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'tasks',
     'exportData',
     'importData',
+    'chatbot',
 ]
 
 MIDDLEWARE = [

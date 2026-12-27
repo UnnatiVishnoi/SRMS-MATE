@@ -429,6 +429,16 @@ const routes = [
     name: 'Calendar',
     component: () => import('@/views/Calendar/Calendar.vue'),
     meta: { title: 'Calendrier', requiresPermissions: ['menu:calendar'] }
+  },
+  // Assistant IA ----------------------------------------------------------------------
+  {
+    path: '/ai-assistant',
+    name: 'AIAssistant',
+    component: () => import('@/views/AIAssistant/AIAssistant.vue'),
+    meta: {
+      title: 'Assistant IA',
+      requiresPermissions: ['eq:viewList', 'cp:viewList', 'mp:viewList', 'di:viewList', 'bt:viewList']
+    }
   }
 ]
 

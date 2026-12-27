@@ -16,6 +16,7 @@ backend/media/*/*
 
 # Variables d'environnement
 *.env*
+!.env.example
 !.env.*.example
 
 # Suppression du venv backend

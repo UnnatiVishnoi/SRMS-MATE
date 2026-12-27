@@ -2606,16 +2606,24 @@ class MaintenanceCalendarViewSet(viewsets.ViewSet):
         declenchements = Declencher.objects.select_related(
             'planMaintenance',
             'planMaintenance__equipement',
-            'compteur'
-        ).filter(compteur__type='CALENDAIRE')
+            'compteur',
+            'compteur__equipement',
+        ).filter(
+            compteur__type__iexact='calendaire',
+            compteur__equipement__archive=False,
+        )
         data = []
         for decl in declenchements:
             plan = decl.planMaintenance
             equipement = plan.equipement if plan else None
+            anticipation = decl.anticipationJours or 0
             data.append({
                 'id': decl.id,
                 'derniereIntervention': decl.derniereIntervention,
                 'prochaineMaintenance': decl.prochaineMaintenance,
+                'anticipationJours': decl.anticipationJours,
+                'dateDeclenchement': decl.prochaineMaintenance - anticipation
+                    if decl.prochaineMaintenance is not None else None,
                 'ecartInterventions': decl.ecartInterventions,
                 'estGlissant': decl.estGlissant,
                 'compteur': {

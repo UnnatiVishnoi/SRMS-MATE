@@ -60,6 +60,7 @@ urlpatterns = [
     path('api/', include('stock.api.urls')),
     path('api/export/', include('exportData.urls')),
     path('api/import/', include('importData.urls')),
+    path('api/', include('chatbot.api.urls')),
     path('api/tasks/seed-demo-data/', SeedDemoDataView.as_view(), name='seed-demo-data'),
 ]
 

@@ -39,6 +39,18 @@ Pour une utilisation en formation ou en salle de TP, un jeu de données factices
 
 Attention : cette action **supprime toutes les données existantes** avant de charger le jeu de démonstration. Une confirmation est demandée avant toute exécution. À ne jamais utiliser sur une base contenant des données réelles.
 
+### Activer l'Assistant IA (optionnel)
+
+L'Assistant IA utilise l'API Google Gemini et nécessite une clé API personnelle :
+
+1. Ouvrir le fichier **`.env.prod`** à la racine du dossier d'installation (avec un éditeur de texte).
+2. Ajouter la ligne `GEMINI_API_KEY=` suivie de votre clé (sans espaces ni guillemets), puis enregistrer.
+3. Relancer les conteneurs pour que la variable soit prise en compte :
+   `docker compose -f docker-compose.prod.yml up -d`
+4. Sans cette clé, l'application fonctionne normalement mais l'Assistant IA affiche un message de configuration manquante.
+
+Ne jamais partager ce fichier ni la clé API.
+
 ## 4. Utilisation au quotidien
 
 Une fois installée, l'application reste disponible tant que Docker Desktop est lancé. Il suffit d'ouvrir un navigateur et d'aller sur **http://localhost**, aucun script à relancer.

@@ -216,6 +216,7 @@ docker compose -f docker-compose.dev.yml up -d
 **Backend**
 
 ```bash
+cp .env.example .env   # puis renseigner GEMINI_API_KEY pour l'Assistant IA
 cd backend
 
 pip install -r requirements.txt
@@ -223,6 +224,8 @@ python manage.py migrate
 python manage.py init_data
 python manage.py runserver
 ```
+
+`backend/gimao/settings.py` charge automatiquement `.env` via `python-dotenv`. Pour le développement avec Docker Compose, définissez `GEMINI_API_KEY` dans `.env` à la racine du projet : `docker-compose.dev.yml` la transmet au conteneur backend.
 
 **Frontend**
 
@@ -322,6 +325,17 @@ Never commit real environment files, passwords, or secret keys to Git.
 | `DJANGO_SUPERUSER_USERNAME` | Initial administrator username |
 | `DJANGO_SUPERUSER_PASSWORD` | Initial administrator password |
 | `DJANGO_SUPERUSER_EMAIL` | Initial administrator email |
+| `GEMINI_API_KEY` | Google Gemini API key for the AI Assistant (required; otherwise `/api/chatbot/` returns HTTP 503) |
+| `GEMINI_MODEL` | Gemini model name (optional, defaults to `gemini-3.5-flash-lite`) |
+
+Where to set `GEMINI_API_KEY`:
+
+- **Local development (without Docker):** copy `.env.example` to `.env` in the project root and set `GEMINI_API_KEY=<your-key>`.
+- **Local development (Docker Compose dev):** set `GEMINI_API_KEY=<your-key>` in `.env` in the project root (used by Docker Compose variable interpolation).
+- **Docker Compose production:** set `GEMINI_API_KEY=<your-key>` in `.env.prod` in the project root (passed to the backend via `env_file`).
+- **Render deployment:** in the Render Dashboard, open the backend Web Service → **Environment** → add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`), then redeploy. No `.env` file is needed on Render; environment variables are injected into the container and read via `os.getenv`.
+
+Never commit `.env`, `.env.prod`, or any real API key. Both are ignored by `.gitignore`.
 
 Generate a Django secret key using:
 

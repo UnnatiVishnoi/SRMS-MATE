@@ -6,6 +6,9 @@ export const BREADCRUMBS = {
     // Dashboard
     Dashboard: "Tableau de bord",
 
+    // Assistant IA
+    AIAssistant: "Assistant IA",
+
     // Gestion des comptes
     UserList: "Gestion des comptes",
     UserDetail: "Utilisateur",

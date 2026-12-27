@@ -34,6 +34,9 @@
         </v-btn>
       </div>
 
+      <!-- Maintenances préventives à venir -->
+      <UpcomingMaintenanceComponent v-if="store.getters.hasPermission('mp:viewList')" />
+
       <!-- STATS COMPONENT -->
       <StatsComponent v-if="hasStats" :perms="getPermsForStats" />
 
@@ -243,6 +246,7 @@ import FailureListComponent from "@/components/FailureListComponent.vue";
 import InterventionListComponent from "@/components/InterventionListComponent.vue";
 import EquipmentListComponent from "@/components/EquipmentListComponent.vue";
 import StatsComponent from "@/components/StatsComponent.vue";
+import UpcomingMaintenanceComponent from "@/components/UpcomingMaintenanceComponent.vue";
 import Stocks from "@/views/Stocks/Stocks.vue";
 import { useApi } from "@/composables/useApi";
 import { API_BASE_URL } from "@/utils/constants";
