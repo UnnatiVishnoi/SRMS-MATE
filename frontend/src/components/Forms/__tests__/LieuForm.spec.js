@@ -56,8 +56,8 @@ describe('LieuForm.vue', () => {
     renderForm()
     
     // Le titre de création par défaut est présent
-    expect(screen.getByText('Ajouter un lieu')).toBeDefined()
-    expect(screen.getByPlaceholderText('Saisir le nom du lieu')).toBeDefined()
+    expect(screen.getByText('Add location')).toBeDefined()
+    expect(screen.getByPlaceholderText('Enter the location name')).toBeDefined()
   })
 
   // Skip : le champ "Type de lieu" ne rend plus la valeur via getByDisplayValue
@@ -84,17 +84,17 @@ describe('LieuForm.vue', () => {
     const user = userEvent.setup()
 
     // Remplir le formulaire
-    const nameInput = screen.getByPlaceholderText('Saisir le nom du lieu')
+    const nameInput = screen.getByPlaceholderText('Enter the location name')
     await user.type(nameInput, 'Salle des machines')
 
-    const typeInput = screen.getByPlaceholderText('Ex: Bâtiment, Salle, Atelier...')
+    const typeInput = screen.getByPlaceholderText('Enter the location type')
     await user.type(typeInput, 'Atelier')
 
     // Attendre que Vuetify bind la valeur
     await new Promise(r => setTimeout(r, 50)) 
 
     // Cliquer sur le submit
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
@@ -119,11 +119,11 @@ describe('LieuForm.vue', () => {
     await user.clear(nameInput)
     await user.type(nameInput, 'Bureau 2')
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
-      expect(screen.getByText('Lieu modifié avec succès')).toBeDefined()
+      expect(screen.getByText('Location updated successfully')).toBeDefined()
       expect(emitted().updated).toBeTruthy()
     })
   })
@@ -139,13 +139,13 @@ describe('LieuForm.vue', () => {
     renderForm()
     const user = userEvent.setup()
 
-    const nameInput = screen.getByPlaceholderText('Saisir le nom du lieu')
+    const nameInput = screen.getByPlaceholderText('Enter the location name')
     await user.type(nameInput, 'Bug Zone')
     
     // Le focus doit potentiellement blur pour la validation vee-validate vuetify
     nameInput.blur();
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {

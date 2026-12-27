@@ -37,8 +37,8 @@ def test_should_render_declencher_string_for_calendaire_counter():
     result = str(declenchement)
 
     assert "Compteur Date" in result
-    assert "Glissant: Oui" in result
-    assert "Seuil:" in result
+    assert "Rolling: Yes" in result
+    assert "Threshold:" in result
 
 
 @pytest.mark.django_db
@@ -56,8 +56,8 @@ def test_should_render_declencher_string_for_non_calendaire_counter():
     result = str(declenchement)
 
     assert "Compteur Heures" in result
-    assert "Seuil: 40" in result
-    assert "Glissant: Non" in result
+    assert "Threshold: 40" in result
+    assert "Rolling: No" in result
 
 
 @pytest.mark.django_db
@@ -69,8 +69,8 @@ def test_should_render_constituer_string_with_equipment_and_consommable_ids():
 
     result = str(constituer)
 
-    assert f"Equipement {equipement.id}" in result
-    assert f"Consommable {consommable.id}" in result
+    assert f"Equipment {equipement.id}" in result
+    assert f"Consumable {consommable.id}" in result
 
 
 @pytest.mark.django_db
@@ -87,5 +87,5 @@ def test_should_render_document_equipement_string_with_ids():
 
     result = str(association)
 
-    assert f"Equipement {equipement.id}" in result
+    assert f"Equipment {equipement.id}" in result
     assert f"Document {document.id}" in result

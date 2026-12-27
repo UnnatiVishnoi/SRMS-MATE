@@ -26,6 +26,6 @@ def update_bt_status():
         updated_bts += 1
 
     if updated_bts > 0:
-        logger.info(f"{updated_bts} bons de travail ont été mis à jour en statut 'EN_RETARD' le {timezone.now()}")
+        logger.info(f"{updated_bts} work orders were updated to status 'EN_RETARD' on {timezone.now()}")
 
     

@@ -1,14 +1,33 @@
 <template>
-	<InterventionListComponent
-		title="Liste des Bons de Travail"
-		variant="auto"
-		show-statut-filter
-		:show-create-button="canCreateBT"
-		create-button-text="Nouveau bon de travail"
-		no-data-text="Aucun bon de travail enregistré"
-		@row-click="handleRowClick"
-		@create="handleCreate"
-	/>
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <h1 class="sh-title">Work Orders</h1>
+        <p class="sh-subtitle">Plan, assign and follow corrective and preventive maintenance activities.</p>
+      </div>
+      <div class="d-flex align-center ga-2">
+        <v-btn
+          v-if="canCreateBT"
+          color="primary"
+          prepend-icon="mdi-plus"
+          @click="handleCreate"
+        >
+          New Work Order
+        </v-btn>
+      </div>
+    </div>
+
+    <InterventionListComponent
+      title=""
+      variant="auto"
+      show-statut-filter
+      :show-create-button="false"
+      no-data-text="No work orders recorded"
+      @row-click="handleRowClick"
+      @create="handleCreate"
+    />
+  </v-container>
 </template>
 
 <script setup>

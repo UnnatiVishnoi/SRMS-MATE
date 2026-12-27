@@ -1,20 +1,20 @@
 <template>
   <v-container class="doc-page">
-    <h4>Détails et traçabilité d'un consommable</h4>
+    <h4>Consumable Details and Traceability</h4>
 
     <div class="text-body-2 mb-4 mt-2">
-      En cliquant sur une pièce spécifique depuis la liste des stocks, vous accédez à sa <strong>fiche détaillée</strong>. Cette fiche centralise les informations essentielles à la gestion de la pièce.
+      By clicking on a specific part from the inventory list, you open its <strong>details page</strong>. This page centralizes the key information needed to manage the part.
       <br /><br />
 
-      <strong>Contenu de la fiche d'un consommable :</strong>
+      <strong>Contents of a consumable's details page:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Section Informations :</strong> récapitule les données globales comme le nom du consommable, le seuil de stock faible pour les alertes, ainsi que la quantité totale disponible.</li>
-        <li><strong>Section Stocks en magasin :</strong> présente sous forme de tableau la répartition du matériel, détaillant pour chaque magasin concerné la quantité présente physiquement.</li>
-        <li><strong>Section Historique des achats :</strong> permet de retracer les approvisionnements via un tableau indiquant la date, le fournisseur, le nom du fabriquant, la quantité commandée, le prix unitaire et le prix total.</li>
+        <li><strong>Information Section:</strong> summarizes overall data such as the consumable name, the low-stock alert threshold, and the total available quantity.</li>
+        <li><strong>Warehouse Stock Section:</strong> presents a table of the stock distribution, showing for each warehouse the quantity physically on hand.</li>
+        <li><strong>Purchase History Section:</strong> lets you trace replenishments through a table showing the date, supplier, manufacturer name, quantity ordered, unit price, and total price.</li>
       </ul>
     </div>
 
-    <ZoomImage v-if="detailStockImg" :src="detailStockImg" alt="Détail des stocks" />
+    <ZoomImage v-if="detailStockImg" :src="detailStockImg" alt="Inventory Details" />
   </v-container>
 </template>
 

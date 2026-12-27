@@ -34,7 +34,7 @@
     >
       <template #default>
         <div class="text-subtitle-2 font-weight-bold mb-2">
-          Veuillez corriger les erreurs suivantes :
+          Please correct the following errors:
         </div>
         <ul class="pl-4">
           <li v-for="(error, index) in validationErrors" :key="index">
@@ -201,7 +201,7 @@ const props = defineProps({
   },
   loadingMessage: {
     type: String,
-    default: 'Chargement...'
+    default: 'Loading...'
   },
   dismissibleAlerts: {
     type: Boolean,
@@ -211,7 +211,7 @@ const props = defineProps({
   // Boutons de soumission
   submitButtonText: {
     type: String,
-    default: 'Enregistrer'
+    default: 'Save'
   },
   submitButtonColor: {
     type: String,
@@ -233,7 +233,7 @@ const props = defineProps({
   },
   cancelButtonText: {
     type: String,
-    default: 'Annuler'
+    default: 'Cancel'
   },
   cancelButtonColor: {
     type: String,
@@ -259,7 +259,7 @@ const props = defineProps({
   },
   resetButtonText: {
     type: String,
-    default: 'Réinitialiser'
+    default: 'Reset'
   },
   resetButtonColor: {
     type: String,
@@ -448,7 +448,7 @@ const handleSubmit = async () => {
   // Valider avec le schéma si disponible
   if (validation && !validation.validateAll(formData.value)) {
     validationErrors.value = extractValidationErrors();
-    setError('Veuillez corriger les erreurs de saisie.');
+    setError('Please correct the input errors.');
     return;
   }
 
@@ -457,8 +457,8 @@ const handleSubmit = async () => {
     try {
       await props.handleSubmit(formData.value);
     } catch (error) {
-      setError(error.message || 'Une erreur est survenue lors de la soumission.');
-      console.error('Erreur lors de la soumission:', error);
+      setError(error.message || 'An error occurred while submitting the form.');
+      console.error('Error during submission:', error);
     }
     return;
   }
@@ -471,7 +471,7 @@ const handleSubmit = async () => {
   if (formValid.value && props.customValidation()) {
     emit('submit', formData.value);
   } else {
-    setError('Veuillez remplir correctement tous les champs requis.');
+    setError('Please fill in all required fields correctly.');
   }
 };
 

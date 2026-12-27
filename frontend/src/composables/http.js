@@ -8,9 +8,10 @@
  * Ne pas utiliser cette instance directement dans les composants : passer par `useApi`.
  */
 import axios from "axios";
+import { API_BASE_URL } from "@/utils/constants";
 
 const api = axios.create({
-  baseURL: "/api/",
+  baseURL: API_BASE_URL || "/api/",
 });
 
 // 🔐 Ajout automatique du token

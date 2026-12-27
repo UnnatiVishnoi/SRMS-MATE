@@ -6,20 +6,20 @@ from django.conf.urls.static import static
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
-from gimao.views import home_view
+from gimao.views import health_view, home_view, spa_view
 from maintenance.api.viewsets import BonTravailViewSet
-from tasks.views import SeedDemoDataView
+from tasks.views import SeedDemoDataView, RunScheduledTasksView
 
 # ---- Personnalisation de l'interface d'administration ----
-admin.site.site_header = "GIMAO — Administration"
-admin.site.site_title  = "GIMAO Admin"
-admin.site.index_title = "Tableau de bord d'administration"
+admin.site.site_header = "SmartHospital — Administration"
+admin.site.site_title  = "SmartHospital Admin"
+admin.site.index_title = "Administration Dashboard"
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="GIMAO API",
+        title="SmartHospital API",
         default_version='v1',
-        description="Documentation de l'API GIMAO - Gestion Informatisée de Maintenance Assistée par Ordinateur",
+        description="SmartHospital API — AI-Powered Biomedical Equipment Management System",
         contact=openapi.Contact(email="contact@gimao.local"),
         license=openapi.License(name="GNU Affero General Public License v3"),
     ),
@@ -29,7 +29,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
 
-    path('', home_view, name='home'),
+    path('health/', health_view, name='health'),
     path('admin/', admin.site.urls),
     
     # Swagger / API Documentation
@@ -60,10 +60,18 @@ urlpatterns = [
     path('api/', include('stock.api.urls')),
     path('api/export/', include('exportData.urls')),
     path('api/import/', include('importData.urls')),
-    path('api/', include('chatbot.api.urls')),
     path('api/tasks/seed-demo-data/', SeedDemoDataView.as_view(), name='seed-demo-data'),
+    path('api/tasks/run-scheduled/', RunScheduledTasksView.as_view(), name='run-scheduled-tasks'),
+    path('api/', include('chatbot.api.urls')),
+    path('api/smart-hospital/', include('smart_hospital.urls')),
 ]
 
+
+if getattr(settings, 'SERVE_FRONTEND', False):
+    # SPA client-side routes must not be swallowed by /api, /admin, /static, /media or docs.
+    urlpatterns += [
+        re_path(r'^(?!api/|admin/|static/|media/|health/|swagger|redoc).*$', spa_view, name='spa-fallback'),
+    ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

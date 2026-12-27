@@ -2,7 +2,7 @@ import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { useApi } from '@/composables/useApi';
-import { API_BASE_URL, MEDIA_BASE_URL } from '@/utils/constants';
+import { API_BASE_URL, BASE_URL, MEDIA_BASE_URL } from '@/utils/constants';
 import { EQUIPMENT_STATUS } from '@/utils/constants.js';
 
 export function useEquipmentForm(isEditMode = false) {
@@ -31,7 +31,7 @@ export function useEquipmentForm(isEditMode = false) {
       }
     }
 
-    console.error('Aucun utilisateur connecté trouvé');
+    console.error('No logged-in user found');
     return null;
   };
 
@@ -194,7 +194,7 @@ export function useEquipmentForm(isEditMode = false) {
     if (isEditMode) {
       const compteursSansId = formData.value.compteurs.filter(c => !c.id);
       if (compteursSansId.length > 0) {
-        errorMessage.value = `Les compteurs suivants n'ont pas d'ID: ${compteursSansId.map(c => c.nom).join(', ')}`;
+        errorMessage.value = `The following counters have no ID: ${compteursSansId.map(c => c.nom).join(', ')}`;
         isValid = false;
       }
     }
@@ -291,7 +291,7 @@ export function useEquipmentForm(isEditMode = false) {
 
     const timeoutId = setTimeout(() => {
       loadSectionOptions(section, { search }).catch((error) => {
-        console.error(`Erreur lors du chargement de ${section}:`, error);
+        console.error(`Error loading ${section}:`, error);
       });
     }, 300);
 
@@ -349,8 +349,8 @@ export function useEquipmentForm(isEditMode = false) {
         loadSectionOptions('consumables'),
       ]);
     } catch (error) {
-      console.error('Erreur lors du chargement des données:', error);
-      errorMessage.value = 'Erreur lors du chargement des données. Veuillez réessayer.';
+      console.error('Error loading data:', error);
+      errorMessage.value = 'Error loading data. Please try again.';
     } finally {
       loadingData.value = false;
     }
@@ -381,7 +381,7 @@ export function useEquipmentForm(isEditMode = false) {
         type: eq.type || null,
         dateMiseEnService: formattedDate,
         prixAchat: eq.prixAchat || null,
-        lienImageEquipement: eq.lienImage ? (MEDIA_BASE_URL + eq.lienImage) : null,
+        lienImageEquipement: eq.lienImage ? (`${BASE_URL}${MEDIA_BASE_URL}${eq.lienImage}`) : null,
         modeleEquipement: eq.modele?.id || null,
         fournisseur: eq.fournisseur?.id || null,
         fabricant: eq.fabricant?.id || null,
@@ -396,10 +396,10 @@ export function useEquipmentForm(isEditMode = false) {
       formData.value = equipmentData;
       await ensureSelectedOptions();
     } catch (e) {
-      console.error("Erreur détaillée fetchEquipment:", e);
+      console.error("Detailed error in fetchEquipment:", e);
       console.error("Response:", e.response?.data);
       console.error("Status:", e.response?.status);
-      errorMessage.value = "Erreur lors du chargement de l'équipement: " + (e.response?.data?.detail || e.message);
+      errorMessage.value = "Error loading equipment: " + (e.response?.data?.detail || e.message);
     } finally {
       loadingData.value = false;
     }
@@ -418,7 +418,7 @@ export function useEquipmentForm(isEditMode = false) {
         if (counter.planMaintenance && counter.planMaintenance.documents) {
           counter.planMaintenance.documents.forEach(doc => {
             if (doc.path) {
-              const promise = fetch(MEDIA_BASE_URL + doc.path)
+              const promise = fetch(`${BASE_URL}${MEDIA_BASE_URL}${doc.path}`)
                 .then(res => res.blob())
                 .then(blob => {
                   const filename = doc.titre || 'document';
@@ -427,7 +427,7 @@ export function useEquipmentForm(isEditMode = false) {
                   return file;
                 })
                 .catch(err => {
-                  console.error(`Erreur pour ${doc.path}:`, err);
+                  console.error(`Error for ${doc.path}:`, err);
                 });
 
               fetchPromises.push(promise);
@@ -438,7 +438,7 @@ export function useEquipmentForm(isEditMode = false) {
 
       await Promise.all(fetchPromises);
     } catch (error) {
-      console.error('Erreur lors du chargement des documents:', error);
+      console.error('Error loading documents:', error);
     }
   };
 
@@ -473,7 +473,7 @@ export function useEquipmentForm(isEditMode = false) {
     if (counter?.isDefaultCalendar) {
       return;
     }
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce compteur ?')) {
+    if (confirm('Are you sure you want to delete this counter?')) {
       formData.value.compteurs = formData.value.compteurs.filter(c => c !== counter);
     }
   };
@@ -559,7 +559,7 @@ export function useEquipmentForm(isEditMode = false) {
   };
 
   const handlePlanDelete = (plan) => {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce plan de maintenance ?')) {
+    if (confirm('Are you sure you want to delete this maintenance plan?')) {
       formData.value.plansMaintenance = formData.value.plansMaintenance.filter(p => p !== plan);
     }
   };
@@ -647,7 +647,7 @@ export function useEquipmentForm(isEditMode = false) {
     }
 
     if (formData.value.lienImageEquipement instanceof File) {
-      changes.lienImageEquipement = { nouvelle: 'Nouvelle image' };
+      changes.lienImageEquipement = { nouvelle: 'New image' };
       hasChanges = true;
     }
 
@@ -679,7 +679,7 @@ export function useEquipmentForm(isEditMode = false) {
     const initialCompteurs = JSON.stringify(initialData.value.compteurs);
 
     if (currentCompteurs !== initialCompteurs) {
-      changes.compteurs = { message: 'Compteurs modifiés' };
+      changes.compteurs = { message: 'Counters modified' };
       hasChanges = true;
     }
 

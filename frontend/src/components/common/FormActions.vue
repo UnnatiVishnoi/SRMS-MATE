@@ -46,7 +46,7 @@ const props = defineProps({
   // Bouton de soumission
   submitButtonText: {
     type: String,
-    default: 'Enregistrer'
+    default: 'Save'
   },
   submitButtonColor: {
     type: String,
@@ -72,7 +72,7 @@ const props = defineProps({
   },
   cancelButtonText: {
     type: String,
-    default: 'Annuler'
+    default: 'Cancel'
   },
   cancelButtonColor: {
     type: String,
@@ -94,7 +94,7 @@ const props = defineProps({
   },
   resetButtonText: {
     type: String,
-    default: 'Réinitialiser'
+    default: 'Reset'
   },
   resetButtonColor: {
     type: String,

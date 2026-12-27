@@ -1,57 +1,57 @@
 <template>
   <v-container class="doc-page">
     <div class="text-body-2 mt-2">
-      Les données secondaires sont les référentiels de base utilisés dans GIMAO : lieux, fournisseurs, fabricants et modèles d'équipement.
-      Elles sont accessibles depuis le menu correspondant et doivent être renseignées avant de créer des équipements.
+      Secondary data consists of the base reference lists used in SmartHospital: locations, suppliers, manufacturers, and equipment models.
+      They are accessible from their corresponding menus and must be entered before creating equipment.
       <br /><br />
 
       <!-- LIEUX -->
-      <h4 class="mb-2">Lieux</h4>
-      Les lieux représentent l'arborescence physique de votre entreprise (bâtiments, ateliers, zones).
-      Ils permettent de localiser précisément chaque équipement.
+      <h4 class="mb-2">Locations</h4>
+      Locations represent the physical hierarchy of your company (buildings, workshops, areas).
+      They allow you to pinpoint the location of each piece of equipment.
       <ul class="ml-4 mt-2 mb-4">
-        <li>Cliquez sur <strong>Lieux</strong> dans le menu pour afficher la liste.</li>
-        <li>Vous pouvez créer un lieu en cliquant sur <strong>Ajouter</strong>, en saisissant son nom et en lui associant éventuellement un lieu parent pour construire l'arborescence.</li>
-        <li>Les lieux sont utilisés lors de la création ou modification d'un équipement.</li>
+        <li>Click <strong>Locations</strong> in the menu to display the list.</li>
+        <li>You can create a location by clicking <strong>Add</strong>, entering its name, and optionally associating it with a parent location to build the hierarchy.</li>
+        <li>Locations are used when creating or editing a piece of equipment.</li>
       </ul>
 
-      <ZoomImage v-if="rubriqueLieuImg" :src="rubriqueLieuImg" alt="Rubrique Lieux dans le menu" />
-      <ZoomImage v-if="listeLieuxImg" :src="listeLieuxImg" alt="Liste des lieux" />
+      <ZoomImage v-if="rubriqueLieuImg" :src="rubriqueLieuImg" alt="Locations Section in the Menu" />
+      <ZoomImage v-if="listeLieuxImg" :src="listeLieuxImg" alt="Location List" />
 
       <!-- FOURNISSEURS -->
-      <h4 class="mb-2 mt-4">Fournisseurs</h4>
-      Les fournisseurs correspondent aux entreprises auprès desquelles vous achetez vos équipements ou pièces détachées.
+      <h4 class="mb-2 mt-4">Suppliers</h4>
+      Suppliers are the companies from which you purchase equipment or spare parts.
       <ul class="ml-4 mt-2 mb-4">
-        <li>Accédez à la liste via le menu <strong>Fournisseurs</strong>.</li>
-        <li>Ajoutez un fournisseur en renseignant son nom et ses coordonnées.</li>
-        <li>Les fournisseurs sont associés aux consommables dans la gestion des stocks.</li>
+        <li>Open the list from the <strong>Suppliers</strong> menu.</li>
+        <li>Add a supplier by entering its name and contact details.</li>
+        <li>Suppliers are associated with consumables in inventory management.</li>
       </ul>
 
-      <ZoomImage v-if="rubriqueFournisseursImg" :src="rubriqueFournisseursImg" alt="Rubrique Fournisseurs dans le menu" />
-      <ZoomImage v-if="listeFournisseursImg" :src="listeFournisseursImg" alt="Liste des fournisseurs" />
+      <ZoomImage v-if="rubriqueFournisseursImg" :src="rubriqueFournisseursImg" alt="Suppliers Section in the Menu" />
+      <ZoomImage v-if="listeFournisseursImg" :src="listeFournisseursImg" alt="Supplier List" />
 
       <!-- FABRICANTS -->
-      <h4 class="mb-2 mt-4">Fabricants</h4>
-      Les fabricants désignent les constructeurs des équipements de votre parc.
+      <h4 class="mb-2 mt-4">Manufacturers</h4>
+      Manufacturers are the makers of the equipment in your asset base.
       <ul class="ml-4 mt-2 mb-4">
-        <li>Accédez à la liste via le menu <strong>Fabricants</strong>.</li>
-        <li>Chaque fabricant peut être associé à un ou plusieurs modèles d'équipement.</li>
+        <li>Open the list from the <strong>Manufacturers</strong> menu.</li>
+        <li>Each manufacturer can be associated with one or more equipment models.</li>
       </ul>
 
-      <ZoomImage v-if="rubriqueFabricantsImg" :src="rubriqueFabricantsImg" alt="Rubrique Fabricants dans le menu" />
-      <ZoomImage v-if="listeFabricantsImg" :src="listeFabricantsImg" alt="Liste des fabricants" />
+      <ZoomImage v-if="rubriqueFabricantsImg" :src="rubriqueFabricantsImg" alt="Manufacturers Section in the Menu" />
+      <ZoomImage v-if="listeFabricantsImg" :src="listeFabricantsImg" alt="Manufacturer List" />
 
       <!-- MODÈLES D'ÉQUIPEMENT -->
-      <h4 class="mb-2 mt-4">Modèles d'équipement</h4>
-      Les modèles regroupent les caractéristiques communes à plusieurs équipements du même type (référence constructeur, fabricant associé).
+      <h4 class="mb-2 mt-4">Equipment Models</h4>
+      Models group the characteristics shared by several pieces of equipment of the same type (manufacturer reference, associated manufacturer).
       <ul class="ml-4 mt-2 mb-4">
-        <li>Accédez à la liste via le menu <strong>Modèles d'équipement</strong>.</li>
-        <li>Créez un modèle en indiquant sa désignation, sa référence et le fabricant correspondant.</li>
-        <li>Lors de la création d'un équipement, vous pouvez le rattacher à un modèle existant.</li>
+        <li>Open the list from the <strong>Equipment Models</strong> menu.</li>
+        <li>Create a model by entering its description, reference, and corresponding manufacturer.</li>
+        <li>When creating a piece of equipment, you can link it to an existing model.</li>
       </ul>
 
-      <ZoomImage v-if="rubriqueModeleImg" :src="rubriqueModeleImg" alt="Rubrique Modèles dans le menu" />
-      <ZoomImage v-if="listeModelesImg" :src="listeModelesImg" alt="Liste des modèles d'équipement" />
+      <ZoomImage v-if="rubriqueModeleImg" :src="rubriqueModeleImg" alt="Models Section in the Menu" />
+      <ZoomImage v-if="listeModelesImg" :src="listeModelesImg" alt="Equipment Model List" />
 
     </div>
   </v-container>

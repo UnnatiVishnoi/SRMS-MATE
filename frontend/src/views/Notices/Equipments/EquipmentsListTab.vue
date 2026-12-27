@@ -1,45 +1,45 @@
 <template>
   <div>
     <div class="text-body-1 font-weight-bold mb-2">
-      Liste des équipements
+      Equipment List
     </div>
 
     <div class="text-body-2 mb-4">
-      La liste des équipements est consultable dans le menu correspondant ainsi que dans votre tableau de bord.
-      Elle vous permet de consulter l'ensemble des équipements de votre entreprise. Elle donne accès
-      aux informations détaillées de chaque équipement et peut également servir à signaler une défaillance directement
-      depuis celui-ci.
+      The equipment list is available from the corresponding menu as well as on your dashboard.
+      It lets you view all the equipment in your company. It provides access to
+      detailed information for each piece of equipment and can also be used to report a failure directly
+      from it.
 
-      Si vous devez modifier l'état d'un équipement, cette action s'effectue via la création d'une Demande
-      d'Intervention (DI). Lors du signalement, vous pourrez sélectionner le nouvel état correspondant à la situation.
+      If you need to change the status of a piece of equipment, this is done by creating an Intervention
+      Request (DI). When reporting the issue, you can select the new status that matches the situation.
     </div>
 
-    <ZoomImage v-if="listeEqImg" :src="listeEqImg" alt="Liste des équipements" />
+    <ZoomImage v-if="listeEqImg" :src="listeEqImg" alt="Equipment List" />
 
     <div v-if="props.role === 'Responsable GMAO'" class="mt-4">
       <div class="text-body-1 font-weight-bold mb-2">
-        Importer des équipements depuis Excel
+        Importing Equipment from Excel
       </div>
       <div class="text-body-2 mb-4">
-        Pour charger plusieurs équipements en une seule fois (par exemple lors d'un déploiement chez un nouveau
-        client), utilisez les boutons <strong>Modèle Excel</strong> et <strong>Importer depuis Excel</strong> en
-        haut de la liste des équipements.
+        To load multiple pieces of equipment at once (for example, during a deployment for a new
+        customer), use the <strong>Excel Template</strong> and <strong>Import from Excel</strong> buttons
+        at the top of the equipment list.
         <ul class="ml-4 mt-2 mb-4">
-          <li>Téléchargez d'abord le modèle : il contient un onglet par type de donnée (lieux, fabricants,
-            fournisseurs, familles, modèles, équipements) avec une ligne d'exemple.</li>
-          <li>Remplissez le fichier avec vos données, puis importez-le depuis le même écran.</li>
-          <li>Les lieux, fabricants, fournisseurs et familles indiqués sont créés automatiquement s'ils n'existent
-            pas encore.</li>
+          <li>First download the template: it contains one tab per data type (locations, manufacturers,
+            suppliers, families, models, equipment) with an example row.</li>
+          <li>Fill in the file with your data, then import it from the same screen.</li>
+          <li>Locations, manufacturers, suppliers, and families listed are created automatically if they do not
+            already exist.</li>
         </ul>
       </div>
-      <ZoomImage v-if="importExcelImg" :src="importExcelImg" alt="Fenêtre d'import Excel" />
+      <ZoomImage v-if="importExcelImg" :src="importExcelImg" alt="Excel Import Window" />
 
       <div class="text-body-2 mt-4 mb-4">
-        Un compte-rendu s'affiche après l'import, détaillant pour chaque onglet le nombre de lignes créées, déjà
-        existantes, et les éventuelles erreurs avec leur numéro de ligne. Réimporter le même fichier ne crée pas de
-        doublons : les équipements déjà présents (identifiés par leur Code GMAO) sont simplement ignorés.
+        A report is displayed after the import, showing for each tab the number of rows created, already
+        existing, and any errors along with their row numbers. Re-importing the same file does not create
+        duplicates: equipment already present (identified by its GMAO Code) is simply skipped.
       </div>
-      <ZoomImage v-if="importResultatImg" :src="importResultatImg" alt="Résultat de l'import Excel" />
+      <ZoomImage v-if="importResultatImg" :src="importResultatImg" alt="Excel Import Result" />
     </div>
   </div>
 </template>

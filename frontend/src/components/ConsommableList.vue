@@ -1,47 +1,51 @@
 <template>
-  <v-container fluid>
+  <v-container fluid class="sh-page sh-inventory">
     <StockStatistics
       :consommables="displayedConsommables"
       :summary="stockSummary"
       :selected-filter="selectedStockFilter"
       :bt-count="btPendingCount"
-      class="mb-4"
+      class="mb-5"
       @filter-change="selectedStockFilter = $event"
     />
 
-    <v-row class="mb-4" align="start">
-      <v-col cols="12" lg="6">
-        <v-card class="rounded-lg pa-4" elevation="1">
-          <div class="mb-4">
-            <h1 class="text-h4 text-primary">{{ title }}</h1>
-            <p class="text-subtitle-1 text-grey">{{ currentSubtitle }}</p>
-          </div>
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Inventory</div>
+        <h1 class="sh-title">{{ title }}</h1>
+        <p class="sh-subtitle">{{ currentSubtitle }}</p>
+      </div>
 
-          <div class="d-flex align-center ga-3 mb-4">
-            <v-btn
-              v-if="store.getters.hasPermission('mag:viewList')"
-              prepend-icon="mdi-filter-variant"
-              variant="flat"
-              class="filter-btn"
-              rounded="lg"
-              @click="showMagasinFilterDialog = true"
-            >
-              Filtrer
-            </v-btn>
+      <div class="sh-inventory-toolbar">
+        <v-btn
+          v-if="store.getters.hasPermission('mag:viewList')"
+          prepend-icon="mdi-filter-variant"
+          variant="tonal"
+          color="primary"
+          class="sh-toolbar-btn"
+          @click="showMagasinFilterDialog = true"
+        >
+          Warehouses
+          <span v-if="selectedMagasin !== null" class="sh-badge sh-badge--info ml-2">Active</span>
+        </v-btn>
 
-            <v-text-field
-              v-model="searchInput"
-              placeholder="Rechercher un consommable..."
-              prepend-inner-icon="mdi-magnify"
-              variant="outlined"
-              density="compact"
-              hide-details
-              clearable
-              class="flex-grow-1"
-              @keydown.enter.prevent
-            />
-          </div>
+        <v-text-field
+          v-model="searchInput"
+          placeholder="Search consumables..."
+          prepend-inner-icon="mdi-magnify"
+          variant="outlined"
+          density="compact"
+          hide-details
+          clearable
+          class="sh-toolbar-search"
+          @keydown.enter.prevent
+        />
+      </div>
+    </div>
 
+    <v-row align="start">
+      <v-col cols="12" lg="7">
+        <v-card>
           <v-data-table
             :headers="tableHeaders"
             :items="displayedConsommables"
@@ -52,39 +56,43 @@
             @click:row="(event, { item }) => $emit('row-click', item)"
           >
             <template #item.quantite="{ item }">
-              <v-chip
-                size="small"
-                :color="getQuantiteColor(item.quantite, item.seuilStockFaible)"
-                variant="tonal"
-              >
+              <span class="sh-badge" :class="`sh-badge--${getQuantiteColor(item.quantite, item.seuilStockFaible)}`">
+                <span class="sh-dot" style="background: currentColor;" />
                 {{ item.quantite }}
-              </v-chip>
+              </span>
             </template>
 
             <template #no-data>
-              <div class="text-center pa-4">
-                <v-icon size="64" color="grey">mdi-package-variant</v-icon>
-                <p class="text-h6 mt-2">{{ noDataText }}</p>
+              <div class="sh-empty">
+                <div class="sh-empty-icon">
+                  <v-icon icon="mdi-package-variant" size="24" />
+                </div>
+                <div class="sh-section-title">{{ noDataText }}</div>
+                <p class="sh-subtitle">Try adjusting your search or warehouse filter.</p>
               </div>
             </template>
           </v-data-table>
 
-          <ServerPaginationControls
-            :page="currentPage"
-            :page-size="pageSize"
-            :page-count="totalPages"
-            :total-items="totalItems"
-            item-label-singular="consommable"
-            item-label-plural="consommables"
-            :reserve-fab-space="showCreateButton"
-            @update:page="currentPage = $event"
-            @update:page-size="pageSize = $event"
-          />
+          <v-divider />
+
+          <div class="pa-2">
+            <ServerPaginationControls
+              :page="currentPage"
+              :page-size="pageSize"
+              :page-count="totalPages"
+              :total-items="totalItems"
+              item-label-singular="consumable"
+              item-label-plural="consumables"
+              :reserve-fab-space="showCreateButton"
+              @update:page="currentPage = $event"
+              @update:page-size="pageSize = $event"
+            />
+          </div>
         </v-card>
       </v-col>
 
-      <!-- Colonne BT en attente (50%) -->
-      <v-col v-if="store.getters.hasPermission('stock:viewReservations')" cols="12" lg="6">
+      <!-- Work orders awaiting parts reservation -->
+      <v-col v-if="store.getters.hasPermission('stock:viewReservations')" cols="12" lg="5">
         <BTStockValidation
           ref="btStockValidationRef"
           @count-updated="btPendingCount = $event"
@@ -102,9 +110,12 @@
     />
 
     <v-dialog v-model="showMagasinFilterDialog" max-width="900px">
-      <v-card class="rounded-lg">
-        <v-card-title class="d-flex align-center justify-space-between pa-4 pb-2">
-          <span class="text-h6 text-primary font-weight-bold">Filtrer par magasin</span>
+      <v-card>
+        <v-card-title class="d-flex align-center justify-space-between px-5 pt-5 pb-3">
+          <div>
+            <div class="sh-eyebrow mb-0">Inventory filter</div>
+            <div class="sh-section-title">Filter by warehouse</div>
+          </div>
           <v-btn icon size="small" variant="text" @click="showMagasinFilterDialog = false">
             <v-icon>mdi-close</v-icon>
           </v-btn>
@@ -112,7 +123,7 @@
 
         <v-divider />
 
-        <v-card-text class="pa-4">
+        <v-card-text class="pa-5">
           <MagasinFilter
             v-model:selectedMagasin="selectedMagasin"
             :magasins="magasins"
@@ -126,21 +137,21 @@
 
         <v-card-actions class="pa-4">
           <v-btn prepend-icon="mdi-plus" variant="text" color="primary" @click="handleCreateMagasin">
-            Ajouter un magasin
+            Add warehouse
           </v-btn>
           <v-spacer />
           <v-btn variant="outlined" @click="handleCancelFilter">
-            Réinitialiser
+            Reset
           </v-btn>
           <v-btn color="primary" variant="flat" @click="handleApplyFilter">
-            Fermer
+            Close
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
     <v-dialog v-model="showMagasinFormDialog" max-width="500px">
-      <v-card class="rounded-lg">
+      <v-card>
         <MagasinForm
           :magasin="magasinToEdit"
           @created="handleMagasinCreated"
@@ -153,9 +164,9 @@
     <ConfirmationModal
       v-model="showArchiveDialog"
       type="warning"
-      title="Confirmer l'archivage"
-      message="Êtes-vous sûr de vouloir archiver le magasin ?\nIl ne sera plus visible dans la liste des magasins."
-      confirm-text="Archiver"
+      title="Confirm archive"
+      message="Are you sure you want to archive this warehouse?\nIt will no longer be visible in the warehouse list."
+      confirm-text="Archive"
       :loading="archiving"
       @confirm="archiveMagasin"
       @cancel="handleCancelArchive"
@@ -180,15 +191,15 @@ import { API_BASE_URL } from '@/utils/constants';
 const props = defineProps({
   title: {
     type: String,
-    default: 'Liste des consommables',
+    default: 'Consumables List',
   },
   createButtonText: {
     type: String,
-    default: 'Ajouter un consommable',
+    default: 'Add consumable',
   },
   noDataText: {
     type: String,
-    default: 'Aucun consommable trouvé',
+    default: 'No consumables found',
   },
 });
 
@@ -216,9 +227,9 @@ const magasins = computed(() => magasinsApi.data.value || []);
 const showCreateButton = computed(() => store.getters.hasPermission('cons:create'));
 
 const tableHeaders = [
-  { title: 'Nom', key: 'designation', sortable: true },
-  { title: 'Magasin', key: 'magasin_nom' },
-  { title: 'Quantité', key: 'quantite', sortable: true, align: 'center' },
+  { title: 'Name', key: 'designation', sortable: true },
+  { title: 'Warehouse', key: 'magasin_nom' },
+  { title: 'Quantity', key: 'quantite', sortable: true, align: 'center' },
 ];
 
 const {
@@ -278,15 +289,15 @@ const displayedConsommables = computed(() =>
 
 const currentSubtitle = computed(() => {
   if (selectedMagasin.value === null) {
-    return `${totalItems.value} consommable(s) au total`;
+    return `${totalItems.value} consumable(s) in total`;
   }
 
   const magasin = magasins.value.find((item) => item.id === selectedMagasin.value);
-  return magasin ? `Magasin : ${magasin.nom} - ${totalItems.value} consommable(s)` : '';
+  return magasin ? `Warehouse: ${magasin.nom} - ${totalItems.value} consumable(s)` : '';
 });
 
 const getQuantiteColor = (quantite, seuil) => {
-  if (quantite === 0) return 'error';
+  if (quantite === 0) return 'danger';
   if (seuil !== null && seuil !== undefined && quantite <= seuil) return 'warning';
   return 'success';
 };
@@ -295,7 +306,7 @@ const fetchMagasins = async () => {
   try {
     await magasinsApi.get('magasins/');
   } catch (error) {
-    errorMessage.value = 'Erreur lors du chargement des magasins';
+    errorMessage.value = 'Error loading warehouses';
   }
 };
 
@@ -355,7 +366,7 @@ const archiveMagasin = async () => {
 
     showArchiveDialog.value = false;
   } catch (error) {
-    errorMessage.value = 'Erreur lors de l\'archivage du magasin';
+    errorMessage.value = 'Error archiving the warehouse';
   } finally {
     archiving.value = false;
     magasinToArchive.value = null;
@@ -382,15 +393,16 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.filter-btn {
-  background-color: #F1F5FF !important;
-  color: #05004E !important;
-  text-transform: none !important;
-  font-weight: 500;
-  letter-spacing: normal !important;
+.sh-inventory-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
-.filter-btn:hover {
-  background-color: #E4EBFF !important;
+.sh-toolbar-btn { flex: none; }
+.sh-toolbar-search {
+  min-width: 220px;
+  flex: 1 1 240px;
+  max-width: 340px;
 }
 </style>

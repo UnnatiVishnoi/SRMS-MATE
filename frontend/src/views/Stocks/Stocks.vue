@@ -1,7 +1,7 @@
 <template>
   <ConsommableList
-    title="Stock de consommables"
-    create-button-text="Ajouter un consommable"
+    title="Consumables Stock"
+    create-button-text="Add Consumable"
     @create="handleCreate"
     @row-click="handleRowClick"
   />

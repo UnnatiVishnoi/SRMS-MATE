@@ -1,13 +1,18 @@
 ﻿<template>
-  <v-container>
+  <div class="sh-page sh-form-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
     <FabricantForm
-      title="Créer un fabricant"
-      submit-button-text="Créer le fabricant"
+      title="Create Manufacturer"
+      submit-button-text="Create Manufacturer"
       @created="handleCreated"
       @close="handleClose"
     />
-  </v-container>
+  </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 960px; }
+</style>
 
 <script setup>
 import { useRouter } from 'vue-router'

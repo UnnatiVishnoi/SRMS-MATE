@@ -18,14 +18,14 @@ class ExportView(APIView):
         
         if not export_type:
             return Response(
-                {"error": "Le paramètre 'exportType' est requis."}, 
+                {"error": "The 'exportType' parameter is required."}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
             
         exporter_class = exportRegistry.get(export_type)
         if not exporter_class:
             return Response(
-                {"error": f"L'exportType '{export_type}' n'est pas reconnu. Types disponibles: {list(exportRegistry.keys())}"}, 
+                {"error": f"Unknown exportType '{export_type}'. Available types: {list(exportRegistry.keys())}"}, 
                 status=status.HTTP_404_NOT_FOUND
             )
             
@@ -36,7 +36,7 @@ class ExportView(APIView):
             qs = exporter_instance.get_queryset()
             if not qs.exists():
                 return Response(
-                    {"error": "Pas de données pour ces paramètres"},
+                    {"error": "No data for these parameters"},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -44,7 +44,7 @@ class ExportView(APIView):
             return exporter_instance.export()
         except Exception as e:
             return Response(
-                {"error": f"Une erreur s'est produite lors de l'export: {str(e)}"},
+                {"error": f"An error occurred during export: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
@@ -58,14 +58,14 @@ class ExportFieldsView(APIView):
         
         if not export_type:
             return Response(
-                {"error": "Le paramètre 'exportType' est requis."}, 
+                {"error": "The 'exportType' parameter is required."}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
             
         exporter_class = exportRegistry.get(export_type)
         if not exporter_class:
             return Response(
-                {"error": f"L'exportType '{export_type}' n'est pas reconnu."}, 
+                {"error": f"Unknown exportType '{export_type}'."}, 
                 status=status.HTTP_404_NOT_FOUND
             )
             
@@ -81,6 +81,6 @@ class ExportFieldsView(APIView):
             return Response({"fields": fields}, status=status.HTTP_200_OK)
         except Exception as e:
             return Response(
-                {"error": f"Erreur de récupération des champs: {str(e)}"},
+                {"error": f"Error retrieving fields: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

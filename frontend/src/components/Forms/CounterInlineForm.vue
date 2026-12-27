@@ -2,28 +2,28 @@
   <v-form @submit.prevent="handleSave">
     <v-row dense>
       <v-col cols="12" md="6">
-        <FormField v-model="counterLocal.nomCompteur" field-name="nomCompteur" label="Nom du compteur"
-          placeholder="Saisir le nom du compteur" counter="100" />
+        <FormField v-model="counterLocal.nomCompteur" field-name="nomCompteur" label="Counter name"
+          placeholder="Enter the counter name" counter="100" />
       </v-col>
 
       <v-col cols="12" md="6">
         <FormField v-model="counterLocal.valeurCourante" field-name="valeurCourante"
-          :type="counterLocal.type === 'Calendaire' ? 'date' : 'number'" label="Valeur actuelle" placeholder="0"
+          :type="counterLocal.type === 'Calendaire' ? 'date' : 'number'" label="Current value" placeholder="0"
           min="0" />
       </v-col>
 
       <v-col cols="12" md="6">
-        <FormSelect v-model="counterLocal.unite" field-name="unite" label="Unité" v-if="showUniteSelect"
+        <FormSelect v-model="counterLocal.unite" field-name="unite" label="Unit" v-if="showUniteSelect"
           :items="COUNTER_UNITS" item-title="title" item-value="value" />
       </v-col>
 
       <v-col cols="12" md="6" v-if="!(isEditMode && counterLocal.type === 'Calendaire')">
-        <FormSelect v-model="counterLocal.type" field-name="type" label="Type de compteur"
+        <FormSelect v-model="counterLocal.type" field-name="type" label="Counter type"
           :items="counterTypeOptions" />
       </v-col>
 
       <v-col cols="12" md="6">
-        <FormCheckbox v-model="counterLocal.estPrincipal" field-name="estPrincipal" label="Compteur principal" />
+        <FormCheckbox v-model="counterLocal.estPrincipal" field-name="estPrincipal" label="Main counter" />
       </v-col>
     </v-row>
 
@@ -31,9 +31,9 @@
 
     <v-card-actions class="px-0 pt-4">
       <v-spacer />
-      <v-btn variant="text" @click="handleCancel">Annuler</v-btn>
+      <v-btn variant="text" @click="handleCancel">Cancel</v-btn>
       <v-btn type="submit" color="primary" :disabled="!isValid">
-        {{ isEditMode ? 'Modifier le compteur' : 'Ajouter le compteur' }}
+        {{ isEditMode ? 'Edit counter' : 'Add counter' }}
       </v-btn>
     </v-card-actions>
   </v-form>
@@ -82,8 +82,8 @@ watch(
 // Affiche le select d'unité uniquement si ce n'est pas calendaire
 const showUniteSelect = computed(() => counterLocal.value.type !== 'Calendaire')
 const counterTypeOptions = [
-  { title: 'Calendrier', value: 'Calendaire' },
-  { title: 'Numérique',  value: 'Numérique'  }
+  { title: 'Calendar', value: 'Calendaire' },
+  { title: 'Numeric',  value: 'Numérique'  }
 ]
 
 // Validation
@@ -129,7 +129,7 @@ watch(() => counterLocal.value.type, (newType) => {
 
 const handleSave = () => {
   if (!isValid.value) {
-    localError.value = 'Veuillez remplir tous les champs obligatoires'
+    localError.value = 'Please fill in all required fields'
     return
   }
   localError.value = ''

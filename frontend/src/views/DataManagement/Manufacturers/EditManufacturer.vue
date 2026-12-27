@@ -1,8 +1,9 @@
 ﻿<template>
-  <v-container>
+  <div class="sh-page sh-form-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
     <v-alert v-if="isLoading" type="info" variant="tonal" class="mb-4">
       <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-      Chargement des données...
+      Loading data...
     </v-alert>
 
     <v-alert v-else-if="errorLoading !== ''" type="error" variant="tonal" class="mb-4">
@@ -11,16 +12,20 @@
 
     <FabricantForm
       v-if="!isLoading && manufacturerData"
-      title="Modifier le fabricant"
-      submit-button-text="Enregistrer les modifications"
+      title="Edit Manufacturer"
+      submit-button-text="Save Changes"
       :is-edit="true"
       :initial-data="manufacturerData"
       :connected-user-id="connectedUserId"
       @updated="handleUpdated"
       @close="handleClose"
     />
-  </v-container>
+  </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 960px; }
+</style>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
@@ -52,7 +57,7 @@ const loadManufacturerData = async () => {
     isLoading.value = false;
   } catch (error) {
     console.error("Error loading manufacturer data:", error);
-    errorLoading.value = "Erreur lors du chargement des données du fabricant";
+    errorLoading.value = "Error loading manufacturer data";
     isLoading.value = false;
   } finally {
     isLoading.value = false;
@@ -79,7 +84,7 @@ const handleSubmit = async () => {
     manufacturerData.value = await api.get(`fabricants/${manufacturerId}`)
   } catch (error) {
     console.error('Error loading manufacturer data:', error)
-    errorLoading.value = 'Erreur lors du chargement des données du fabricant'
+    errorLoading.value = 'Error loading manufacturer data'
   } finally {
     isLoading.value = false
   }

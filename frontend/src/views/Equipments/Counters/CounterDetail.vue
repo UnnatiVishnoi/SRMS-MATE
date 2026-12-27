@@ -3,46 +3,46 @@
     <!-- Titre -->
     <v-card-title class="d-flex align-center">
       <v-icon left>mdi-counter</v-icon>
-      <span>Détails du compteur</span>
+      <span>Counter Details</span>
     </v-card-title>
 
     <v-card-text v-if="!loading && counter">
       <!-- Informations générales du compteur -->
       <v-sheet class="pa-4 mb-4" elevation="2" rounded>
-        <h3 class="mb-3 text-blue-darken-3">Informations du compteur</h3>
+        <h3 class="mb-3 text-blue-darken-3">Counter Information</h3>
 
         <v-row dense>
           <v-col cols="12" md="4">
-            <strong>Nom :</strong>
+            <strong>Name:</strong>
             <div class="text-h6">{{ counter.nomCompteur }}</div>
           </v-col>
 
           <v-col cols="12" md="4">
-            <strong>Valeur actuelle :</strong>
+            <strong>Current Value:</strong>
             <div class="text-h6">{{ counter.type === "Calendaire" ? formatCalendarDate(counter.valeurCourante) :
               counter.valeurCourante }}</div>
           </v-col>
           <v-col cols="12" md="4" v-if="counter.type !== 'Calendaire'">
-            <strong>Unité :</strong>
+            <strong>Unit:</strong>
             <div class="text-h6">{{ counter.unite }}</div>
           </v-col>
         </v-row>
 
         <v-row dense class="mt-2">
           <v-col cols="12" md="4">
-            <strong>Statut :</strong>
+            <strong>Status:</strong>
             <v-chip :color="counter.estPrincipal ? 'primary' : 'grey'" label class="ml-2" size="small">
-              {{ counter.estPrincipal ? "Principal" : "Secondaire" }}
+              {{ counter.estPrincipal ? "Main" : "Secondary" }}
             </v-chip>
           </v-col>
 
           <v-col cols="12" md="4">
-            <strong>Équipement :</strong>
+            <strong>Equipment:</strong>
             <div>{{ counter.equipement_info?.designation || "—" }}</div>
           </v-col>
 
           <v-col cols="12" md="4">
-            <strong>Lieu :</strong>
+            <strong>Location:</strong>
             <div>{{ counter.equipement_info?.lieu?.nomLieu || "—" }}</div>
           </v-col>
         </v-row>
@@ -50,7 +50,7 @@
 
       <!-- Liste des seuils avec plans de maintenance -->
       <div v-if="counter.seuils && counter.seuils.length > 0">
-        <h3 class="mb-3">Maintenances préventives associées</h3>
+        <h3 class="mb-3">Associated Preventive Maintenance</h3>
 
         <v-expansion-panels multiple v-model="openedPanels">
           <v-expansion-panel v-for="(seuil, index) in counter.seuils" :key="seuil.id">
@@ -60,14 +60,14 @@
                   <v-col cols="4" class="text-left">
                     <div class="d-flex align-center">
                       <v-icon left>mdi-calendar-clock</v-icon>
-                      <strong class="ml-2">{{ counter.type === 'Calendaire' ? 'Périodicité' : 'Seuil' }} {{ index + 1 }}</strong>
+                      <strong class="ml-2">{{ counter.type === 'Calendaire' ? 'Frequency' : 'Threshold' }} {{ index + 1 }}</strong>
                     </div>
                   </v-col>
                   <v-col cols="6" class="text-left">
                     <div v-if="seuil.planMaintenance" class="text-truncate">
                       {{ seuil.planMaintenance.nom }}
                     </div>
-                    <div v-else class="text-grey">Aucun plan de maintenance associé</div>
+                    <div v-else class="text-grey">No maintenance plan associated</div>
                   </v-col>
                   <v-col cols="2" class="text-right">
                     <v-chip :color="getProgressionColor(seuil)" size="small" label>
@@ -81,30 +81,30 @@
             <v-expansion-panel-text>
               <!-- Détails du seuil -->
               <v-sheet class="pa-3 mb-3" elevation="1" rounded>
-                <h4 class="mb-2">Détails du seuil</h4>
+                <h4 class="mb-2">Threshold Details</h4>
                 <v-row dense>
                   <v-col cols="12" md="3">
-                    <strong>Dernière intervention :</strong>
+                    <strong>Last Intervention:</strong>
                     <div>{{ formatLastIntervention(seuil.derniereIntervention) }}</div>
                   </v-col>
                   <v-col cols="12" md="3">
-                    <strong>Prochaine maintenance :</strong>
+                    <strong>Next Maintenance:</strong>
                     <div>{{ formatNextMaintenance(seuil.prochaineMaintenance) }}</div>
                   </v-col>
                   <v-col cols="12" md="3">
-                    <strong>Intervalle :</strong>
+                    <strong>Interval:</strong>
                     <div>{{ formatIntervalle(seuil.ecartInterventions) }}</div>
                   </v-col>
                   <v-col cols="12" md="3">
-                    <strong class="mr-2">Type de seuil :</strong>
+                    <strong class="mr-2">Threshold Type:</strong>
                     <v-chip :color="seuil.estGlissant ? 'green' : 'orange'" size="small" label>
-                      {{ seuil.estGlissant ? "Glissant" : "Fixe" }}
+                      {{ seuil.estGlissant ? "Rolling" : "Fixed" }}
                     </v-chip>
                   </v-col>
                   <v-col cols="12" md="3" v-if="seuil.anticipationJours">
-                    <strong>Déclenchement effectif :</strong>
+                    <strong>Effective Trigger:</strong>
                     <div>{{ formatNextMaintenance(seuil.prochaineMaintenance - seuil.anticipationJours) }}</div>
-                    <div class="text-caption text-grey">{{ seuil.anticipationJours }} jours avant l'échéance</div>
+                    <div class="text-caption text-grey">{{ seuil.anticipationJours }} days before due date</div>
                   </v-col>
                 </v-row>
               </v-sheet>
@@ -112,42 +112,42 @@
               <!-- Plan de maintenance -->
               <div v-if="seuil.planMaintenance">
                 <v-sheet class="pa-3 mb-3" elevation="1" rounded >
-                  <h4 class="mb-2">Opération de maintenance</h4>
+                  <h4 class="mb-2">Maintenance Operation</h4>
 
                   <!-- Informations du PM -->
                   <v-row dense class="mb-3">
                     <v-col cols="12" md="6">
-                      <strong>Nom :</strong>
+                      <strong>Name:</strong>
                       <div>{{ seuil.planMaintenance.nom }}</div>
                     </v-col>
                     <v-col cols="12" md="6">
-                      <strong>Type :</strong>
+                      <strong>Type:</strong>
                       <div>{{ seuil.planMaintenance.type }}</div>
                     </v-col>
                   </v-row>
 
                   <v-row dense class="mb-3">
                     <v-col cols="12">
-                      <strong>Commentaire :</strong>
+                      <strong>Comment:</strong>
                       <div>
-                        {{ seuil.planMaintenance.commentaire || "Aucun commentaire" }}
+                        {{ seuil.planMaintenance.commentaire || "No comment" }}
                       </div>
                     </v-col>
                   </v-row>
 
                   <v-row dense class="mb-3" v-if="seuil.planMaintenance.necessiteHabilitationElectrique || seuil.planMaintenance.necessitePermisFeu">
                     <v-col cols="12">
-                      <strong>Requis :</strong>
+                      <strong>Required:</strong>
                       <div class="d-flex gap-3 mt-1">
                         <v-chip v-if="seuil.planMaintenance.necessiteHabilitationElectrique"
                           color="orange" size="small" label>
                           <v-icon left small>mdi-flash</v-icon>
-                          Habilitation électrique
+                          Electrical Certification
                         </v-chip>
                         <v-chip v-if="seuil.planMaintenance.necessitePermisFeu"
                           color="red" size="small" label>
                           <v-icon left small>mdi-fire</v-icon>
-                          Permis feu
+                          Hot Work Permit
                         </v-chip>
                       </div>
                     </v-col>
@@ -155,10 +155,10 @@
 
                   <!-- Consommables -->
                   <v-sheet class="pa-3 mb-3" elevation="0" rounded border>
-                    <h5 class="mb-2">Consommables nécessaires</h5>
+                    <h5 class="mb-2">Required Consumables</h5>
 
                     <div v-if="!seuil.planMaintenance.consommables?.length" class="text-grey">
-                      Aucun consommable requis
+                      No consumables required
                     </div>
 
                     <v-row v-for="(consommable, consIndex) in seuil.planMaintenance
@@ -168,7 +168,7 @@
                         {{ consommable.designation }}
                       </v-col>
                       <v-col cols="4">
-                        Quantité :
+                        Quantity:
                         {{ consommable.quantite_necessaire || consommable.quantite }}
                       </v-col>
                     </v-row>
@@ -176,16 +176,16 @@
 
                   <!-- Documents -->
                   <v-sheet class="pa-3" elevation="0" rounded border>
-                    <h5 class="mb-2">Documents associés</h5>
+                    <h5 class="mb-2">Associated Documents</h5>
 
                     <div v-if="!seuil.planMaintenance.documents?.length" class="text-grey">
-                      Aucun document
+                      No documents
                     </div>
 
                     <v-row v-for="(doc, docIndex) in seuil.planMaintenance.documents" :key="doc.id" dense
                       class="mb-2 align-center">
                       <v-col cols="3">
-                        <strong>{{ doc.nom || doc.titre || "Sans titre" }}</strong>
+                        <strong>{{ doc.nom || doc.titre || "Untitled" }}</strong>
                       </v-col>
                       <v-col cols="5">
                         <v-icon left small>mdi-file</v-icon>
@@ -208,7 +208,7 @@
 
               <div v-else class="pa-4 text-center text-grey">
                 <v-icon large class="mb-2">mdi-alert-circle-outline</v-icon>
-                <div>Aucun plan de maintenance associé à ce seuil</div>
+                <div>No maintenance plan associated with this threshold</div>
               </div>
 
               <!-- Boutons d'action pour ce seuil -->
@@ -216,7 +216,7 @@
                 <v-btn color="primary" size="small" @click="editSeuil(seuil)"
                   v-if="store.getters.hasPermission('mp:edit')">
                   <v-icon left small>mdi-pencil</v-icon>
-                  Modifier ce seuil
+                  Edit Threshold
                 </v-btn>
               </div>
             </v-expansion-panel-text>
@@ -227,14 +227,14 @@
       <!-- Message si aucun seuil -->
       <div v-else class="pa-4 text-center text-grey">
         <v-icon large class="mb-2">mdi-information-outline</v-icon>
-        <div>Aucun seuil défini pour ce compteur</div>
+        <div>No threshold defined for this counter</div>
       </div>
     </v-card-text>
 
     <!-- Chargement -->
     <v-card-text v-if="loading" class="text-center">
       <v-progress-circular indeterminate></v-progress-circular>
-      <div class="mt-2">Chargement des données...</div>
+      <div class="mt-2">Loading data...</div>
     </v-card-text>
 
     <!-- Erreur -->
@@ -247,23 +247,23 @@
     <v-card-actions>
       <v-btn @click="router.back()" color="grey">
         <v-icon left>mdi-arrow-left</v-icon>
-        Retour
+        Back
       </v-btn>
       <v-spacer />
       <v-btn color="primary" @click="showEditCounterDialog(true);" v-if="store.getters.hasPermission('cp:edit')">
         <v-icon left>mdi-pencil</v-icon>
-        Modifier le compteur
+        Edit Counter
       </v-btn>
       <v-btn color="success" @click="addNewSeuil" v-if="store.getters.hasPermission('mp:create')">
         <v-icon left>mdi-plus</v-icon>
-        Ajouter un seuil
+        Add Threshold
       </v-btn>
     </v-card-actions>
   </v-card>
 
   <v-dialog v-model="showCounterDialog" max-width="1000px">
     <v-card>
-      <v-card-title>Modifier le compteur</v-card-title>
+      <v-card-title>Edit Counter</v-card-title>
       <v-divider></v-divider>
       <v-card-text>
         <CounterInlineForm v-if="counter" :modelValue="counter" :is-edit-mode="true" @save="saveCounter"
@@ -276,7 +276,7 @@
   <v-dialog v-model="showSeuilDialog" max-width="1200px" scrollable>
     <v-card v-if="currentSeuil">
       <v-card-title class="text-h5 pa-4">
-        {{ currentSeuil.id ? "Modifier le seuil" : "Ajouter un nouveau seuil" }}
+        {{ currentSeuil.id ? "Edit Threshold" : "Add New Threshold" }}
       </v-card-title>
       <v-divider></v-divider>
       <v-card-text class="pa-4">
@@ -339,7 +339,7 @@ const countersForSelect = computed(() => {
   return [
     {
       id: counterId,
-      nomCompteur: counter.value.nomCompteur || "Compteur actuel",
+      nomCompteur: counter.value.nomCompteur || "Current Counter",
       unite: counter.value.unite || "heures",
       valeurCourante: counter.value.valeurCourante || 0,
       estPrincipal: counter.value.estPrincipal || false,
@@ -397,7 +397,7 @@ const getProgressionText = (seuil) => {
   const progression = progressionData.value[seuil.id];
   if (progression == null || isNaN(progression)) return "N/A";
 
-  if (progression >= 100) return "Dépassé";
+  if (progression >= 100) return "Overdue";
   return `${Math.round(progression)}%`;
 };
 
@@ -408,7 +408,7 @@ const formatLastIntervention = (days) => {
   if (days === null || days === undefined) return "—";
 
   if (counter.value.type === "Calendaire") {
-    console.log("Formatage date calendaire pour", days);
+    console.log("Formatting calendar date for", days);
     return formatCalendarDate(days);
   } else {
     return `${days} ${counter.value.unite}`;
@@ -430,7 +430,7 @@ const formatIntervalle = (intervalle) => {
 
   if (counter.value.type === "Calendaire") {
     const days = Math.round(intervalle / 1000 / 24 / 60 / 60) - 1; // convertir ms en jours
-    if (days === 0) return "0 jour";
+    if (days === 0) return "0 day";
 
     const years = Math.floor(days / 365);
     const remainingAfterYears = days % 365;
@@ -439,13 +439,13 @@ const formatIntervalle = (intervalle) => {
     const remDays = remainingAfterYears % 30;
 
     const parts = [];
-    if (years) parts.push(`${years} ${years > 1 ? "ans" : "an"}`);
-    if (months) parts.push(`${months} mois`);
-    if (remDays) parts.push(`${remDays} ${remDays > 1 ? "jours" : "jour"}`);
+    if (years) parts.push(`${years} ${years > 1 ? "years" : "year"}`);
+    if (months) parts.push(`${months} month${months > 1 ? "s" : ""}`);
+    if (remDays) parts.push(`${remDays} ${remDays > 1 ? "days" : "day"}`);
 
     return parts.join(" ");
   } else {
-    console.log("Compteur non calendaire - formatIntervalle")
+    console.log("Non-calendar counter - formatIntervalle")
   }
 
   return `${intervalle} ${counter.value.unite}`;
@@ -479,14 +479,14 @@ const loadPage = async () => {
 
   try {
     if (!counterId) {
-      throw new Error("Identifiant compteur invalide");
+      throw new Error("Invalid counter ID");
     }
 
     await fetchCounter();
     await fetchReferentials();
   } catch (e) {
     console.error(e);
-    errorMessage.value = e.message || "Erreur lors du chargement";
+    errorMessage.value = e.message || "Error loading data";
   } finally {
     loading.value = false;
   }
@@ -591,14 +591,14 @@ const closeSeuilDialog = () => {
 
 const saveCounter = async (updatedCounter) => {
   if (!updatedCounter) {
-    successMessage.value = "Aucune modification détectée.";
+    successMessage.value = "No changes detected.";
     return;
   }
 
   // Mode édition
   const changes = detectCounterChanges(updatedCounter);
 
-  console.log("Modifications détectées du compteur :", changes);
+  console.log("Counter changes detected:", changes);
 
   // Ajouter l'ID utilisateur 
   if (Object.keys(changes).length > 0) {
@@ -608,9 +608,9 @@ const saveCounter = async (updatedCounter) => {
     await fetchCounter();
     // Mettre à jour l'original pour que les prochains diffs soient corrects
     originalCounter.value = JSON.parse(JSON.stringify(counter.value));
-    successMessage.value = "Compteur mis à jour avec succès.";
+    successMessage.value = "Counter updated successfully.";
   } else {
-    successMessage.value = "Aucune modification détectée.";
+    successMessage.value = "No changes detected.";
   }
 };
 
@@ -658,7 +658,7 @@ const handleFormSave = (data) => {
   // Si un PM existant est sélectionné
   if (data.pmMode === 'existing' && data.selectedExistingPMId) {
     currentPlan.value.id = data.selectedExistingPMId;
-    console.log("PM existant sélectionné, ID:", data.selectedExistingPMId);
+    console.log("Existing PM selected, ID:", data.selectedExistingPMId);
   }
   
   saveSeuil();
@@ -712,7 +712,7 @@ const saveSeuil = async () => {
       const docsAvecFichier = currentPlan.value.documents.filter(
         (d) => d.file instanceof File
       );
-      console.log("Changements détectés pour le seuil :", seuilDiff);
+      console.log("Changes detected for threshold:", seuilDiff);
 
       docsAvecFichier.forEach((doc, index) => {
         formData.append(`document_${index}`, doc.file);
@@ -782,7 +782,7 @@ const saveSeuil = async () => {
     closeSeuilDialog();
   } catch (e) {
     console.error(e);
-    errorMessage.value = "Erreur lors de la sauvegarde du seuil";
+    errorMessage.value = "Error saving threshold";
   } finally {
     saving.value = false;
   }

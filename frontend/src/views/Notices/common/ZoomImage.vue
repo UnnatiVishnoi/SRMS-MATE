@@ -21,7 +21,7 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="primary" @click="dialog = false">
-            Fermer
+            Close
           </v-btn>
         </v-card-actions>
 

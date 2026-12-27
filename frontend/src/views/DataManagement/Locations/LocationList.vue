@@ -1,7 +1,15 @@
 <template>
-  <v-container class="pa-4" fluid>
+  <div class="sh-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Reference data</div>
+        <h1 class="sh-title">Locations</h1>
+        <p class="sh-subtitle">Browse and maintain the hospital's location hierarchy.</p>
+      </div>
+    </div>
+
     <v-row justify="center">
-      <v-col cols="12" md="8" lg="6">
+      <v-col cols="12" lg="9">
         <v-card class="pa-4">
           <LocationTreeView
             :items="locations"
@@ -14,14 +22,14 @@
       </v-col>
     </v-row>
 
-    <!-- Dialog de modification d'un lieu -->
+    <!-- Edit location dialog -->
     <v-dialog v-model="showEditDialog" max-width="600" scrollable>
       <v-card>
         <v-card-text class="pa-6">
           <LieuForm
             v-if="showEditDialog"
-            title="Modifier le lieu"
-            submit-button-text="Enregistrer"
+            title="Edit Location"
+            submit-button-text="Save"
             :is-edit="true"
             :initial-data="editData"
             :locations="locations"
@@ -31,7 +39,7 @@
         </v-card-text>
       </v-card>
     </v-dialog>
-  </v-container>
+  </div>
 </template>
 
 <script setup>

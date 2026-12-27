@@ -1,65 +1,70 @@
 <template>
   <v-row>
     <v-col cols="6" md="3">
-      <v-card 
-        elevation="1" 
-        class="rounded-lg pa-2 cursor-pointer stat-card stat-card--error"
+      <v-card
+        class="sh-stat cursor-pointer stat-card stat-card--danger"
         :class="{ 'selected-stat': selectedFilter === 'hors-stock' }"
         @click="handleFilterClick('hors-stock')"
       >
         <div class="d-flex align-center justify-space-between">
-          <div>
-            <p class="text-caption stat-card__label mb-0">Hors stock</p>
-            <p class="text-h5 font-weight-bold text-error mb-0">{{ horsStockCount }}</p>
+          <div class="sh-stat-label">
+            <span class="sh-dot" style="background: var(--sh-danger);" />
+            Out of stock
           </div>
-          <v-icon size="32" color="error" class="opacity-50">mdi-alert-circle</v-icon>
+          <v-icon size="22" color="error" class="stat-icon">mdi-alert-circle</v-icon>
         </div>
+        <div class="sh-stat-value text-error">{{ horsStockCount }}</div>
+        <div class="sh-stat-foot">Requires restocking</div>
       </v-card>
     </v-col>
+
     <v-col cols="6" md="3">
-      <v-card 
-        elevation="1" 
-        class="rounded-lg pa-2 cursor-pointer stat-card stat-card--warning"
+      <v-card
+        class="sh-stat cursor-pointer stat-card stat-card--warning"
         :class="{ 'selected-stat': selectedFilter === 'sous-seuil' }"
         @click="handleFilterClick('sous-seuil')"
       >
         <div class="d-flex align-center justify-space-between">
-          <div>
-            <p class="text-caption stat-card__label mb-0">Sous le seuil</p>
-            <p class="text-h5 font-weight-bold text-warning mb-0">{{ sousSeuilCount }}</p>
+          <div class="sh-stat-label">
+            <span class="sh-dot" style="background: var(--sh-warning);" />
+            Below threshold
           </div>
-          <v-icon size="32" color="warning" class="opacity-50">mdi-alert</v-icon>
+          <v-icon size="22" color="warning" class="stat-icon">mdi-alert</v-icon>
         </div>
+        <div class="sh-stat-value text-warning">{{ sousSeuilCount }}</div>
+        <div class="sh-stat-foot">At or under low-stock level</div>
       </v-card>
     </v-col>
+
     <v-col cols="6" md="3">
-      <v-card 
-        elevation="1" 
-        class="rounded-lg pa-2 cursor-pointer stat-card stat-card--success"
+      <v-card
+        class="sh-stat cursor-pointer stat-card stat-card--success"
         :class="{ 'selected-stat': selectedFilter === 'stock-suffisant' }"
         @click="handleFilterClick('stock-suffisant')"
       >
         <div class="d-flex align-center justify-space-between">
-          <div>
-            <p class="text-caption stat-card__label mb-0">Stock suffisant</p>
-            <p class="text-h5 font-weight-bold text-success mb-0">{{ stockSuffisantCount }}</p>
+          <div class="sh-stat-label">
+            <span class="sh-dot" style="background: var(--sh-success);" />
+            In stock
           </div>
-          <v-icon size="32" color="success" class="opacity-50">mdi-check-circle</v-icon>
+          <v-icon size="22" color="success" class="stat-icon">mdi-check-circle</v-icon>
         </div>
+        <div class="sh-stat-value text-success">{{ stockSuffisantCount }}</div>
+        <div class="sh-stat-foot">Healthy stock level</div>
       </v-card>
     </v-col>
+
     <v-col cols="6" md="3">
-      <v-card 
-        elevation="1" 
-        class="rounded-lg pa-2 stat-card stat-card--primary"
-      >
+      <v-card class="sh-stat stat-card stat-card--info">
         <div class="d-flex align-center justify-space-between">
-          <div>
-            <p class="text-caption stat-card__label mb-0">BT en attente</p>
-            <p class="text-h5 font-weight-bold text-primary mb-0">{{ btCount }}</p>
+          <div class="sh-stat-label">
+            <span class="sh-dot" style="background: var(--sh-primary);" />
+            Pending work orders
           </div>
-          <v-icon size="32" color="primary" class="opacity-50">mdi-clipboard-list</v-icon>
+          <v-icon size="22" color="primary" class="stat-icon">mdi-clipboard-list</v-icon>
         </div>
+        <div class="sh-stat-value text-primary">{{ btCount }}</div>
+        <div class="sh-stat-foot">Awaiting parts reservation</div>
       </v-card>
     </v-col>
   </v-row>
@@ -127,48 +132,16 @@ const handleFilterClick = (filterType) => {
 </script>
 
 <style scoped>
-.opacity-50 {
-  opacity: 0.5;
-}
-
-.cursor-pointer {
-  cursor: pointer;
-}
-
-.stat-card {
-  background: rgba(var(--v-theme-on-surface), 0.03);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  transition: all 0.2s ease-in-out;
-}
-
-.stat-card:hover {
+.cursor-pointer { cursor: pointer; }
+.stat-icon { opacity: 0.7; }
+.stat-card { transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+.cursor-pointer:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(var(--v-theme-on-surface), 0.12);
+  border-color: var(--sh-border-strong) !important;
+  box-shadow: var(--sh-shadow-md) !important;
 }
-
-.stat-card__label {
-  color: rgba(var(--v-theme-on-surface), 0.68);
-  font-size: 0.7rem;
-}
-
-.stat-card--error {
-  background: rgba(var(--v-theme-error), 0.1);
-}
-
-.stat-card--warning {
-  background: rgba(var(--v-theme-warning), 0.1);
-}
-
-.stat-card--success {
-  background: rgba(var(--v-theme-success), 0.1);
-}
-
-.stat-card--primary {
-  background: rgba(var(--v-theme-primary), 0.1);
-}
-
 .selected-stat {
-  border: 2px solid rgb(var(--v-theme-primary));
-  box-shadow: 0 4px 12px rgba(var(--v-theme-primary), 0.3);
+  border-color: var(--sh-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--sh-primary), var(--sh-shadow-sm) !important;
 }
 </style>

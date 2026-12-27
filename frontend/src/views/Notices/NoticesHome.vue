@@ -14,10 +14,10 @@
       <v-list-item class="text-center py-4 logo-item" @click="goBack">
         <v-img :src="logo" contain max-width="80" class="mx-auto mb-2" />
         <v-list-item-title v-if="displayTitles" class="font-weight-bold text-h6">
-          GIMAO
+          SmartHospital
         </v-list-item-title>
         <v-list-item-subtitle v-if="displayTitles" class="text-caption text-medium-emphasis">
-          Notices d'utilisation
+          User Guides
         </v-list-item-subtitle>
       </v-list-item>
 
@@ -46,8 +46,8 @@
         <div v-if="!isMobile" class="menu-toggle-wrapper">
           <v-btn variant="tonal" color="primary" class="menu-toggle-btn" @click="toggleMini">
             <v-icon>{{ isMini ? 'mdi-menu-open' : 'mdi-menu' }}</v-icon>
-            <span v-if="!isMini" class="ml-2">Réduire le menu</span>
-            <span v-else-if="isHovered" class="ml-2">Agrandir le menu</span>
+            <span v-if="!isMini" class="ml-2">Collapse Menu</span>
+            <span v-else-if="isHovered" class="ml-2">Expand Menu</span>
           </v-btn>
         </div>
         <v-divider />
@@ -56,7 +56,7 @@
             <template #prepend>
               <v-icon class="ml-3">mdi-arrow-left</v-icon>
             </template>
-            <v-list-item-title v-if="displayTitles">Retour</v-list-item-title>
+            <v-list-item-title v-if="displayTitles">Back</v-list-item-title>
           </v-list-item>
         </v-list>
       </template>
@@ -101,14 +101,14 @@ import NoticeResponsable from '@/views/Notices/NoticeResponsable.vue'
 import vuetify from '@/plugins/vuetify'
 import { toggleTheme } from '@/utils/theme'
 
-import logo from '@/assets/images/LogoGIMAO.png'
+import logo from '@/assets/images/SmartHospitalLogo.svg'
 
 const noticeItems = [
-  { value: 'global', label: 'Générale', icon: 'mdi-book-open-variant' },
-  { value: 'operateur', label: 'Opérateur', icon: 'mdi-account-hard-hat' },
-  { value: 'technicien', label: 'Technicien', icon: 'mdi-wrench' },
-  { value: 'magasinier', label: 'Magasinier', icon: 'mdi-package-variant-closed' },
-  { value: 'responsable', label: 'Responsable', icon: 'mdi-shield-account' },
+  { value: 'global', label: 'General', icon: 'mdi-book-open-variant' },
+  { value: 'operateur', label: 'Operator', icon: 'mdi-account-hard-hat' },
+  { value: 'technicien', label: 'Technician', icon: 'mdi-wrench' },
+  { value: 'magasinier', label: 'Storekeeper', icon: 'mdi-package-variant-closed' },
+  { value: 'responsable', label: 'Manager', icon: 'mdi-shield-account' },
 ]
 
 const tab = ref('global')
@@ -143,7 +143,7 @@ const selectTab = (value) => {
 const isDarkTheme = computed(() => vuetify.theme.global.current.value.dark)
 const themeToggleIcon = computed(() => (isDarkTheme.value ? 'mdi-weather-sunny' : 'mdi-weather-night'))
 const themeToggleLabel = computed(() => (
-  isDarkTheme.value ? 'Activer le mode clair' : 'Activer le mode sombre'
+  isDarkTheme.value ? 'Enable Light Mode' : 'Enable Dark Mode'
 ))
 
 const handleThemeToggle = () => {
@@ -204,14 +204,14 @@ const goBack = () => {
 }
 
 .active-item {
-  background-color: #5d5fef;
+  background-color: #0d9488;
 }
 .active-item .v-list-item-title,
 .active-item .v-icon {
   color: white !important;
 }
 .active-item:hover {
-  background-color: #5d5fef !important;
+  background-color: #0d9488 !important;
 }
 
 .menu-toggle-wrapper {

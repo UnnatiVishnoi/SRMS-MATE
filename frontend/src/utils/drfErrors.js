@@ -5,14 +5,14 @@
  */
 
 const FIELD_LABELS = {
-  nomUtilisateur: "Nom d'utilisateur",
-  prenom: "Prénom",
-  nomFamille: "Nom de famille",
+  nomUtilisateur: "Username",
+  prenom: "First name",
+  nomFamille: "Last name",
   email: "Email",
-  role: "Rôle",
-  actif: "Compte actif",
-  motDePasse: "Mot de passe",
-  motDePasse_confirmation: "Confirmation du mot de passe",
+  role: "Role",
+  actif: "Active account",
+  motDePasse: "Password",
+  motDePasse_confirmation: "Password confirmation",
 };
 
 function asStringArray(value) {
@@ -84,12 +84,12 @@ export function getUserCreateErrorMessage(err) {
   const response = err?.response;
 
   if (!response) {
-    return "Impossible de contacter le serveur. Vérifiez votre connexion ou l'URL de l'API.";
+    return "Unable to contact the server. Check your connection or the API URL.";
   }
 
   const status = response.status;
   if (status >= 500) {
-    return "Erreur serveur lors de la création de l'utilisateur. Réessayez plus tard.";
+    return "Server error while creating the user. Please try again later.";
   }
 
   const data = response.data;
@@ -105,32 +105,32 @@ export function getUserCreateErrorMessage(err) {
   const emailTaken = isUniqueViolation(emailErrors);
 
   if (usernameTaken && emailTaken) {
-    return "Le nom d'utilisateur et l'email sont déjà utilisés.";
+    return "This username and email are already in use.";
   }
   if (usernameTaken) {
-    return "Ce nom d'utilisateur est déjà utilisé.";
+    return "This username is already in use.";
   }
   if (emailTaken) {
-    return "Cet email est déjà utilisé.";
+    return "This email is already in use.";
   }
 
   if (isInvalidEmail(emailErrors)) {
-    return "Adresse e-mail invalide.";
+    return "Invalid email address.";
   }
 
   const roleErrors = errors.role || [];
   if (roleErrors.length && isInvalidPk(roleErrors)) {
-    return "Rôle invalide. Veuillez sélectionner un rôle existant.";
+    return "Invalid role. Please select an existing role.";
   }
 
   // Erreurs mots de passe (si fournis) : mismatch / longueur
   const pwdConfirmErrors = errors.motDePasse_confirmation || [];
   if (anyMatch(pwdConfirmErrors, /(ne correspondent pas|do not match|correspond)/i)) {
-    return "Les mots de passe ne correspondent pas.";
+    return "Passwords do not match.";
   }
   const pwdErrors = errors.motDePasse || [];
   if (anyMatch(pwdErrors, /(at least|minimum|short|trop court|min_length)/i)) {
-    return "Le mot de passe est trop court.";
+    return "The password is too short.";
   }
 
   // Champs requis manquants
@@ -141,9 +141,9 @@ export function getUserCreateErrorMessage(err) {
   if (requiredFields.length) {
     // Petites améliorations d'UX
     if (requiredFields.length === 1) {
-      return `Le champ ${requiredFields[0]} est obligatoire.`;
+      return `The ${requiredFields[0]} field is required.`;
     }
-    return `Champs obligatoires manquants : ${requiredFields.join(", ")}.`;
+    return `Missing required fields: ${requiredFields.join(", ")}.`;
   }
 
   // non_field_errors (ou autre)
@@ -155,15 +155,15 @@ export function getUserCreateErrorMessage(err) {
   if (detail) {
     // On garde detail si déjà lisible. Sinon on met un fallback FR.
     if (/not found|not authenticated|permission/i.test(detail)) {
-      return "Accès refusé ou session expirée.";
+      return "Access denied or session expired.";
     }
     return detail;
   }
 
   const fallback = firstMeaningfulMessage(errors);
   if (fallback) {
-    return `Impossible de créer l'utilisateur : ${fallback}`;
+    return `Unable to create the user: ${fallback}`;
   }
 
-  return "Impossible de créer l'utilisateur. Vérifiez les informations saisies.";
+  return "Unable to create the user. Please check the information entered.";
 }

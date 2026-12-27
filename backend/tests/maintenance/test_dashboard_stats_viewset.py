@@ -19,7 +19,7 @@ def test_should_return_404_when_user_is_not_found(api_factory):
     response = view(request)
 
     assert response.status_code == 404
-    assert response.data["detail"] == "Utilisateur not found"
+    assert response.data["detail"] == "User not found"
 
 
 @pytest.mark.django_db
@@ -57,8 +57,8 @@ def test_should_return_full_stats_when_user_has_dash_stats_full_permission(api_f
     assert response.status_code == 200
     stats = response.data["stats"]
     labels = {entry["label"] for entry in stats}
-    assert "Nombre de DI" in labels
-    assert "Nombre de BT" in labels
+    assert "Number of requests" in labels
+    assert "Number of work orders" in labels
 
 
 @pytest.mark.django_db
@@ -79,9 +79,9 @@ def test_should_return_bt_stats_when_user_has_dash_stats_bt_permission(api_facto
 
     assert response.status_code == 200
     stats = {entry["label"]: entry["value"] for entry in response.data["stats"]}
-    assert stats["Vos BT"] == 2
-    assert stats["Vos BT en cours"] == 1
-    assert stats["Vos BT terminés"] == 1
+    assert stats["Your work orders"] == 2
+    assert stats["Your work orders in progress"] == 1
+    assert stats["Your completed work orders"] == 1
 
 
 @pytest.mark.django_db
@@ -104,5 +104,5 @@ def test_should_use_custom_dash_permission_before_role_permission(api_factory):
 
     assert response.status_code == 200
     labels = [entry["label"] for entry in response.data["stats"]]
-    assert "Vos DI" in labels
-    assert "Nombre de BT" not in labels
+    assert "Your requests" in labels
+    assert "Number of work orders" not in labels

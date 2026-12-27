@@ -1,54 +1,54 @@
 <template>
   <v-container class="doc-page">
-    <h4>Réaliser et documenter une intervention</h4>
+    <h4>Carrying Out and Documenting an Intervention</h4>
 
     <div class="text-body-2 mb-4 mt-2">
-      En tant que technicien ou responsable, vous êtes chargé d'exécuter les Bons de Travail qui vous sont assignés. Cette section vous permet de mettre à jour le statut de l'intervention et d'y apporter toutes les informations nécessaires à son suivi.
+      As a technician or manager, you are responsible for carrying out the Work Orders assigned to you. This section explains how to update the intervention status and add all the information needed to track it.
       <br /><br />
 
-      <strong>Informations visibles sur la fiche d'un Bon de Travail :</strong>
+      <strong>Information shown on a Work Order details page:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Colonne de gauche :</strong> vous y trouverez les informations principales telles que le nom, le type (correctif ou préventif), le statut, le diagnostic métier, la date d'assignation, la date de début prévue, la durée prévue, la date de début réelle, la date de fin et la date de clôture.</li>
-        <li><strong>Colonne de droite :</strong> elle contient des compléments détaillés :
+        <li><strong>Left column:</strong> main information such as the name, type (corrective or preventive), status, technical diagnostic, assignment date, scheduled start date, planned duration, actual start date, end date, and closure date.</li>
+        <li><strong>Right column:</strong> additional details:
           <ul class="ml-4 mt-2">
-            <li><strong>Commentaires :</strong> commentaire général et commentaire de refus de clôture éventuel.</li>
-            <li><strong>Affectation :</strong> le responsable de l'intervention et les utilisateurs assignés.</li>
-            <li><strong>Demande d'intervention associée :</strong> nom, commentaire, demandeur et date de création de la DI originale.</li>
-            <li><strong>Équipement :</strong> référence, désignation, lieu et statut de l'équipement concerné.</li>
-            <li><strong>Documents :</strong> nom, type et boutons pour télécharger ou supprimer les fichiers joints.</li>
-            <li><strong>Consommables :</strong> l'image, la désignation et la quantité des pièces demandées pour le BT.</li>
+            <li><strong>Comments:</strong> general comment and any closure rejection comment.</li>
+            <li><strong>Assignment:</strong> the person in charge of the intervention and the assigned users.</li>
+            <li><strong>Associated Intervention Request:</strong> name, comment, requester, and creation date of the original DI.</li>
+            <li><strong>Equipment:</strong> reference, description, location, and status of the equipment concerned.</li>
+            <li><strong>Documents:</strong> name, type, and buttons to download or delete attachments.</li>
+            <li><strong>Consumables:</strong> image, description, and quantity of the parts requested for the Work Order.</li>
           </ul>
         </li>
       </ul>
 
-      <ZoomImage v-if="detailBtImg" :src="detailBtImg" alt="Détail du Bon de Travail" />
+      <ZoomImage v-if="detailBtImg" :src="detailBtImg" alt="Work Order Details" />
 
-      <strong>Le cycle de vie d'une intervention :</strong>
+      <strong>The intervention lifecycle:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Démarrer une intervention</strong> : depuis le détail du BT, cliquez sur l'action <strong>Démarrer</strong> lorsque vous commencez physiquement les travaux. Le statut du BT passe alors à <em>En cours</em> et l'heure de début est officiellement enregistrée.</li>
-        <li><strong>Terminer une intervention</strong> : une fois les réparations achevées et les équipements remis en fonction, cliquez sur <strong>Terminer</strong>. Le statut passe à <em>Terminé</em> et l'heure de fin est sauvegardée, ce qui permet notamment de calculer le temps passé sur l'intervention.</li>
+        <li><strong>Starting an intervention</strong>: from the Work Order details, click the <strong>Start</strong> action when you physically begin the work. The Work Order status then changes to <em>In Progress</em> and the start time is officially recorded.</li>
+        <li><strong>Finishing an intervention</strong>: once the repairs are complete and the equipment is back in service, click <strong>Finish</strong>. The status changes to <em>Completed</em> and the end time is saved, which is used in particular to calculate the time spent on the intervention.</li>
       </ul>
 
-      <ZoomImage v-if="demarrerBtImg" :src="demarrerBtImg" alt="Démarrer l'intervention" />
-      <ZoomImage v-if="terminerBtImg" :src="terminerBtImg" alt="Terminer l'intervention" />
+      <ZoomImage v-if="demarrerBtImg" :src="demarrerBtImg" alt="Starting the Intervention" />
+      <ZoomImage v-if="terminerBtImg" :src="terminerBtImg" alt="Finishing the Intervention" />
 
-      <strong>Documenter l'intervention (Compte-rendu) :</strong>
+      <strong>Documenting the intervention (Report):</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Diagnostic et commentaires :</strong> à tout moment de l'intervention, vous pouvez modifier le compte-rendu du BT pour y consigner votre diagnostic, noter les difficultés rencontrées ou préciser le travail qui a été effectué.</li>
-        <li><strong>Pièces jointes :</strong> n'hésitez pas à télécharger des documents pertinents pour clôturer correctement le dossier (photos avant/après, rapport d'intervention constructeur, etc.).</li>
+        <li><strong>Diagnostic and comments:</strong> at any point during the intervention, you can update the Work Order report to record your diagnostic, note any difficulties encountered, or specify the work performed.</li>
+        <li><strong>Attachments:</strong> do not hesitate to upload relevant documents to properly close out the file (before/after photos, manufacturer's intervention report, etc.).</li>
       </ul>
 
-      <strong>Consommation de pièces détachées :</strong>
+      <strong>Consuming spare parts:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Demander des pièces :</strong> si vous avez besoin de matériel pour l'intervention, vous pouvez en faire la demande via la section "Consommables" de l'intervention. Indiquez la quantité requise et le produit désiré.</li>
-        <li><strong>Déduction du stock :</strong> La demande sera évaluée et validée par le magasinier ou le responsable. Une fois validée par ces derniers (ou lors de la clôture), le stock sera automatiquement mis à jour.</li>
+        <li><strong>Requesting parts:</strong> if you need materials for the intervention, you can request them via the "Consumables" section of the intervention. Indicate the required quantity and the desired product.</li>
+        <li><strong>Inventory deduction:</strong> The request will be reviewed and approved by the storekeeper or the manager. Once approved by them (or upon closure), inventory will be updated automatically.</li>
       </ul>
 
-      <ZoomImage v-if="detailBtEditImg" :src="detailBtEditImg" alt="Modifier le Bon de Travail" />
+      <ZoomImage v-if="detailBtEditImg" :src="detailBtEditImg" alt="Editing the Work Order" />
 
-      <strong>N'oubliez pas de valider vos modifications avant de quitter la page.</strong>
+      <strong>Remember to save your changes before leaving the page.</strong>
 
-      <ZoomImage v-if="modifBtImg" :src="modifBtImg" alt="Valider les modifications du Bon de Travail" />
+      <ZoomImage v-if="modifBtImg" :src="modifBtImg" alt="Saving Work Order Changes" />
 
     </div>
   </v-container>

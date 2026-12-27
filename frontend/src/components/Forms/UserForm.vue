@@ -2,6 +2,7 @@
 	<BaseForm
 		v-model="formData"
 		:title="title"
+		title-class="sh-section-title"
 		:loading="loading"
 		:validation-schema="validationSchema"
 		:error-message="errorMessage"
@@ -15,26 +16,26 @@
 		cancel-button-class="mt-2 mr-3"
 	>
 		<template #default>
-			<!-- Photo de profil -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Photo de profil</h4>
+			<!-- Profile photo -->
+			<div class="sh-form-section">
+				<div class="sh-section-title mb-3">Profile Photo</div>
 				<ProfilPicForm
 					ref="profilPicFormRef"
 					v-model="formData.photoProfil"
 					:existing-photo-path="existingPhotoPath"
 					@delete-existing="onDeleteExistingPhoto"
 				/>
-			</v-sheet>
+			</div>
 
-			<!-- Informations -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Informations</h4>
+			<!-- Information -->
+			<div class="sh-form-section">
+				<div class="sh-section-title mb-3">Information</div>
 				<v-row dense>
 					<v-col cols="12" md="6">
 						<FormField
 							v-model="formData.nomUtilisateur"
 							field-name="nomUtilisateur"
-							label="Nom d'utilisateur"
+							label="Username"
 							placeholder="jdupont, marie.martin..."
 						/>
 					</v-col>
@@ -45,7 +46,7 @@
 							field-name="email"
 							label="Email"
 							type="email"
-							placeholder="utilisateur@exemple.com"
+							placeholder="user@example.com"
 						/>
 					</v-col>
 
@@ -53,8 +54,8 @@
 						<FormField
 							v-model="formData.prenom"
 							field-name="prenom"
-							label="Prénom"
-							placeholder="Marie, Jean..."
+							label="First name"
+							placeholder="Marie, John..."
 						/>
 					</v-col>
 
@@ -62,8 +63,8 @@
 						<FormField
 							v-model="formData.nomFamille"
 							field-name="nomFamille"
-							label="Nom de famille"
-							placeholder="Dupont, Martin..."
+							label="Last name"
+							placeholder="Dupont, Smith..."
 						/>
 					</v-col>
 
@@ -71,13 +72,13 @@
 						<FormSelect
 							v-model="formData.role"
 							field-name="role"
-							label="Rôle"
+							label="Role"
 							:items="roleOptions"
 							item-title="label"
 							item-value="value"
-							placeholder="Sélectionner un rôle"
+							placeholder="Select a role"
 							:disabled="isEditingSelf"
-							:hint="isEditingSelf ? 'Vous ne pouvez pas modifier votre propre rôle' : ''"
+							:hint="isEditingSelf ? 'You cannot change your own role' : ''"
 							:persistent-hint="isEditingSelf"
 						/>
 					</v-col>
@@ -86,28 +87,28 @@
 						<FormCheckbox
 							v-model="formData.actif"
 							field-name="actif"
-							label="Compte actif"
+							label="Active account"
 							:disabled="isEditingSelf"
-							:hint="isEditingSelf ? 'Vous ne pouvez pas désactiver votre propre compte' : ''"
+							:hint="isEditingSelf ? 'You cannot deactivate your own account' : ''"
 							:persistent-hint="isEditingSelf"
 						/>
 					</v-col>
 				</v-row>
-			</v-sheet>
+			</div>
 
-			<!-- Mot de passe (mode édition uniquement) -->
-			<v-sheet v-if="isEdit" class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Modifier le mot de passe</h4>
+			<!-- Password (edit mode only) -->
+			<div v-if="isEdit" class="sh-form-section">
+				<div class="sh-section-title mb-2">Change Password</div>
 				<p class="text-body-2 text-medium-emphasis mb-4">
-					Remplissez les champs ci-dessous uniquement si vous souhaitez modifier le mot de passe.
-					Si l'utilisateur n'a jamais eu de mot de passe, laissez le champ "Ancien mot de passe" vide.
+					Only fill in the fields below if you want to change the password.
+					If the user has never had a password, leave the "Current password" field empty.
 				</p>
 				<v-row dense>
     <v-col v-if="isEditingSelf" cols="12" md="4">
         <FormField
             v-model="passwordForm.ancien"
             field-name="ancien"
-            label="Ancien mot de passe"
+            label="Current password"
             type="password"
             placeholder="••••••••"
         />
@@ -116,7 +117,7 @@
         <FormField
             v-model="passwordForm.nouveau"
             field-name="nouveau"
-            label="Nouveau mot de passe"
+            label="New password"
             type="password"
             placeholder="••••••••"
             :rules="nouveauMotDePasseRules"
@@ -126,7 +127,7 @@
         <FormField
             v-model="passwordForm.confirmation"
             field-name="confirmation"
-            label="Confirmer le mot de passe"
+            label="Confirm password"
             type="password"
             placeholder="••••••••"
             :rules="confirmationMotDePasseRules"
@@ -135,10 +136,27 @@
 
 
 				</v-row>
-			</v-sheet>
+			</div>
 		</template>
 	</BaseForm>
 </template>
+
+<style scoped>
+.sh-form-section {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { computed, ref, watch } from 'vue';
@@ -154,11 +172,11 @@ import { getUserCreateErrorMessage } from '@/utils/drfErrors';
 const props = defineProps({
 	title: {
 		type: String,
-		default: 'Utilisateur'
+		default: 'User'
 	},
 	submitButtonText: {
 		type: String,
-		default: 'Enregistrer'
+		default: 'Save'
 	},
 	submitButtonColor: {
 		type: String,
@@ -242,11 +260,11 @@ const validationSchema = {
 
 // Règles de validation pour les champs mot de passe (hors schéma)
 const nouveauMotDePasseRules = [
-	(v) => !v || v.length >= 8 || '8 caractères minimum',
+	(v) => !v || v.length >= 8 || 'Minimum 8 characters',
 ];
 
 const confirmationMotDePasseRules = [
-	(v) => !passwordForm.value.nouveau || v === passwordForm.value.nouveau || 'Les mots de passe ne correspondent pas',
+	(v) => !passwordForm.value.nouveau || v === passwordForm.value.nouveau || 'Passwords do not match',
 ];
 
 // Initialisation des données
@@ -311,7 +329,7 @@ const save = async () => {
 const passwordFilled = !!(passwordForm.value.nouveau && passwordForm.value.confirmation)
 if (props.isEdit && !hasChanges() && !passwordFilled) {
     loading.value = false;
-    errorMessage.value = 'Aucune modification détectée.';
+    errorMessage.value = 'No changes detected.';
     return;
 }
 
@@ -349,7 +367,7 @@ if (props.isEdit && !hasChanges() && !passwordFilled) {
 		if (props.isEdit) {
 const updatedUser = await api.put(`utilisateurs/${props.userId}/`, payload);
 emit('user-sync', updatedUser);
-successMessage.value = 'Utilisateur modifié avec succès.';
+successMessage.value = 'User updated successfully.';
 
 // Mise à jour du mot de passe si les champs sont remplis
 if (passwordForm.value.nouveau && passwordForm.value.confirmation) {
@@ -361,7 +379,7 @@ setTimeout(() => {
 }, 800);
 	} else {
 			const created = await api.post('utilisateurs/', payload);
-			successMessage.value = 'Utilisateur créé avec succès.';
+			successMessage.value = 'User created successfully.';
 			setTimeout(() => {
 				emit('created', created);
 			}, 800);
@@ -369,7 +387,7 @@ setTimeout(() => {
 	} catch (e) {
 		console.error('Error saving user:', e);
 		errorMessage.value = props.isEdit
-			? "Erreur lors de la modification de l'utilisateur."
+			? "Error updating the user."
 			: getUserCreateErrorMessage(e);
 	} finally {
 		loading.value = false;
@@ -379,7 +397,7 @@ setTimeout(() => {
 // Mise à jour du mot de passe
 const handlePasswordUpdate = async () => {
 	if (!props.userId) {
-		errorMessage.value = "Impossible de modifier le mot de passe : id manquant.";
+		errorMessage.value = "Unable to change the password: missing ID.";
 		return;
 	}
 
@@ -392,22 +410,22 @@ const handlePasswordUpdate = async () => {
 
 	const anyPasswordFieldFilled = !!(ancien || nouveau || confirmation);
 	if (!anyPasswordFieldFilled) {
-		errorMessage.value = 'Veuillez renseigner au moins le nouveau mot de passe.';
+		errorMessage.value = 'Please enter at least the new password.';
 		return;
 	}
 
 	if (!nouveau || nouveau.length < 8) {
-		errorMessage.value = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
+		errorMessage.value = 'The new password must be at least 8 characters long.';
 		return;
 	}
 
 	if (!confirmation) {
-		errorMessage.value = 'La confirmation du nouveau mot de passe est requise.';
+		errorMessage.value = 'Confirmation of the new password is required.';
 		return;
 	}
 
 	if (nouveau !== confirmation) {
-		errorMessage.value = 'Les mots de passe ne correspondent pas.';
+		errorMessage.value = 'Passwords do not match.';
 		return;
 	}
 
@@ -420,17 +438,17 @@ try {
             nouveau_motDePasse: nouveau,
             nouveau_motDePasse_confirmation: confirmation,
         });
-        successMessage.value = 'Mot de passe mis à jour avec succès.';
+        successMessage.value = 'Password updated successfully.';
     } else if (ancien && ancien.trim() !== '') {
         await api.post(`utilisateurs/${props.userId}/changer_mot_de_passe/`, {
             ancien_motDePasse: ancien,
             nouveau_motDePasse: nouveau,
             nouveau_motDePasse_confirmation: confirmation,
         });
-        successMessage.value = 'Mot de passe mis à jour avec succès.';
+        successMessage.value = 'Password updated successfully.';
     } else {
         if (!formData.value.nomUtilisateur) {
-            errorMessage.value = "Nom d'utilisateur manquant : impossible de définir un mot de passe.";
+            errorMessage.value = "Missing username: unable to set a password.";
             return;
         }
         await api.post('utilisateurs/definir_mot_de_passe/', {
@@ -438,7 +456,7 @@ try {
             nouveau_motDePasse: nouveau,
             nouveau_motDePasse_confirmation: confirmation,
         });
-        successMessage.value = 'Mot de passe défini avec succès.';
+        successMessage.value = 'Password set successfully.';
     }
 
 		passwordForm.value = { ancien: '', nouveau: '', confirmation: '' };
@@ -447,7 +465,7 @@ try {
 		if (typeof detail === 'string' && detail.trim() !== '') {
 			errorMessage.value = detail;
 		} else {
-			errorMessage.value = "Erreur lors de la mise à jour du mot de passe.";
+			errorMessage.value = "Error updating the password.";
 		}
 	} finally {
 		isChangingPassword.value = false;

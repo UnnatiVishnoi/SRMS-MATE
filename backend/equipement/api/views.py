@@ -100,7 +100,7 @@ class EquipementFormDataView(APIView):
         config = self.SECTION_CONFIG.get(section)
         if config is None:
             return Response(
-                {"error": f"Section inconnue: {section}"},
+                {"error": f"Unknown section: {section}"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -170,7 +170,7 @@ class EquipementFormDataView(APIView):
         except Exception as e:
             return Response(
                 {
-                    "error": "Erreur lors de la récupération des données",
+                    "error": "Error retrieving data",
                     "detail": str(e),
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,

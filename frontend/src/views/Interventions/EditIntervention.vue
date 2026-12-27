@@ -1,34 +1,36 @@
 <template>
-	<v-app>
-		<v-main>
-			<v-container>
-				<v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-					<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-					Chargement des données...
-				</v-alert>
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <h1 class="sh-title">Edit Work Order #{{ bonId }}</h1>
+        <p class="sh-subtitle">Update planning, diagnosis, assigned technicians, documents and consumables.</p>
+      </div>
+      <v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="handleClose">Back</v-btn>
+    </div>
 
-				<v-alert v-if="errorLoading" type="error" variant="tonal" class="mb-4">
-					{{ errorLoading }}
-				</v-alert>
+    <v-alert v-if="errorLoading" type="error" variant="tonal" density="compact" class="mb-4">
+      {{ errorLoading }}
+    </v-alert>
 
-				<InterventionForm
-					v-if="!loading && bonTravailData"
-					:title="`Modifier le bon de travail #${bonId}`"
-					submit-button-text="Enregistrer"
-					submit-button-color="primary"
-					:is-edit="true"
-					:initial-data="bonTravailData"
-					:equipments="equipments"
-					:users="users"
-					:consommables="consommables"
-					:type-documents="typeDocuments"
-					:connected-user-id="connectedUser?.id"
-					@updated="handleUpdated"
-					@close="handleClose"
-				/>
-			</v-container>
-		</v-main>
-	</v-app>
+    <div v-if="loading" class="sh-skeleton" style="height: 320px" aria-label="Loading work order data" />
+
+    <InterventionForm
+      v-else-if="bonTravailData"
+      title=""
+      submit-button-text="Save"
+      submit-button-color="primary"
+      :is-edit="true"
+      :initial-data="bonTravailData"
+      :equipments="equipments"
+      :users="users"
+      :consommables="consommables"
+      :type-documents="typeDocuments"
+      :connected-user-id="connectedUser?.id"
+      @updated="handleUpdated"
+      @close="handleClose"
+    />
+  </v-container>
 </template>
 
 <script setup>
@@ -63,9 +65,6 @@ const toDatetimeLocalValue = (value) => {
 	if (!value) return null;
 	if (typeof value !== 'string') return null;
 
-	// Accepte :
-	// - "2026-01-10 09:00:00.000000" (format DB)
-	// - "2026-01-10T09:00:00" / "2026-01-10T09:00:00.000000" (ISO)
 	const match = value.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
 	if (!match) return null;
 	return `${match[1]}T${match[2]}`;
@@ -112,8 +111,8 @@ const fetchBonTravail = async () => {
 			documents: documentsLines.length ? documentsLines : [{ document_id: null, nomDocument: '', typeDocument_id: null, file: null }]
 		};
 	} catch (error) {
-		console.error('Erreur lors de la récupération des données:', error);
-		errorLoading.value = 'Erreur lors du chargement des données du bon de travail';
+		console.error('Error retrieving data:', error);
+		errorLoading.value = 'Error loading work order data';
 	} finally {
 		loading.value = false;
 	}
@@ -138,8 +137,8 @@ onMounted(async () => {
 			fetchBonTravail()
 		]);
 	} catch (error) {
-		console.error('Erreur lors du chargement:', error);
-		errorLoading.value = 'Erreur lors du chargement des données';
+		console.error('Error loading data:', error);
+		errorLoading.value = 'Error loading data';
 	} finally {
 		loading.value = false;
 	}

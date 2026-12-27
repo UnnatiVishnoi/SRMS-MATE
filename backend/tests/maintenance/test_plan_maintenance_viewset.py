@@ -58,7 +58,7 @@ def test_should_return_400_when_create_receives_invalid_seuil_json(api_factory):
     response = view(request)
 
     assert response.status_code == 400
-    assert "Format JSON invalide" in response.data["error"]
+    assert "Invalid JSON format" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -85,7 +85,7 @@ def test_should_return_400_when_create_without_type_id(api_factory):
     response = view(request)
 
     assert response.status_code == 400
-    assert "type de plan de maintenance" in response.data["error"]
+    assert "maintenance plan type" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -113,7 +113,7 @@ def test_should_return_400_when_create_without_equipment_id(api_factory):
     response = view(request)
 
     assert response.status_code == 400
-    assert "équipement" in response.data["error"]
+    assert "Equipment" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -186,7 +186,7 @@ def test_should_return_400_when_create_without_compteur_id(api_factory):
     response = view(request)
 
     assert response.status_code == 400
-    assert "compteur" in response.data["error"].lower()
+    assert "counter" in response.data["error"].lower()
 
 
 @pytest.mark.django_db
@@ -254,7 +254,7 @@ def test_should_return_400_when_create_with_invalid_consommable_line(api_factory
         response = view(request)
 
     assert response.status_code == 400
-    assert "création du plan de maintenance" in response.data["error"]
+    assert "Error creating maintenance plan" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -321,7 +321,7 @@ def test_should_return_400_when_create_document_has_invalid_type(api_factory):
         response = view(request)
 
     assert response.status_code == 400
-    assert "création des documents" in response.data["error"]
+    assert "Error creating documents" in response.data["error"]
 
 
 @pytest.mark.django_db

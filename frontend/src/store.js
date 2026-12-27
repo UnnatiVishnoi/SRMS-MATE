@@ -71,7 +71,7 @@ export default createStore({
                     }
                 } catch (e) {
                     console.error(
-                        "Erreur lors du chargement de l'utilisateur:",
+                        "Error loading user:",
                         e,
                     );
                     localStorage.removeItem("token");

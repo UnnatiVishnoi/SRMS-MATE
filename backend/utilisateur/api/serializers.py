@@ -1,7 +1,9 @@
 
 
+import re
 from rest_framework import serializers
 from django.contrib.auth.hashers import make_password
+from django.contrib.auth.password_validation import validate_password
 from utilisateur.models import Role, Utilisateur, Log, Permission, UtilisateurPermission, Module
 
 
@@ -186,12 +188,12 @@ class UtilisateurCreateSerializer(serializers.ModelSerializer):
 
         if mot_de_passe in (None, '') or confirmation in (None, ''):
             raise serializers.ValidationError({
-                'motDePasse_confirmation': 'Confirmation du mot de passe requise'
+                'motDePasse_confirmation': 'Password confirmation is required'
             })
 
         if mot_de_passe != confirmation:
             raise serializers.ValidationError({
-                'motDePasse_confirmation': 'Les mots de passe ne correspondent pas'
+                'motDePasse_confirmation': 'Passwords do not match'
             })
         return data
 
@@ -217,6 +219,84 @@ class UtilisateurCreateSerializer(serializers.ModelSerializer):
                 )
 
         return utilisateur
+
+
+class RegisterSerializer(serializers.ModelSerializer):
+    """Public self-registration: creates an active 'Opérateur prod' account with a hashed password."""
+    motDePasse = serializers.CharField(
+        write_only=True,
+        min_length=8,
+        max_length=128,
+        style={'input_type': 'password'}
+    )
+    motDePasse_confirmation = serializers.CharField(
+        write_only=True,
+        style={'input_type': 'password'}
+    )
+
+    class Meta:
+        model = Utilisateur
+        fields = [
+            'nomUtilisateur',
+            'prenom',
+            'nomFamille',
+            'email',
+            'motDePasse',
+            'motDePasse_confirmation',
+        ]
+        extra_kwargs = {
+            'nomUtilisateur': {'required': True, 'allow_blank': False},
+            'prenom': {'required': True, 'allow_blank': False},
+            'nomFamille': {'required': True, 'allow_blank': False},
+            'email': {'required': True, 'allow_blank': False},
+        }
+
+    def validate_nomUtilisateur(self, value):
+        value = value.strip()
+        if not re.match(r'^[A-Za-z0-9._-]{3,50}$', value):
+            raise serializers.ValidationError(
+                'Username must be 3-50 characters and use only letters, numbers, dots, underscores or hyphens.'
+            )
+        if Utilisateur.objects.filter(nomUtilisateur__iexact=value).exists():
+            raise serializers.ValidationError('This username is already taken.')
+        return value
+
+    def validate_email(self, value):
+        value = value.strip().lower()
+        if Utilisateur.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError('This email address is already registered.')
+        return value
+
+    def validate_motDePasse(self, value):
+        validate_password(value)
+        if not re.search(r'[A-Za-z]', value) or not re.search(r'\d', value):
+            raise serializers.ValidationError(
+                'Password must contain at least one letter and one number.'
+            )
+        return value
+
+    def validate(self, data):
+        if data.get('motDePasse') != data.get('motDePasse_confirmation'):
+            raise serializers.ValidationError({
+                'motDePasse_confirmation': 'Passwords do not match'
+            })
+        return data
+
+    def create(self, validated_data):
+        validated_data.pop('motDePasse_confirmation', None)
+        raw_password = validated_data.pop('motDePasse')
+        role = Role.objects.get(nomRole='Opérateur prod')
+        user = Utilisateur(
+            nomUtilisateur=validated_data['nomUtilisateur'],
+            prenom=validated_data['prenom'].strip(),
+            nomFamille=validated_data['nomFamille'].strip(),
+            email=validated_data['email'],
+            role=role,
+            actif=True,
+        )
+        user.set_password(raw_password)
+        user.save()
+        return user
 
 
 class UtilisateurDetailSerializer(serializers.ModelSerializer):
@@ -330,7 +410,7 @@ class ChangePasswordSerializer(serializers.Serializer):
     def validate(self, data):
         if data['nouveau_motDePasse'] != data['nouveau_motDePasse_confirmation']:
             raise serializers.ValidationError({
-                'nouveau_motDePasse_confirmation': 'Les mots de passe ne correspondent pas'
+                'nouveau_motDePasse_confirmation': 'Passwords do not match'
             })
         return data
 
@@ -353,7 +433,7 @@ class DefinirMotDePasseSerializer(serializers.Serializer):
     def validate(self, data):
         if data['nouveau_motDePasse'] != data['nouveau_motDePasse_confirmation']:
             raise serializers.ValidationError({
-                'nouveau_motDePasse_confirmation': 'Les mots de passe ne correspondent pas'
+                'nouveau_motDePasse_confirmation': 'Passwords do not match'
             })
         return data
 

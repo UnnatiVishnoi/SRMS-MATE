@@ -2,25 +2,25 @@
   <div class="py-2">
     <!-- Intro -->
     <div class="text-body-2 mb-4">
-      En tant que technicien, vous réalisez les interventions sur les équipements. Vous pouvez signaler des pannes, gérer vos bons de travail et consulter les équipements et les stocks.
+      As a technician, you carry out interventions on equipment. You can report failures, manage your work orders, and view equipment and inventory.
       <br /><br />
-      L'application distingue deux profils de technicien : le <strong>Technicien prod</strong>, qui traite les bons de travail qui lui sont assignés, et le <strong>Technicien maintenance</strong>, qui dispose en plus de l'accès au calendrier des maintenances et à la création des plans de maintenance préventive.
+      The application distinguishes two technician profiles: the <strong>Production Technician</strong>, who handles the work orders assigned to them, and the <strong>Maintenance Technician</strong>, who also has access to the maintenance calendar and to creating preventive maintenance plans.
     </div>
 
     <!-- Sélecteur de sous-profil -->
     <v-btn-toggle v-model="subRole" mandatory color="primary" class="mb-4" density="comfortable">
-      <v-btn value="Technicien prod">Technicien prod</v-btn>
-      <v-btn value="Technicien maintenance">Technicien maintenance</v-btn>
+      <v-btn value="Technicien prod">Production Technician</v-btn>
+      <v-btn value="Technicien maintenance">Maintenance Technician</v-btn>
     </v-btn-toggle>
 
     <!-- Onglets -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
-      <v-tab value="connexion">Connexion</v-tab>
-      <v-tab value="dashboard">Tableau de bord</v-tab>
-      <v-tab value="di">Demandes d'intervention</v-tab>
-      <v-tab value="bt">Bons de travail</v-tab>
-      <v-tab value="equipements">Équipements</v-tab>
-      <v-tab value="stock">Stocks</v-tab>
+      <v-tab value="connexion">Sign In</v-tab>
+      <v-tab value="dashboard">Dashboard</v-tab>
+      <v-tab value="di">Intervention Requests</v-tab>
+      <v-tab value="bt">Work Orders</v-tab>
+      <v-tab value="equipements">Equipment</v-tab>
+      <v-tab value="stock">Inventory</v-tab>
     </v-tabs>
 
     <v-window v-model="tab">

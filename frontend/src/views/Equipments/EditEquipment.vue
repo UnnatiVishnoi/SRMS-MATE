@@ -2,10 +2,11 @@
   <v-app>
     <v-main>
       <v-container>
-        <BaseForm v-model="formData" :title="`Modifier l'Équipement #${equipmentId}`" :loading="loading"
+        <BaseForm v-model="formData" :title="`Edit Equipment #${equipmentId}`" :loading="loading"
           :error-message="errorMessage" :success-message="successMessage"
-          :loading-message="loadingData ? 'Chargement des données...' : ''" :custom-validation="validateForm"
-          submit-button-text="Enregistrer les modifications" :handleSubmit="handleSubmit">
+          :loading-message="loadingData ? 'Loading data...' : ''" :custom-validation="validateForm"
+          submit-button-text="Save Changes" :handleSubmit="handleSubmit"
+          container-class="sh-page px-4" title-class="sh-title">
           <template #default>
             <EquipmentFormFields
               v-model="formData"
@@ -153,7 +154,7 @@ const handleSubmit = async () => {
   const { hasChanges, changes } = detectChanges();
 
   if (!hasChanges) {
-    errorMessage.value = 'Aucune modification détectée';
+    errorMessage.value = 'No changes detected';
     return;
   }
 
@@ -173,12 +174,12 @@ const handleSubmit = async () => {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
 
-    successMessage.value = 'Équipement modifié avec succès';
+    successMessage.value = 'Equipment updated successfully';
     setTimeout(() => router.back(), 1500);
 
   } catch (e) {
-    console.error('Erreur lors de la modification:', e);
-    errorMessage.value = 'Erreur lors de la modification de l\'équipement';
+    console.error('Error updating equipment:', e);
+    errorMessage.value = 'Error updating equipment';
 
     if (e.response?.data) {
       const errors = Object.entries(e.response.data)
@@ -197,8 +198,8 @@ onMounted(async () => {
     await fetchEquipment(equipmentId.value);
     // Pas besoin de fetchDocs car pas de compteurs en mode édition
   } catch (error) {
-    console.error('Erreur dans onMounted:', error);
-    errorMessage.value = error.message || 'Erreur lors du chargement';
+    console.error('Error in onMounted:', error);
+    errorMessage.value = error.message || 'Error loading data';
   }
 });
 

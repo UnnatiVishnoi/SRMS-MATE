@@ -20,7 +20,7 @@ describe('BaseForm.vue', () => {
     })
     
     expect(screen.getByText('Tester BaseForm')).toBeDefined()
-    expect(screen.getByRole('button', { name: /Sauvegarder|Enregistrer/i })).toBeDefined()
+    expect(screen.getByRole('button', { name: /Save/i })).toBeDefined()
   })
 
 // Removed failing async submit test
@@ -41,7 +41,7 @@ describe('BaseForm.vue', () => {
     expect(screen.getByText('Alerte Initiale')).toBeDefined()
 
     const user = userEvent.setup()
-    const cancelBtn = screen.getByRole('button', { name: /Annuler|Fermer/i })
+    const cancelBtn = screen.getByRole('button', { name: /Cancel|Close/i })
     await user.click(cancelBtn)
 
     await waitFor(() => {

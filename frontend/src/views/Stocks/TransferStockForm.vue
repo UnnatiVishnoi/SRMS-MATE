@@ -2,8 +2,8 @@
   <v-dialog v-model="dialog" max-width="600px">
     <BaseForm
       v-model="formData"
-      title="Transférer du stock"
-      :submit-button-text="'Transférer'"
+      title="Transfer Stock"
+      :submit-button-text="'Transfer'"
       :submit-disabled="remainingStock < 0 || transfers.length === 0"
       :handle-submit="submit"
       :custom-cancel-action="close"
@@ -18,13 +18,13 @@
               :items="availableStores"
               item-title="title"
               item-value="magasin"
-              label="Magasin Source"
+              label="Source Warehouse"
               field-name="sourceStore"
               return-object
             />
 
             <v-divider class="my-4"></v-divider>
-            <div class="text-subtitle-1 mb-2">Vers:</div>
+            <div class="sh-section-title mb-3">Transfer destinations</div>
 
             <!-- Destinations -->
             <div v-for="(transfer, index) in transfers" :key="index" class="transfer-row mb-2">
@@ -34,7 +34,7 @@
                   :items="allStores"
                   item-title="nom"
                   item-value="id"
-                  label="Magasin Destination"
+                  label="Destination Warehouse"
                   field-name="to_magasin"
                   density="compact"
                   hide-details
@@ -43,7 +43,7 @@
               <div class="transfer-quantity">
                 <FormField
                   v-model.number="transfer.quantite"
-                  label="Quantité"
+                  label="Quantity"
                   type="number"
                   min="1"
                   field-name="quantite"
@@ -56,16 +56,20 @@
               </div>
             </div>
 
-            <v-btn color="primary" variant="tonal" size="small" @click="addTransfer" class="mt-2">
-              + Ajouter destination
+            <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-plus" @click="addTransfer" class="mt-2">
+              Add Destination
             </v-btn>
 
-            <v-alert v-if="remainingStock < 0" type="error" density="compact" class="mt-4">
-              Stock insuffisant (Manque: {{ Math.abs(remainingStock) }})
-            </v-alert>
-             <v-alert v-else-if="sourceStore?.magasin_nom" type="info" density="compact" class="mt-4">
-              Reste en stock dans {{ sourceStore.magasin_nom }} après transfert : {{ remainingStock }}
-            </v-alert>
+            <div v-if="remainingStock < 0" class="mt-4">
+              <span class="sh-badge sh-badge--danger">
+                Insufficient stock (Shortage: {{ Math.abs(remainingStock) }})
+              </span>
+            </div>
+            <div v-else-if="sourceStore?.magasin_nom" class="mt-4">
+              <span class="sh-badge sh-badge--info">
+                Remaining stock in {{ sourceStore.magasin_nom }} after transfer: {{ remainingStock }}
+              </span>
+            </div>
 
           </v-container>
         </template>
@@ -170,7 +174,7 @@ const submit = async () => {
   const selectedTransfers = transfers.value.filter(t => t.to_magasin);
   const hasInvalidTransfer = selectedTransfers.some(t => !t.quantite || Number(t.quantite) < 1);
   if (selectedTransfers.length === 0) {
-    throw new Error('Veuillez sélectionner au moins un magasin destination.');
+    throw new Error('Please select at least one destination warehouse.');
   }
   if (!sourceStore.value || remainingStock.value < 0 || hasInvalidTransfer) return;
   loading.value = true;

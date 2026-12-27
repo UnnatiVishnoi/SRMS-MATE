@@ -157,7 +157,7 @@ export function usePaginatedList({
 
       return normalized.items;
     } catch (error) {
-      errorMessage.value = error?.response?.data?.error || 'Erreur lors du chargement des données';
+      errorMessage.value = error?.response?.data?.error || 'Error loading data';
       throw error;
     }
   };

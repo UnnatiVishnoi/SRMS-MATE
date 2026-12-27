@@ -1,25 +1,42 @@
 <template>
-	<BaseForm
-		v-model="formData"
-		title="Ajouter des documents au bon de travail"
-		:loading="loading"
-		:error-message="errorMessage"
-		:success-message="successMessage"
-		submit-button-text="Ajouter les documents"
-    submit-button-color="success"
-		@submit="handleSubmit"
-		@cancel="goBack"
-		@clear-error="errorMessage = ''"
-		@clear-success="successMessage = ''"
-	>
-		<template #default="{ formData }">
-      <DocumentForm
-        v-model="formData.documents"
-        :type-documents="typeDocuments"
-        :exclude-document-ids="alreadyLinkedDocumentIds"
-      />
-		</template>
-	</BaseForm>
+	<v-container fluid class="sh-page pa-0">
+		<div class="sh-page-header">
+			<div>
+				<div class="sh-eyebrow">Maintenance</div>
+				<h1 class="sh-title">Add Documents to Work Order</h1>
+				<p class="sh-subtitle">Attach existing documents or upload new files for work order BT-{{ bonTravailId }}.</p>
+			</div>
+			<v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="goBack">Back</v-btn>
+		</div>
+
+		<BaseForm
+			v-model="formData"
+			title=""
+			:loading="loading"
+			:error-message="errorMessage"
+			:success-message="successMessage"
+			submit-button-text="Add Documents"
+			submit-button-color="primary"
+			container-class="pa-0"
+			content-class="pa-6"
+			@submit="handleSubmit"
+			@cancel="goBack"
+			@clear-error="errorMessage = ''"
+			@clear-success="successMessage = ''"
+		>
+			<template #default="{ formData }">
+				<div class="sh-section-head">
+					<span class="sh-section-title">Documents</span>
+					<span class="sh-muted text-caption">Link existing records or upload new files</span>
+				</div>
+				<DocumentForm
+					v-model="formData.documents"
+					:type-documents="typeDocuments"
+					:exclude-document-ids="alreadyLinkedDocumentIds"
+				/>
+			</template>
+		</BaseForm>
+	</v-container>
 </template>
 
 <script setup>
@@ -154,7 +171,7 @@ const handleSubmit = async (payload) => {
   try {
     const bonId = bonTravailId.value;
     if (!Number.isInteger(bonId) || bonId <= 0) {
-      errorMessage.value = 'Bon de travail invalide.';
+      errorMessage.value = 'Invalid work order.';
       return;
     }
 
@@ -165,7 +182,7 @@ const handleSubmit = async (payload) => {
       return Boolean(d?.file || d?.typeDocument_id || (d?.nomDocument || '').trim());
     });
     if (!hasAnyDoc) {
-      errorMessage.value = 'Ajoute au moins un document.';
+      errorMessage.value = 'Add at least one document.';
       return;
     }
 
@@ -173,17 +190,17 @@ const handleSubmit = async (payload) => {
     const createErrors = await createNewDocumentsThenLinkToBonTravail(bonId, payload);
     const docErrors = [...linkErrors, ...createErrors];
     if (docErrors.length) {
-      errorMessage.value = `Certains documents n'ont pas pu être ajoutés: ${docErrors.join(', ')}`;
+      errorMessage.value = `Some documents could not be added: ${docErrors.join(', ')}`;
       return;
     }
 
-    successMessage.value = 'Documents ajoutés avec succès.';
+    successMessage.value = 'Documents added successfully.';
     setTimeout(() => {
       router.push({ name: 'InterventionDetail', params: { id: bonId } });
     }, 600);
   } catch (e) {
-    console.error("Erreur lors de l'ajout des documents:", e);
-    errorMessage.value = "Erreur lors de l'ajout des documents.";
+    console.error('Error adding documents:', e);
+    errorMessage.value = 'Error adding documents.';
   } finally {
     loading.value = false;
   }
@@ -198,3 +215,19 @@ onMounted(async () => {
   await Promise.all([loadTypeDocuments(), loadAlreadyLinkedDocuments()]);
 });
 </script>
+
+<style scoped>
+.sh-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sh-border);
+}
+
+.sh-muted {
+  color: var(--sh-text-muted);
+}
+</style>

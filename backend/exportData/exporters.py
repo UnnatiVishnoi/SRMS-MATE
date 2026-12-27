@@ -111,9 +111,9 @@ class BaseExportStrategy:
                 if field_name in row:
                     val = row[field_name]
                     if val is True:
-                        row[field_name] = 'Oui'
+                        row[field_name] = 'Yes'
                     elif val is False:
-                        row[field_name] = 'Non'
+                        row[field_name] = 'No'
         return data
 
     def _process_row(self, row, obj):
@@ -455,7 +455,7 @@ class PeriodiciteStrategy(BaseExportStrategy):
     def _get_field_metadata(self):
         column_labels, boolean_fields, fk_fields = super()._get_field_metadata()
         if 'ecartInterventions' in column_labels:
-            column_labels['ecartInterventions'] += ' (Jours)'
+            column_labels['ecartInterventions'] += ' (Days)'
         return column_labels, boolean_fields, fk_fields
 
     def _process_row(self, row, obj):

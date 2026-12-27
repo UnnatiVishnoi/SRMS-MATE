@@ -1,29 +1,34 @@
 <template>
-  <BaseListView :title="title" :headers="TABLE_HEADERS.SUPPLIERS" :items="manufacturers" :loading="loading"
-    :error-message="errorMessage" :show-search="true" :show-create-button="false"
-    no-data-icon="mdi-package-variant-closed" @row-click="goToManufacturerDetail($event.id)"
-    @clear-error="errorMessage = ''" :internal-search="true">
+  <div class="sh-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
+    <BaseListView :title="title" :headers="TABLE_HEADERS.SUPPLIERS" :items="manufacturers" :loading="loading"
+      :error-message="errorMessage" :show-search="true" :show-create-button="false"
+      title-class="sh-title" subtitle-class="sh-subtitle" card-class="rounded-lg" fluid
+      no-data-icon="mdi-package-variant-closed" @row-click="goToManufacturerDetail($event.id)"
+      @clear-error="errorMessage = ''" :internal-search="true">
 
-    <template #item.serviceApresVente="{ item }">
-      <v-chip :color="item.serviceApresVente ? 'success' : 'error'" variant="outlined" size="small">
-        {{ item.serviceApresVente ? 'Oui' : 'Non' }}
-      </v-chip>
-    </template>
+      <template #item.serviceApresVente="{ item }">
+        <span class="sh-badge" :class="item.serviceApresVente ? 'sh-badge--success' : 'sh-badge--neutral'">
+          <span class="sh-dot" style="background: currentColor;" />
+          {{ item.serviceApresVente ? 'Yes' : 'No' }}
+        </span>
+      </template>
 
-    <template #item.actions="{ item }" v-if="store.getters.hasPermission('man:viewDetail')">
-      <v-btn icon size="small" @click.stop="goToManufacturerDetail(item.id)">
-        <v-icon>mdi-eye</v-icon>
-      </v-btn>
-    </template>
-  </BaseListView>
+      <template #item.actions="{ item }" v-if="store.getters.hasPermission('man:viewDetail')">
+        <v-btn icon size="small" variant="text" @click.stop="goToManufacturerDetail(item.id)">
+          <v-icon>mdi-eye</v-icon>
+        </v-btn>
+      </template>
+    </BaseListView>
 
-  <!-- Bouton flottant en bas à droite -->
-  <v-btn color="primary" size="large" icon class="floating-add-button" elevation="4" @click="goToManufacturerCreation" v-if="store.getters.hasPermission('man:create')">
-    <v-icon size="large">mdi-plus</v-icon>
-    <v-tooltip activator="parent" location="left">
-      {{ createButtonText }}
-    </v-tooltip>
-  </v-btn>
+    <!-- Floating create action -->
+    <v-btn color="primary" size="large" icon class="floating-add-button" elevation="4" @click="goToManufacturerCreation" v-if="store.getters.hasPermission('man:create')">
+      <v-icon size="large">mdi-plus</v-icon>
+      <v-tooltip activator="parent" location="left">
+        {{ createButtonText }}
+      </v-tooltip>
+    </v-btn>
+  </div>
 </template>
 
 
@@ -36,14 +41,14 @@ import { API_BASE_URL, TABLE_HEADERS } from '@/utils/constants';
 import { useRouter } from 'vue-router';
 
 // Données 
-const title = 'Liste des fabricants';
+const title = 'Manufacturer List';
 const api = useApi(API_BASE_URL);
 const manufacturers = ref([]);
 const store = useStore();
 const loading = ref(true);
 const errorMessage = ref('');
 const router = useRouter();
-const createButtonText = 'Créer un nouveau fabricant';
+const createButtonText = 'Create New Manufacturer';
 
 
 // Récup des données
@@ -57,7 +62,7 @@ const loadManufacturers = async () => {
     manufacturers.value = await api.get('fabricants/');
     loading.value = false;
   } catch (error) {
-    errorMessage.value = 'Erreur lors du chargement des fabricants.';
+    errorMessage.value = 'Error loading manufacturers.';
   } finally {
     loading.value = false;
   }

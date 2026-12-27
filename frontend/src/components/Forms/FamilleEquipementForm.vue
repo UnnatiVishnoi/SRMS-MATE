@@ -1,7 +1,7 @@
 <template>
     <BaseForm
         v-model="formData"
-        title="Ajouter une famille d'équipement"
+        title="Add equipment family"
         :validation-schema="validationSchema"
         :loading="loading"
         :error-message="errorMessage"
@@ -15,8 +15,8 @@
                 <FormField
                     v-model="formData.nom"
                     field-name="nom"
-                    label="Nom de la famille"
-                    placeholder="Saisir le nom de la famille"
+                    label="Family name"
+                    placeholder="Enter the family name"
                 />
             </v-col>
 
@@ -24,7 +24,7 @@
                 <FormSelect
                     v-model="formData.parent"
                     field-name="parent"
-                    label="Famille parente (optionnel)"
+                    label="Parent family (optional)"
                     :items="families"
                     item-title="nom"
                     item-value="id"
@@ -78,14 +78,14 @@ const save = async () => {
             nom: formData.value.nom,
             parent: formData.value.parent
         }
-        successMessage.value = 'Famille créée avec succès'
+        successMessage.value = 'Family created successfully'
         emit('created', newFamily)
         setTimeout(() => {
             emit('close')
         }, 500)
     } catch (error) {
-        console.error('Erreur lors de la création de la famille:', error)
-        errorMessage.value = error.message || 'Une erreur est survenue lors de la création de la famille'
+        console.error('Error creating the family:', error)
+        errorMessage.value = error.message || 'An error occurred while creating the family'
     } finally {
         loading.value = false
     }

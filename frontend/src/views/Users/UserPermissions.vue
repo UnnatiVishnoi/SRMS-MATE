@@ -1,89 +1,77 @@
 <template>
-  <v-app>
-    <v-main>
-      <v-container>
+  <div class="sh-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Access control</div>
+        <h1 class="sh-title">User Permissions</h1>
+        <p v-if="utilisateur" class="sh-subtitle">
+          {{ utilisateur.prenom }} {{ utilisateur.nomFamille }}
+          <span class="sh-badge sh-badge--info ml-1">{{ utilisateur.role?.nomRole }}</span>
+          <span v-if="utilisateur.a_permissions_personnalisees" class="sh-badge sh-badge--warning ml-1">
+            Custom Permissions
+          </span>
+        </p>
+      </div>
+      <v-btn variant="outlined" prepend-icon="mdi-arrow-left"
+        @click="$router.push({ name: 'UserDetail', params: { id: userId } })">
+        Back
+      </v-btn>
+    </div>
 
-        <!-- En-tête -->
-        <div class="d-flex align-center justify-space-between mb-4">
+    <!-- Loading -->
+    <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
+      <v-progress-circular indeterminate size="20" class="mr-2" />
+      Loading...
+    </v-alert>
+
+    <!-- Global error -->
+    <v-alert v-if="errorMessage" type="error" variant="tonal" class="mb-4" closable
+      @click:close="errorMessage = ''">
+      {{ errorMessage }}
+    </v-alert>
+
+    <!-- Success -->
+    <v-alert v-if="successMessage" type="success" variant="tonal" class="mb-4" closable
+      @click:close="successMessage = ''">
+      {{ successMessage }}
+    </v-alert>
+
+    <template v-if="!loading && utilisateur">
+      <!-- Permission source summary -->
+      <v-card class="pa-5 mb-4">
+        <div class="d-flex align-center justify-space-between flex-wrap ga-3">
           <div>
-            <h2 class="text-h5 font-weight-bold">Permissions de l'utilisateur</h2>
-            <p v-if="utilisateur" class="text-body-2 text-medium-emphasis mt-1">
-              {{ utilisateur.prenom }} {{ utilisateur.nomFamille }}
-              <v-chip size="x-small" variant="tonal" color="primary" class="ml-2">
-                {{ utilisateur.role?.nomRole }}
-              </v-chip>
-              <v-chip v-if="utilisateur.a_permissions_personnalisees" size="x-small" variant="tonal" color="warning"
-                class="ml-1">
-                Permissions personnalisées
-              </v-chip>
-            </p>
-          </div>
-          <v-btn variant="text" prepend-icon="mdi-arrow-left"
-            @click="$router.push({ name: 'UserDetail', params: { id: userId } })">
-            Retour
-          </v-btn>
-        </div>
-
-        <!-- Chargement -->
-        <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-          <v-progress-circular indeterminate size="20" class="mr-2" />
-          Chargement...
-        </v-alert>
-
-        <!-- Erreur globale -->
-        <v-alert v-if="errorMessage" type="error" variant="tonal" class="mb-4" closable
-          @click:close="errorMessage = ''">
-          {{ errorMessage }}
-        </v-alert>
-
-        <!-- Succès -->
-        <v-alert v-if="successMessage" type="success" variant="tonal" class="mb-4" closable
-          @click:close="successMessage = ''">
-          {{ successMessage }}
-        </v-alert>
-
-        <template v-if="!loading && utilisateur">
-
-          <!-- Bandeau info permissions -->
-          <v-sheet class="pa-4 mb-4" elevation="1" rounded>
-            <div class="d-flex align-center justify-space-between flex-wrap gap-2">
-              <div>
-                <p class="text-body-1 font-weight-medium mb-1">
-                  Source des permissions actuelles :
-                  <v-chip :color="utilisateur.a_permissions_personnalisees ? 'warning' : 'primary'" variant="tonal"
-                    size="small" class="ml-1">
-                    {{ utilisateur.a_permissions_personnalisees ? 'Personnalisées' : `Rôle :
-                    ${utilisateur.role?.nomRole}` }}
-                  </v-chip>
-                </p>
-                <p class="text-body-2 text-medium-emphasis">
-                  {{ selectedIds.length }} permission(s) sélectionnée(s) sur {{ allPermissions.length }}
-                </p>
-              </div>
-              <div class="d-flex gap-2 flex-wrap">
-                <v-btn variant="outlined" color="secondary" size="small" prepend-icon="mdi-content-copy"
-                  @click="copyFromRole">
-                  Copier depuis le rôle
-                </v-btn>
-                <v-btn color="primary" size="small" prepend-icon="mdi-content-save" :loading="saving"
-                  @click="savePermissions">
-                  Enregistrer
-                </v-btn>
-              </div>
+            <div class="sh-section-title mb-2">Current permission source</div>
+            <div class="d-flex align-center flex-wrap ga-2">
+              <span class="sh-badge" :class="utilisateur.a_permissions_personnalisees ? 'sh-badge--warning' : 'sh-badge--info'">
+                {{ utilisateur.a_permissions_personnalisees ? 'Custom' : `Role: ${utilisateur.role?.nomRole}` }}
+              </span>
+              <span class="sh-subtitle sh-numeric" style="margin: 0;">
+                {{ selectedIds.length }} permission(s) selected out of {{ allPermissions.length }}
+              </span>
             </div>
-          </v-sheet>
+          </div>
+          <div class="d-flex ga-2 flex-wrap">
+            <v-btn variant="outlined" size="small" prepend-icon="mdi-content-copy"
+              @click="copyFromRole">
+              Copy from Role
+            </v-btn>
+            <v-btn color="primary" size="small" prepend-icon="mdi-content-save" :loading="saving"
+              @click="savePermissions">
+              Save
+            </v-btn>
+          </div>
+        </div>
+      </v-card>
 
-          <!-- Permissions groupées par module -->
-          <PermissionSelector
-            ref="permissionSelectorRef"
-            v-model="selectedIds"
-            :all-permissions="allPermissions"
-          />
-        </template>
-
-      </v-container>
-    </v-main>
-  </v-app>
+      <!-- Permissions grouped by module -->
+      <PermissionSelector
+        ref="permissionSelectorRef"
+        v-model="selectedIds"
+        :all-permissions="allPermissions"
+      />
+    </template>
+  </div>
 </template>
 
 <script setup>
@@ -131,7 +119,7 @@ const fetchData = async () => {
 
     setTimeout(() => permissionSelectorRef.value?.applyHierarchy(), 0)
   } catch (e) {
-    errorMessage.value = 'Erreur lors du chargement des données.'
+    errorMessage.value = 'Error loading data.'
   } finally {
     loading.value = false
   }
@@ -145,7 +133,7 @@ onMounted(fetchData)
 const copyFromRole = () => {
   if (utilisateur.value?.role?.permissions) {
     selectedIds.value = utilisateur.value.role.permissions.map(p => p.id)
-    successMessage.value = 'Permissions copiées depuis le rôle. N\'oubliez pas d\'enregistrer.'
+    successMessage.value = 'Permissions copied from role. Don\'t forget to save.'
   }
 }
 
@@ -157,7 +145,7 @@ const savePermissions = async () => {
 
   const menuViewPerm = allPermissions.value.find(p => p.nomPermission === 'menu:view')
   if (menuViewPerm && !selectedIds.value.includes(menuViewPerm.id)) {
-    const continuer = confirm('Attention : la permission "Accéder au menu de navigation" n\'est pas cochée. L\'utilisateur n\'aura pas accès à la sidebar. Continuer quand même ?')
+    const continuer = confirm('Warning: the "Access navigation menu" permission is not checked. This user will not have access to the sidebar. Continue anyway?')
     if (!continuer) {
       saving.value = false
       return
@@ -168,10 +156,10 @@ const savePermissions = async () => {
     await api.post(`utilisateurs/${userId.value}/definir_permissions/`, {
       permissions_ids: selectedIds.value
     })
-    successMessage.value = 'Permissions enregistrées avec succès.'
+    successMessage.value = 'Permissions saved successfully.'
     await fetchData()
   } catch (e) {
-    errorMessage.value = 'Erreur lors de l\'enregistrement des permissions.'
+    errorMessage.value = 'Error saving permissions.'
   } finally {
     saving.value = false
   }
@@ -184,10 +172,10 @@ const resetToRole = async () => {
   successMessage.value = ''
   try {
     await api.post(`utilisateurs/${userId.value}/reinitialiser_permissions/`)
-    successMessage.value = 'Permissions réinitialisées. L\'utilisateur utilise maintenant les permissions de son rôle.'
+    successMessage.value = 'Permissions reset. The user now uses their role permissions.'
     await fetchData()
   } catch (e) {
-    errorMessage.value = 'Erreur lors de la réinitialisation.'
+    errorMessage.value = 'Error resetting permissions.'
   } finally {
     resetting.value = false
   }

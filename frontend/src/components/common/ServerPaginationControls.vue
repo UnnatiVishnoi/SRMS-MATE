@@ -9,7 +9,7 @@
 
     <div class="pagination-bar__controls">
       <div class="pagination-bar__page-info">
-        Page {{ safePage }} sur {{ safePageCount }}
+        Page {{ safePage }} of {{ safePageCount }}
         <span class="pagination-bar__page-range">
           • {{ rangeStart }}-{{ rangeEnd }}
         </span>
@@ -18,7 +18,7 @@
       <v-select
         :model-value="pageSize"
         :items="pageSizeOptions"
-        label="Par page"
+        label="Per page"
         density="compact"
         variant="outlined"
         hide-details
@@ -63,7 +63,7 @@ const props = defineProps({
   },
   itemLabelSingular: {
     type: String,
-    default: 'élément',
+    default: 'item',
   },
   itemLabelPlural: {
     type: String,

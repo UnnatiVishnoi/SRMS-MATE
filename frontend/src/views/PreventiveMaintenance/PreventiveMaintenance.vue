@@ -1,138 +1,180 @@
 <template>
-  <v-app>
-    <v-main>
-      <v-container fluid>
-        <div class="d-flex align-center justify-space-between mb-4 flex-wrap" style="gap: 12px">
-          <h1 class="text-h5 font-weight-bold">Maintenance préventive</h1>
-          <div class="d-flex flex-wrap" style="gap: 8px">
-            <v-btn
-              color="secondary"
-              variant="outlined"
-              prepend-icon="mdi-calculator-variant"
-              size="small"
-              :loading="forcing"
-              @click="forcerCalcul"
-            >
-              <span class="d-none d-sm-inline">Forcer le calcul des BT préventifs</span>
-              <span class="d-inline d-sm-none">Forcer le calcul</span>
-            </v-btn>
-            <v-btn color="primary" prepend-icon="mdi-plus" @click="openCreateDialog(null)" size="small">
-              <span class="d-none d-sm-inline">Ajouter une maintenance préventive</span>
-              <span class="d-inline d-sm-none">Ajouter une MP</span>
-            </v-btn>
-          </div>
-        </div>
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <h1 class="sh-title">Preventive Maintenance</h1>
+        <p class="sh-subtitle">Configure calendar and counter-based maintenance schedules for biomedical equipment.</p>
+      </div>
+      <div class="d-flex flex-wrap align-center ga-2">
+        <v-btn
+          color="secondary"
+          variant="outlined"
+          prepend-icon="mdi-calculator-variant"
+          :loading="forcing"
+          @click="forcerCalcul"
+        >
+          <span class="d-none d-sm-inline">Recalculate Preventive Work Orders</span>
+          <span class="d-inline d-sm-none">Recalculate</span>
+        </v-btn>
+        <v-btn color="primary" prepend-icon="mdi-plus" @click="openCreateDialog(null)">
+          <span class="d-none d-sm-inline">Add Preventive Maintenance</span>
+          <span class="d-inline d-sm-none">Add PM</span>
+        </v-btn>
+      </div>
+    </div>
 
-        <!-- Barre de recherche -->
+    <!--Summary strip derived from loaded equipment and plan data -->
+    <v-row dense class="mb-4">
+      <v-col v-for="k in kpis" :key="k.label" cols="6" md="3">
+        <v-card class="sh-stat">
+          <div class="sh-stat-label">
+            <span class="sh-dot" :style="{ background: k.color }" />
+            {{ k.label }}
+          </div>
+          <div class="sh-stat-value" :style="{ color: k.color }">{{ k.value }}</div>
+        </v-card>
+      </v-col>
+    </v-row>
+
+    <v-card class="mb-4">
+      <div class="sh-list-toolbar">
+        <div class="d-flex flex-wrap align-center ga-2">
+          <span class="sh-section-title">Schedules</span>
+          <span class="sh-badge sh-badge--neutral sh-numeric">
+            {{ loadingData ? '—' : filteredEquipments.length }} equipment
+          </span>
+        </div>
         <v-text-field
           v-model="search"
           prepend-inner-icon="mdi-magnify"
-          label="Rechercher un équipement..."
+          placeholder="Search equipment by name or code…"
           variant="outlined"
-          density="comfortable"
+          density="compact"
           clearable
-          class="mb-4"
+          hide-details
+          class="sh-search-field"
         />
+      </div>
+      <v-progress-linear v-if="loadingData && equipments.length > 0" indeterminate color="primary" height="2" />
+    </v-card>
 
-        <v-progress-linear v-if="loadingData" indeterminate color="primary" class="mb-4" />
+    <v-row v-if="loadingData && equipments.length === 0" dense>
+      <v-col v-for="i in 6" :key="i" cols="12" md="6" lg="4">
+        <v-card class="pa-4">
+          <div class="sh-skeleton mb-3" style="height: 20px; width: 65%" />
+          <div class="sh-skeleton mb-4" style="height: 12px; width: 40%" />
+          <div class="sh-skeleton" style="height: 48px" />
+        </v-card>
+      </v-col>
+    </v-row>
 
-        <!-- Liste des équipements -->
-        <v-row>
-          <v-col
-            v-for="equipment in filteredEquipments"
-            :key="equipment.id"
-            cols="12"
-            md="6"
-            lg="4"
-          >
-            <v-card variant="flat" border="sm" class="pa-4 h-100" style="border-color: rgba(0,0,0,0.08) !important">
-              <!-- En-tête équipement -->
-              <div class="d-flex align-center justify-space-between mb-3">
-                <div>
-                  <div class="text-subtitle-1 font-weight-bold">{{ equipment.designation }}</div>
-                  <div class="text-caption text-grey">{{ equipment.reference }}</div>
-                </div>
-                <v-btn
-                  size="small"
-                  color="primary"
-                  prepend-icon="mdi-plus"
-                  variant="tonal"
-                  @click="openCreateDialog(equipment)"
-                >
-                  Ajouter
-                </v-btn>
+    <v-row v-else dense>
+      <v-col v-for="equipment in filteredEquipments" :key="equipment.id" cols="12" md="6" lg="4">
+        <v-card class="pm-card pa-4 h-100">
+          <div class="d-flex align-start justify-space-between ga-2 mb-3">
+            <div class="sh-card-copy">
+              <div class="sh-section-title sh-truncate" :title="equipment.designation">
+                {{ equipment.designation }}
               </div>
+              <div class="sh-muted text-caption sh-numeric">{{ equipment.reference || '—' }}</div>
+            </div>
+            <v-btn
+              size="small"
+              color="primary"
+              prepend-icon="mdi-plus"
+              variant="tonal"
+              @click="openCreateDialog(equipment)"
+            >
+              Add
+            </v-btn>
+          </div>
 
-              <v-divider class="mb-3" />
+          <v-divider class="mb-3" />
 
-              <!-- Plans de maintenance existants -->
-              <div v-if="plansByEquipment[equipment.id]?.length > 0" class="d-flex flex-wrap" style="gap: 6px">
-                <v-chip
-                  v-for="plan in plansByEquipment[equipment.id]"
-                  :key="plan.id"
-                  size="small"
-                  color="primary"
-                  variant="tonal"
-                  label
-                  append-icon="mdi-pencil"
-                  style="cursor: pointer"
-                  @click="openEditDialog(plan, equipment)"
-                >
-                  {{ plan.nom }}
-                </v-chip>
-              </div>
-              <div v-else-if="!loadingPlans[equipment.id]" class="text-caption text-grey text-center py-2">
-                Aucun plan de maintenance défini
-              </div>
-              <v-progress-circular v-else indeterminate size="20" color="primary" class="d-flex mx-auto my-2" />
-            </v-card>
-          </v-col>
-        </v-row>
+          <div class="d-flex align-center justify-space-between mb-2">
+            <span class="sh-meta-label">Maintenance plans</span>
+            <span
+              v-if="plansByEquipment[equipment.id]?.length"
+              class="sh-badge sh-badge--success"
+            >
+              {{ plansByEquipment[equipment.id].length }} configured
+            </span>
+            <span v-else-if="loadingPlans[equipment.id]" class="sh-badge sh-badge--neutral">Loading…</span>
+            <span v-else class="sh-badge sh-badge--neutral">None</span>
+          </div>
 
-        <div v-if="!loadingData && filteredEquipments.length === 0" class="text-center py-12 text-grey">
-          <v-icon size="64" class="mb-3">mdi-clipboard-list-outline</v-icon>
-          <div class="text-h6">Aucun équipement trouvé</div>
+          <div v-if="plansByEquipment[equipment.id]?.length > 0" class="d-flex flex-wrap ga-2">
+            <button
+              v-for="plan in plansByEquipment[equipment.id]"
+              :key="plan.id"
+              type="button"
+              class="sh-plan-chip"
+              @click="openEditDialog(plan, equipment)"
+            >
+              <span>{{ plan.nom }}</span>
+              <v-icon size="14">mdi-pencil-outline</v-icon>
+            </button>
+          </div>
+          <div v-else-if="!loadingPlans[equipment.id]" class="sh-empty sh-empty--compact">
+            <span class="text-body-2">No maintenance plan defined</span>
+          </div>
+        </v-card>
+      </v-col>
+    </v-row>
+
+    <v-card v-if="!loadingData && filteredEquipments.length === 0" class="mt-4">
+      <div class="sh-empty">
+        <div class="sh-empty-icon">
+          <v-icon icon="mdi-clipboard-list-outline" size="24" />
         </div>
-      </v-container>
-    </v-main>
+        <div class="sh-section-title">No equipment found</div>
+        <div class="sh-muted text-body-2">Try a different search term to see preventive maintenance schedules.</div>
+      </div>
+    </v-card>
 
-    <!-- Dialog édition → redirige vers CounterDetail -->
+    <!-- Edit redirect dialog -->
     <v-dialog v-model="showEditDialog" max-width="480">
       <v-card>
-        <v-card-title class="text-h6 pa-4 pb-2">Modifier la maintenance préventive</v-card-title>
+        <div class="sh-dialog-head">
+          <div class="sh-eyebrow">Maintenance</div>
+          <div class="sh-section-title">Edit Preventive Maintenance</div>
+        </div>
         <v-divider />
-        <v-card-text class="pa-4">
-          <p class="mb-4">
-            Pour modifier <strong>{{ editPlan?.nom }}</strong>,
+        <v-card-text class="pa-5">
+          <p class="text-body-2 mb-4">
+            To modify <strong>{{ editPlan?.nom }}</strong>,
             <template v-if="editPlan?.compteur_id">
-              accédez à la fiche du compteur associé.
+              open the associated counter detail page.
             </template>
             <template v-else>
-              accédez à la fiche de l'équipement pour gérer les compteurs et les seuils.
+              open the equipment detail page to manage counters and thresholds.
             </template>
           </p>
           <v-btn block color="primary"
             :prepend-icon="editPlan?.compteur_id ? 'mdi-counter' : 'mdi-tools'"
             @click="goToCounterDetail">
-            {{ editPlan?.compteur_id ? 'Ouvrir le compteur' : "Ouvrir l'équipement" }}
+            {{ editPlan?.compteur_id ? 'Open Counter' : 'Open Equipment' }}
           </v-btn>
         </v-card-text>
-        <v-card-actions class="px-4 pb-4">
-          <v-spacer />
-          <v-btn variant="text" @click="showEditDialog = false">Fermer</v-btn>
+        <v-card-actions class="px-4 pb-4 justify-end">
+          <v-btn variant="text" @click="showEditDialog = false">Close</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
-    <!-- Dialog création -->
-    <v-dialog v-model="showDialog" max-width="800" scrollable persistent>
+    <!-- Creation dialog -->
+    <v-dialog v-model="showDialog" max-width="820" scrollable persistent>
       <v-card>
-        <v-card-title class="text-h6 pa-4 pb-2">
-          Ajouter une maintenance préventive
-          <span v-if="dialogEquipment"> : {{ dialogEquipment.designation }}</span>
-        </v-card-title>
+        <div class="sh-dialog-head">
+          <div class="sh-eyebrow">Maintenance</div>
+          <div class="sh-section-title">
+            Add Preventive Maintenance<span v-if="dialogEquipment"> · {{ dialogEquipment.designation }}</span>
+          </div>
+          <p class="sh-dialog-subtitle">Define the trigger, threshold and operation for this equipment.</p>
+        </div>
         <v-divider />
-        <v-card-text class="pa-4">
+        <v-card-text class="pa-5">
           <CreatePreventiveMaintenanceForm
             :equipments="equipments"
             :types-p-m="typesPM"
@@ -145,11 +187,10 @@
       </v-card>
     </v-dialog>
 
-    <!-- Snackbar -->
-    <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="4000">
+    <v-snackbar v-model="snackbar" :color="snackbarColor === 'error' ? 'error' : 'success'" timeout="4000">
       {{ snackbarMessage }}
     </v-snackbar>
-  </v-app>
+  </v-container>
 </template>
 
 <script setup>
@@ -186,19 +227,32 @@ const notify = (message, color = 'success') => {
   snackbar.value = true
 }
 
+const totalPlans = computed(() =>
+  Object.values(plansByEquipment.value).reduce((sum, plans) => sum + (Array.isArray(plans) ? plans.length : 0), 0)
+)
+
+const equippedWithPlans = computed(() =>
+  equipments.value.filter((eq) => (plansByEquipment.value[eq.id]?.length || 0) > 0).length
+)
+
+const kpis = computed(() => [
+  { label: 'Equipment tracked', value: loadingData.value ? '—' : equipments.value.length, color: 'var(--sh-text)' },
+  { label: 'With maintenance plan', value: loadingData.value ? '—' : equippedWithPlans.value, color: 'var(--sh-primary)' },
+  { label: 'Active plans', value: loadingData.value ? '—' : totalPlans.value, color: 'var(--sh-success)' },
+  { label: 'Without plan', value: loadingData.value ? '—' : equipments.value.length - equippedWithPlans.value, color: 'var(--sh-warning)' },
+])
+
 const forcerCalcul = async () => {
   if (forcing.value) return
   forcing.value = true
   try {
     const res = await api.post('plans-maintenance/forcer_calcul/')
-    notify(res?.message || 'Calcul des maintenances préventives effectué.', 'success')
-    // Rafraîchir les plans affichés
+    notify(res?.message || 'Preventive maintenance calculation completed.', 'success')
     await fetchData()
   } catch (e) {
     console.error(e)
-    notify("Erreur lors du calcul des maintenances préventives.", 'error')
+    notify("Error calculating preventive maintenance.", 'error')
   } finally {
-    // Cooldown anti double-clic : on garde le bouton désactivé quelques secondes
     setTimeout(() => { forcing.value = false }, 4000)
   }
 }
@@ -240,7 +294,7 @@ const goToCounterDetail = () => {
 
 const onSaved = async (equipementId) => {
   showDialog.value = false
-  notify('Maintenance préventive enregistrée avec succès.', 'success')
+  notify('Preventive maintenance saved successfully.', 'success')
   const id = equipementId || dialogEquipment.value?.id
   if (id) {
     await loadPlansForEquipment(id)
@@ -263,18 +317,14 @@ const loadPlansForEquipment = async (equipmentId) => {
 const fetchData = async () => {
   loadingData.value = true
   try {
-    // Équipements : endpoint éprouvé utilisé dans tout le projet
     equipments.value = await fetchAllPages(api, 'equipements/')
-
-    // Charger les plans en parallèle (lazy)
     equipments.value.forEach(eq => loadPlansForEquipment(eq.id))
   } catch (e) {
-    console.error('Erreur chargement équipements:', e)
+    console.error('Error loading equipment:', e)
   } finally {
     loadingData.value = false
   }
 
-  // TypesPM et consommables via l'endpoint form-data (même source que useEquipmentForm)
   try {
     const formData = await api.get('equipements/form-data/', { minimal: true })
     typesPM.value = (formData.typesPM || []).filter(
@@ -282,9 +332,89 @@ const fetchData = async () => {
     )
     consumables.value = formData.consumables || []
   } catch (e) {
-    console.error('Erreur chargement form-data:', e)
+    console.error('Error loading form-data:', e)
   }
 }
 
 onMounted(fetchData)
 </script>
+
+<style scoped>
+.sh-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sh-border);
+  background: var(--sh-surface-subtle);
+}
+
+.sh-search-field {
+  width: 300px;
+  max-width: 100%;
+}
+
+.sh-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-muted,
+.sh-meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sh-text-muted);
+}
+
+.sh-dialog-head {
+  padding: 20px 24px 16px;
+}
+
+.sh-dialog-subtitle {
+  font-size: 0.85rem;
+  color: var(--sh-text-muted);
+  margin: 6px 0 0;
+}
+
+.sh-plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(6, 182, 212, 0.22);
+  background: rgba(6, 182, 212, 0.12);
+  color: #0891b2;
+  font-family: var(--sh-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sh-plan-chip:hover {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+[data-theme='dark'] .sh-plan-chip { color: #22d3ee; }
+
+.sh-empty--compact {
+  padding: 16px 8px;
+  gap: 4px;
+}
+
+@media (max-width: 720px) {
+  .sh-search-field { width: 100%; }
+}
+</style>

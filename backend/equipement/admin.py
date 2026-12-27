@@ -53,10 +53,10 @@ class EquipementAdmin(admin.ModelAdmin):
         ('Classification', {
             'fields': ('famille', 'modele', 'fabricant', 'fournisseur')
         }),
-        ('Localisation', {
+        ('Location', {
             'fields': ('lieu', 'x', 'y')
         }),
-        ('Informations financières', {
+        ('Financial information', {
             'fields': ('prixAchat', 'dateMiseEnService', 'dateCreation'),
             'classes': ('collapse',)
         }),

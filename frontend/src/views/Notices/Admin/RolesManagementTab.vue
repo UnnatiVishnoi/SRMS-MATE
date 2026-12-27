@@ -2,72 +2,72 @@
   <v-container class="doc-page">
 
     <!-- UTILISATEURS -->
-    <h4 class="mb-2">Gestion des utilisateurs</h4>
+    <h4 class="mb-2">User Management</h4>
     <div class="text-body-2 mt-2 mb-4">
-      En tant que Responsable GMAO, vous pouvez créer, consulter et modifier les comptes des utilisateurs de l'application.
-      Accédez à la liste via le menu <strong>Utilisateurs</strong>.
+      As a GMAO Manager, you can create, view, and edit user accounts in the application.
+      Open the list from the <strong>Users</strong> menu.
       <br /><br />
 
-      <strong>Liste des utilisateurs :</strong>
+      <strong>User list:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li>Le tableau affiche tous les comptes : nom d'utilisateur, prénom, nom, rôle et statut.</li>
-        <li>Utilisez la barre de recherche pour filtrer par nom ou par rôle.</li>
+        <li>The table displays all accounts: username, first name, last name, role, and status.</li>
+        <li>Use the search bar to filter by name or role.</li>
       </ul>
 
-      <ZoomImage v-if="listUtilisateursImg" :src="listUtilisateursImg" alt="Liste des utilisateurs" />
+      <ZoomImage v-if="listUtilisateursImg" :src="listUtilisateursImg" alt="User List" />
 
-      <strong>Créer un utilisateur :</strong>
+      <strong>Creating a user:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li>Cliquez sur <strong>Ajouter</strong> en haut à droite de la liste.</li>
+        <li>Click <strong>Add</strong> in the top right corner of the list.</li>
 
-        <ZoomImage v-if="boutonAjouterImg" :src="boutonAjouterImg" alt="Bouton Ajouter un utilisateur" />
+        <ZoomImage v-if="boutonAjouterImg" :src="boutonAjouterImg" alt="Add User Button" />
 
-        <li>Renseignez le nom d'utilisateur, le prénom, le nom, l'adresse e-mail et le mot de passe temporaire.</li>
-        <li>Sélectionnez le rôle approprié : Opérateur prod, Technicien prod, Technicien maintenance, Magasinier ou Responsable GMAO.</li>
-        <li>Validez : l'utilisateur peut désormais se connecter avec ses identifiants.</li>
+        <li>Enter the username, first name, last name, email address, and temporary password.</li>
+        <li>Select the appropriate role: Opérateur prod, Technicien prod, Technicien maintenance, Magasinier, or Responsable GMAO.</li>
+        <li>Submit: the user can now sign in with their credentials.</li>
       </ul>
 
-      <ZoomImage v-if="creerUtilisateurImg" :src="creerUtilisateurImg" alt="Créer un utilisateur" />
+      <ZoomImage v-if="creerUtilisateurImg" :src="creerUtilisateurImg" alt="Creating a User" />
 
-      <strong>Modifier un utilisateur :</strong>
+      <strong>Editing a user:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li>Cliquez sur l'icône de modification sur la ligne d'un utilisateur.</li>
+        <li>Click the edit icon on a user's row.</li>
 
-        <ZoomImage v-if="boutonModifierImg" :src="boutonModifierImg" alt="Bouton Modifier un utilisateur" />
+        <ZoomImage v-if="boutonModifierImg" :src="boutonModifierImg" alt="Edit User Button" />
 
-        <li>Vous pouvez modifier son rôle, ses informations personnelles ou réinitialiser son mot de passe.</li>
-        <li>Lors de la première connexion, l'utilisateur choisit lui-même son mot de passe. Par la suite, seul le responsable GMAO peut le réinitialiser depuis cette interface.</li>
+        <li>You can change their role, personal information, or reset their password.</li>
+        <li>On first sign-in, the user chooses their own password. Afterwards, only the GMAO Manager can reset it from this interface.</li>
       </ul>
 
-      <ZoomImage v-if="modifierUtilisateurImg" :src="modifierUtilisateurImg" alt="Modifier un utilisateur" />
+      <ZoomImage v-if="modifierUtilisateurImg" :src="modifierUtilisateurImg" alt="Editing a User" />
     </div>
 
     <!-- RÔLES -->
-    <h4 class="mb-2 mt-4">Gestion des rôles</h4>
+    <h4 class="mb-2 mt-4">Role Management</h4>
     <div class="text-body-2 mt-2 mb-4">
-      Les rôles définissent les droits d'accès de chaque utilisateur dans GIMAO.
-      Accédez à la gestion des rôles via le menu <strong>Rôles</strong>.
+      Roles define each user's access permissions in SmartHospital.
+      Open role management from the <strong>Roles</strong> menu.
       <br /><br />
 
-      <ZoomImage v-if="rubriqueRoleImg" :src="rubriqueRoleImg" alt="Rubrique Rôles dans le menu" />
+      <ZoomImage v-if="rubriqueRoleImg" :src="rubriqueRoleImg" alt="Roles Section in the Menu" />
 
-      <strong>Les cinq rôles disponibles :</strong>
+      <strong>The five available roles:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Opérateur prod</strong> : peut créer et suivre ses propres Demandes d'Intervention.</li>
-        <li><strong>Technicien prod</strong> : reçoit et réalise les Bons de Travail, consulte les équipements et les stocks.</li>
-        <li><strong>Technicien maintenance</strong> : dispose des mêmes droits que le Technicien prod, ainsi que l'accès au calendrier des maintenances et à la création des plans de maintenance préventive.</li>
-        <li><strong>Magasinier</strong> : gère les stocks, les magasins et valide les demandes de consommables.</li>
-        <li><strong>Responsable GMAO</strong> : accès complet à toutes les fonctionnalités de l'application.</li>
+        <li><strong>Opérateur prod</strong>: can create and track their own Intervention Requests.</li>
+        <li><strong>Technicien prod</strong>: receives and carries out Work Orders, and views equipment and inventory.</li>
+        <li><strong>Technicien maintenance</strong>: has the same permissions as Technicien prod, plus access to the maintenance calendar and to creating preventive maintenance plans.</li>
+        <li><strong>Magasinier</strong>: manages inventory and warehouses, and approves consumable requests.</li>
+        <li><strong>Responsable GMAO</strong>: full access to all application features.</li>
       </ul>
 
-      <ZoomImage v-if="listeRolesImg" :src="listeRolesImg" alt="Liste des rôles" />
+      <ZoomImage v-if="listeRolesImg" :src="listeRolesImg" alt="Role List" />
 
-      <strong>Permissions par rôle :</strong>
+      <strong>Permissions by role:</strong>
       <br />
-      Chaque rôle regroupe un ensemble de permissions précises (consulter, créer, modifier, supprimer) sur chaque module.
-      En cliquant sur un rôle, vous visualisez le détail de ses permissions.
+      Each role groups a set of specific permissions (view, create, edit, delete) for each module.
+      Clicking on a role displays the details of its permissions.
       <br /><br />
-      Les cinq rôles (Responsable GMAO, Technicien prod, Technicien maintenance, Magasinier, Opérateur prod) sont des rôles par défaut : ils ne peuvent pas être supprimés, mais vous pouvez modifier leurs permissions ou les dupliquer pour créer de nouveaux rôles personnalisés avec plus ou moins de droits.
+      The five roles (Responsable GMAO, Technicien prod, Technicien maintenance, Magasinier, Opérateur prod) are default roles: they cannot be deleted, but you can edit their permissions or duplicate them to create new custom roles with more or fewer permissions.
     </div>
 
   </v-container>

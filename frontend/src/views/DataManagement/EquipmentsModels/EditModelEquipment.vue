@@ -1,8 +1,9 @@
 <template>
-    <v-container>
+    <div class="sh-page sh-form-page">
+        <div class="sh-eyebrow mb-4">Reference data</div>
         <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
             <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-            Chargement des données...
+            Loading data...
         </v-alert>
 
         <v-alert v-else-if="errorLoading" type="error" variant="tonal" class="mb-4">
@@ -11,8 +12,8 @@
 
         <ModeleEquipementForm
             v-if="!loading && modelEquipment"
-            title="Modifier le modèle d'équipement"
-            submit-button-text="Enregistrer les modifications"
+            title="Edit Equipment Model"
+            submit-button-text="Save Changes"
             :is-edit="true"
             :initial-data="modelEquipment"
             :fabricants="fabricants"
@@ -21,8 +22,12 @@
             @close="handleClose"
             @fabricant-created="handleFabricantCreated"
         />
-    </v-container>
+    </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 880px; }
+</style>
 
 <script setup>
 import { onMounted, ref, computed } from 'vue'
@@ -50,11 +55,11 @@ const loadModelEquipmentData = async () => {
 
     try {
         const response = await api.get(`modele-equipements/${route.params.id}/`)
-        console.log('Données chargées:', response)
+        console.log('Data loaded:', response)
         modelEquipment.value = response
     } catch (error) {
         console.error('Error loading model equipment:', error)
-        errorLoading.value = 'Erreur lors du chargement des données'
+        errorLoading.value = 'Error loading data'
     } finally {
         loading.value = false
     }

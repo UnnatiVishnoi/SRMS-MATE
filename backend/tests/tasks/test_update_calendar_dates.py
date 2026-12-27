@@ -11,7 +11,7 @@ def test_should_print_message_and_exit_when_no_calendary_counter(capsys):
     update_calendar_counters()
 
     captured = capsys.readouterr()
-    assert "Aucun compteur calendaire trouvé." in captured.out
+    assert "No calendar counters found." in captured.out
 
 
 @pytest.mark.django_db
@@ -64,5 +64,5 @@ def test_should_print_success_summary_after_bulk_update(capsys):
     update_calendar_counters()
 
     captured = capsys.readouterr()
-    assert "Nombre de compteurs à mettre à jour: 2" in captured.out
-    assert "compteur(s) calendaire(s) mis à jour avec succès" in captured.out
+    assert "Number of counters to update: 2" in captured.out
+    assert "calendar counter(s) updated successfully!" in captured.out

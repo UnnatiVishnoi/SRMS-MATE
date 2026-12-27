@@ -1,67 +1,80 @@
 <template>
-  <v-app>
-    <v-main>
-      <v-container>
-        <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-          <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-          Chargement des données...
-        </v-alert>
+  <div class="sh-page sh-detail-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Reference data</div>
+        <h1 class="sh-title">Location Details</h1>
+        <p class="sh-subtitle">Location information and hierarchy placement.</p>
+      </div>
+      <v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="goBack">Back</v-btn>
+    </div>
 
-        <v-alert v-else-if="error" type="error" class="mb-4">
-          {{ error }}
-        </v-alert>
+    <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
+      <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
+      Loading data...
+    </v-alert>
 
-        <v-card v-else-if="location">
-          <v-card-title>Détails du Lieu</v-card-title>
-          <v-card-text>
-            <v-list>
-              <v-list-item>
-                <v-list-item-title class="font-weight-bold">Nom du Lieu</v-list-item-title>
-                <v-list-item-subtitle>{{ location.nomLieu }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-list-item>
-                <v-list-item-title class="font-weight-bold">Type du Lieu</v-list-item-title>
-                <v-list-item-subtitle>{{ location.typeLieu }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-list-item v-if="location.lieuParent">
-                <v-list-item-title class="font-weight-bold">Lieu Parent</v-list-item-title>
-                <v-list-item-subtitle>{{ location.lieuParent.nomLieu }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-list-item v-if="location.lienPlan">
-                <v-list-item-title class="font-weight-bold">Lien du Plan</v-list-item-title>
-                <v-list-item-subtitle>
-                  <a :href="location.lienPlan" target="_blank">{{ location.lienPlan }}</a>
-                </v-list-item-subtitle>
-              </v-list-item>
-            </v-list>
-          </v-card-text>
-          <v-card-actions>
-            <v-btn color="primary" @click="goBack">
-              <v-icon left>mdi-arrow-left</v-icon>
-              Retour
-            </v-btn>
-            <v-spacer />
-            <v-btn
-              v-if="canEdit"
-              color="primary"
-              variant="flat"
-              prepend-icon="mdi-pencil"
-              @click="openEditDialog"
-            >
-              Modifier
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-container>
-    </v-main>
+    <v-alert v-else-if="error" type="error" class="mb-4">
+      {{ error }}
+    </v-alert>
 
-    <!-- Dialog de modification du lieu -->
+    <v-card v-else-if="location">
+      <v-card-title class="py-4 px-6 d-flex align-center justify-space-between flex-wrap ga-2">
+        <div>
+          <div class="sh-eyebrow mb-0">Location</div>
+          <span class="sh-section-title" style="font-size: 1.1rem;">{{ location.nomLieu }}</span>
+        </div>
+        <v-btn
+          v-if="canEdit"
+          color="primary"
+          variant="tonal"
+          prepend-icon="mdi-pencil"
+          size="small"
+          @click="openEditDialog"
+        >
+          Edit
+        </v-btn>
+      </v-card-title>
+      <v-divider />
+      <v-card-text class="pa-6">
+        <div class="sh-detail-list">
+          <div class="sh-detail-row">
+            <span class="sh-detail-label">Location Name</span>
+            <span class="sh-detail-value">{{ location.nomLieu }}</span>
+          </div>
+          <div class="sh-detail-row">
+            <span class="sh-detail-label">Location Type</span>
+            <span class="sh-badge sh-badge--info">
+              {{ LOCATION_TYPE_LABELS[location.typeLieu] || location.typeLieu }}
+            </span>
+          </div>
+          <div v-if="location.lieuParent" class="sh-detail-row">
+            <span class="sh-detail-label">Parent Location</span>
+            <span class="sh-detail-value">{{ location.lieuParent.nomLieu }}</span>
+          </div>
+          <div v-if="location.lienPlan" class="sh-detail-row">
+            <span class="sh-detail-label">Layout Link</span>
+            <span class="sh-detail-value">
+              <a :href="location.lienPlan" target="_blank" rel="noopener">{{ location.lienPlan }}</a>
+            </span>
+          </div>
+        </div>
+      </v-card-text>
+    </v-card>
+
+    <div v-else class="sh-empty">
+      <div class="sh-empty-icon"><v-icon icon="mdi-map-marker-off" size="24" /></div>
+      <div class="sh-section-title">No location available</div>
+      <p class="sh-subtitle">The requested location could not be loaded.</p>
+    </div>
+
+    <!-- Edit location dialog -->
     <v-dialog v-model="showEditDialog" max-width="600" scrollable>
       <v-card>
         <v-card-text class="pa-6">
           <LieuForm
-            title="Modifier le lieu"
-            submit-button-text="Enregistrer"
+            title="Edit Location"
+            submit-button-text="Save"
             :is-edit="true"
             :initial-data="editData"
             :locations="locations"
@@ -71,15 +84,31 @@
         </v-card-text>
       </v-card>
     </v-dialog>
-  </v-app>
+  </div>
 </template>
+
+<style scoped>
+.sh-detail-page { max-width: 960px; }
+.sh-detail-list { display: flex; flex-direction: column; }
+.sh-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sh-border);
+}
+.sh-detail-row:last-child { border-bottom: none; }
+.sh-detail-label { font-size: 0.75rem; font-weight: 600; color: var(--sh-text-muted); }
+.sh-detail-value { font-size: 0.875rem; font-weight: 600; color: var(--sh-text); text-align: right; }
+</style>
 
 <script setup>
 import { useApi } from '@/composables/useApi'
 import { ref, computed, onMounted } from 'vue'
 import { useStore } from 'vuex'
 import { useRouter, useRoute } from 'vue-router'
-import { API_BASE_URL } from '@/utils/constants'
+import { API_BASE_URL, LOCATION_TYPE_LABELS } from '@/utils/constants'
 import LieuForm from '@/components/Forms/LieuForm.vue'
 
 const router = useRouter()
@@ -114,7 +143,7 @@ const fetchLocation = async () => {
     location.value = await api.get(`lieux/${route.params.id}/`)
   } catch (err) {
     console.error('Error loading the location:', err)
-    error.value = 'Erreur lors du chargement du lieu'
+    error.value = 'Error loading location'
   } finally {
     loading.value = false
   }

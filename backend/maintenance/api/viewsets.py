@@ -179,7 +179,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
         equipement_id = request.query_params.get('equipement_id')
         if not equipement_id:
             return Response(
-                {'error': 'Le paramètre equipement_id est requis'},
+                {'error': 'The equipement_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -195,7 +195,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
         utilisateur_id = request.query_params.get('utilisateur_id')
         if not utilisateur_id:
             return Response(
-                {'error': 'Le paramètre utilisateur_id est requis'},
+                {'error': 'The utilisateur_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -232,14 +232,14 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
             
         if not document_id:
             return Response(
-                {'error': 'Le paramètre document_id est requis'},
+                {'error': 'The document_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
             
         # Vérification si le document est bien lié à la demande
         if not demande.documents.filter(id=document_id).exists():
             return Response(
-                {'error': 'Ce document n\'est pas lié à cette demande'},
+                {'error': 'This document is not linked to this request'},
                 status=status.HTTP_404_NOT_FOUND
             )
             
@@ -261,15 +261,15 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
 
         document_id = request.data.get('document_id') or request.query_params.get('document_id')
         if not document_id:
-            return Response({'error': 'Le champ document_id est requis.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'The document_id field is required.'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             document_id = int(document_id)
         except Exception:
-            return Response({'error': 'document_id doit être un entier.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'document_id must be an integer.'}, status=status.HTTP_400_BAD_REQUEST)
 
         if not Document.objects.filter(id=document_id).exists():
-            return Response({'error': 'Document introuvable.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Document not found.'}, status=status.HTTP_400_BAD_REQUEST)
 
         if demande.documents.filter(id=document_id).exists():
             serializer = DemandeInterventionDetailSerializer(demande, context={'request': request})
@@ -343,7 +343,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
             
         if not utilisateur:
             return Response(
-                {'error': 'Utilisateur non identifié'},
+                {'error': 'User not identified'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -353,7 +353,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
             equipement = Equipement.objects.get(id=equipement_id)
         except Equipement.DoesNotExist:
             return Response(
-                {'error': 'Équipement invalide'},
+                {'error': 'Invalid equipment'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -374,7 +374,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
         if documents_data is None:
             documents_data = []
         if not isinstance(documents_data, list):
-            raise ValidationError({'documents': 'Format invalide (liste attendue)'})
+            raise ValidationError({'documents': 'Invalid format (list expected)'})
 
         created_files = []
         try:
@@ -382,7 +382,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
                 if not doc_data:
                     continue
                 if not isinstance(doc_data, dict):
-                    raise ValidationError({'documents': f'Document #{index}: format invalide'})
+                    raise ValidationError({'documents': f'Document #{index}: invalid format'})
 
                 type_doc_id = doc_data.get('typeDocument_id')
                 nom_doc = doc_data.get('nomDocument')
@@ -399,9 +399,9 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
 
                 # Nouveau document => type + fichier requis
                 if not type_doc_id:
-                    raise ValidationError({'documents': f'Document #{index}: typeDocument_id requis'})
+                    raise ValidationError({'documents': f'Document #{index}: typeDocument_id required'})
                 if not uploaded_file:
-                    raise ValidationError({'documents': f'Document #{index}: fichier manquant (document_{index})'})
+                    raise ValidationError({'documents': f'Document #{index}: missing file (document_{index})'})
 
                 document = Document.objects.create(
                     nomDocument=(nom_doc or uploaded_file.name),
@@ -448,7 +448,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
             if documents_data is None:
                 documents_data = []
             if not isinstance(documents_data, list):
-                raise ValidationError({'documents': 'Format invalide (liste attendue)'})
+                raise ValidationError({'documents': 'Invalid format (list expected)'})
 
         new_file_names_to_delete_on_error = []
         old_file_names_to_delete_on_commit = []
@@ -482,7 +482,7 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
                     if not doc_data:
                         continue
                     if not isinstance(doc_data, dict):
-                        raise ValidationError({'documents': f'Document #{index}: format invalide'})
+                        raise ValidationError({'documents': f'Document #{index}: invalid format'})
 
                     doc_id_raw = doc_data.get('document_id')
                     type_doc_id = doc_data.get('typeDocument_id')
@@ -503,12 +503,12 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
                         try:
                             doc_id = int(doc_id_raw)
                         except Exception:
-                            raise ValidationError({'documents': f'Document #{index}: document_id invalide'})
+                            raise ValidationError({'documents': f'Document #{index}: invalid document_id'})
 
                         try:
                             document = Document.objects.get(id=doc_id)
                         except Document.DoesNotExist:
-                            raise ValidationError({'documents': f'Document #{index}: document introuvable'})
+                            raise ValidationError({'documents': f'Document #{index}: document not found'})
 
                         has_changes = False
                         if nom_doc is not None and str(nom_doc) != (document.nomDocument or ''):
@@ -540,9 +540,9 @@ class DemandeInterventionViewSet(PaginatedActionMixin, ArchivableViewSetMixin, G
 
                     # Nouveau document
                     if not type_doc_id:
-                        raise ValidationError({'documents': f'Document #{index}: typeDocument_id requis'})
+                        raise ValidationError({'documents': f'Document #{index}: typeDocument_id required'})
                     if not uploaded_file:
-                        raise ValidationError({'documents': f'Document #{index}: fichier manquant (document_{index})'})
+                        raise ValidationError({'documents': f'Document #{index}: missing file (document_{index})'})
 
                     document = Document.objects.create(
                         nomDocument=(nom_doc or uploaded_file.name),
@@ -753,7 +753,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 utilisateur=utilisateur,
             )
         except Exception as error:
-            print(f"Erreur lors de la creation du log manuel: {error}")
+            print(f"Error creating manual log: {error}")
 
     def _get_consommables_state(self, bon_travail_id):
         return list(
@@ -964,21 +964,21 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
         if not utilisateur and request.user.is_authenticated:
             utilisateur = request.user
         if not utilisateur:
-            raise ValidationError({'utilisateur_id': 'Utilisateur non identifié'})
+            raise ValidationError({'utilisateur_id': 'User not identified'})
 
         # Équipement
         equipement_id = data.get('equipement_id')
         try:
             equipement = Equipement.objects.get(id=equipement_id)
         except (Equipement.DoesNotExist, ValueError, TypeError):
-            raise ValidationError({'equipement_id': 'Équipement invalide'})
+            raise ValidationError({'equipement_id': 'Invalid equipment'})
 
         # Documents (metadata)
         documents_data = self._parse_json_field(data, 'documents', [])
         if documents_data is None:
             documents_data = []
         if not isinstance(documents_data, list):
-            raise ValidationError({'documents': 'Format invalide (liste attendue)'})
+            raise ValidationError({'documents': 'Invalid format (list expected)'})
 
         created_files = []  # best-effort cleanup si exception (FieldFile names)
 
@@ -995,8 +995,8 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 equipement=equipement,
             )
             if not demande.nom:
-                raise ValidationError({'nom': 'Le nom est requis'})
-            print("Statut : " + str(demande.statut) + " - Statut supposé : " + str(demande.statut_suppose) )
+                raise ValidationError({'nom': 'Name is required'})
+            print("Status: " + str(demande.statut) + " - Assumed status: " + str(demande.statut_suppose) )
             if demande.statut_suppose:
                 StatutEquipement.objects.create(
                     equipement=equipement,
@@ -1048,11 +1048,11 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 if not doc_data:
                     continue
                 if not isinstance(doc_data, dict):
-                    raise ValidationError({'documents': f'Document #{index}: format invalide'})
+                    raise ValidationError({'documents': f'Document #{index}: invalid format'})
 
                 type_doc_id = doc_data.get('typeDocument_id')
                 if not type_doc_id:
-                    raise ValidationError({'documents': f'Document #{index}: typeDocument_id requis'})
+                    raise ValidationError({'documents': f'Document #{index}: typeDocument_id required'})
 
                 uploaded_file = request.FILES.get(f'document_{index}')
                 if not uploaded_file:
@@ -1061,7 +1061,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                         uploaded_file = file_obj
 
                 if not uploaded_file:
-                    raise ValidationError({'documents': f'Document #{index}: fichier manquant (document_{index})'})
+                    raise ValidationError({'documents': f'Document #{index}: missing file (document_{index})'})
 
                 document = Document.objects.create(
                     nomDocument=doc_data.get('nomDocument') or uploaded_file.name,
@@ -1085,7 +1085,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             return Response(response_data, status=status.HTTP_201_CREATED)
         except Exception:
             # Best-effort: si des fichiers ont été sauvegardés avant l'erreur, tenter de les supprimer
-            print("Exception détectée, tentative de cleanup des fichiers créés..."
+            print("Exception detected, attempting to clean up created files..."
             "Exception:", traceback.format_exc())
             for name in reversed(created_files):
                 try:
@@ -1136,7 +1136,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
         new_statut = request.data.get('statut')
         if not new_statut:
             return Response(
-                {'error': 'Le champ statut est requis'},
+                {'error': 'The statut field is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -1156,7 +1156,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 commentaire_refus_cloture = request.data.get('commentaire_refus_cloture')
                 if not commentaire_refus_cloture or not str(commentaire_refus_cloture).strip():
                     return Response(
-                        {'error': 'Le commentaire de refus de clôture est requis'},
+                        {'error': 'The closure rejection comment is required'},
                         status=status.HTTP_400_BAD_REQUEST
                     )
 
@@ -1166,14 +1166,14 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 bon.commentaire_refus_cloture = str(commentaire_refus_cloture).strip()
             else:
                 return Response(
-                    {'error': 'Le bon doit être en attente, en retard ou terminé pour passer en cours'},
+                    {'error': 'The work order must be pending, overdue, or completed to move to in progress'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
         elif new_statut == 'TERMINE':
             # Terminer l'intervention (date_fin = now)
             if bon.statut != 'EN_COURS':
                 return Response(
-                    {'error': 'Le bon doit être en cours pour être terminé'},
+                    {'error': 'The work order must be in progress to be completed'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             bon.statut = 'TERMINE'
@@ -1208,7 +1208,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
         for key in forbidden_fields:
             if key in request.data:
                 return Response(
-                    {'error': "Modification de la demande d'intervention / équipement interdite via un BT"},
+                    {'error': "Modifying the intervention request / equipment via a work order is not allowed"},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
@@ -1244,7 +1244,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             if documents_data is None:
                 documents_data = []
             if not isinstance(documents_data, list):
-                raise ValidationError({'documents': 'Format invalide (liste attendue)'})
+                raise ValidationError({'documents': 'Invalid format (list expected)'})
 
         # Best-effort cleanup fichiers uploadés pendant cette requête (si erreur)
         new_file_names_to_delete_on_error = []
@@ -1339,7 +1339,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                     if not doc_data:
                         continue
                     if not isinstance(doc_data, dict):
-                        raise ValidationError({'documents': f'Document #{index}: format invalide'})
+                        raise ValidationError({'documents': f'Document #{index}: invalid format'})
 
                     doc_id_raw = doc_data.get('document_id')
                     type_doc_id = doc_data.get('typeDocument_id')
@@ -1360,12 +1360,12 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                         try:
                             doc_id = int(doc_id_raw)
                         except Exception:
-                            raise ValidationError({'documents': f'Document #{index}: document_id invalide'})
+                            raise ValidationError({'documents': f'Document #{index}: invalid document_id'})
 
                         try:
                             document = Document.objects.get(id=doc_id)
                         except Document.DoesNotExist:
-                            raise ValidationError({'documents': f'Document #{index}: document introuvable'})
+                            raise ValidationError({'documents': f'Document #{index}: document not found'})
 
                         before = {
                             'nomDocument': document.nomDocument,
@@ -1398,9 +1398,9 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
 
                     # Nouveau document
                     if not type_doc_id:
-                        raise ValidationError({'documents': f'Document #{index}: typeDocument_id requis'})
+                        raise ValidationError({'documents': f'Document #{index}: typeDocument_id required'})
                     if not uploaded_file:
-                        raise ValidationError({'documents': f'Document #{index}: fichier manquant (document_{index})'})
+                        raise ValidationError({'documents': f'Document #{index}: missing file (document_{index})'})
 
                     document = Document.objects.create(
                         nomDocument=(nom_doc or uploaded_file.name),
@@ -1462,7 +1462,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
         user = request.query_params.get('utilisateur_id')
         if not user:
             return Response(
-                {'error': 'Le paramètre utilisateur_id est requis'},
+                {'error': 'The utilisateur_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -1480,13 +1480,13 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
 
         if not document_id:
             return Response(
-                {'error': 'Le paramètre document_id est requis'},
+                {'error': 'The document_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         if not bon.documents.filter(id=document_id).exists():
             return Response(
-                {'error': "Ce document n'est pas lié à ce bon"},
+                {'error': 'This document is not linked to this work order'},
                 status=status.HTTP_404_NOT_FOUND
             )
 
@@ -1508,15 +1508,15 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
 
         document_id = request.data.get('document_id')
         if not document_id:
-            return Response({'error': 'Le champ document_id est requis.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'The document_id field is required.'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             document_id = int(document_id)
         except Exception:
-            return Response({'error': 'document_id doit être un entier.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'document_id must be an integer.'}, status=status.HTTP_400_BAD_REQUEST)
 
         if not Document.objects.filter(id=document_id).exists():
-            return Response({'error': 'Document introuvable.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Document not found.'}, status=status.HTTP_400_BAD_REQUEST)
 
         if bon.documents.filter(id=document_id).exists():
             serializer = BonTravailDetailSerializer(bon, context={'request': request})
@@ -1648,7 +1648,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             except Stocker.DoesNotExist:
                 pass
 
-    def _build_insufficient_stock_response(self, assoc, needed, stocks, error_message='Stock insuffisant'):
+    def _build_insufficient_stock_response(self, assoc, needed, stocks, error_message='Insufficient stock'):
         total_available = sum(int(stock.quantite or 0) for stock in stocks)
 
         return Response(
@@ -1783,7 +1783,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
     def _apply_reservation_split(self, assoc, needed, repartition):
         if not isinstance(repartition, list) or len(repartition) == 0:
             return Response(
-                {'error': 'La repartition des magasins est invalide.'},
+                {'error': 'The store distribution is invalid.'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -1803,19 +1803,19 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                 quantite = int(quantite)
             except (TypeError, ValueError):
                 return Response(
-                    {'error': 'Chaque ligne de repartition doit contenir un magasin_id et une quantite entiers.'},
+                    {'error': 'Each distribution entry must contain integer magasin_id and quantite values.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
             if quantite <= 0:
                 return Response(
-                    {'error': 'Chaque quantite de repartition doit etre strictement positive.'},
+                    {'error': 'Each distribution quantity must be strictly positive.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
             if magasin_id in seen_magasins:
                 return Response(
-                    {'error': 'Un magasin ne peut etre present qu une seule fois dans la repartition.'},
+                    {'error': 'A store can appear only once in the distribution.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
@@ -1825,14 +1825,14 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             ).first()
             if stock is None:
                 return Response(
-                    {'error': 'Stock introuvable pour un des magasins selectionnes.'},
+                    {'error': 'Stock not found for one of the selected stores.'},
                     status=status.HTTP_404_NOT_FOUND
                 )
 
             if stock.quantite < quantite:
                 return Response(
                     {
-                        'error': 'Stock insuffisant',
+                        'error': 'Insufficient stock',
                         'insuffisants': [{
                             'consommable_id': assoc.consommable_id,
                             'designation': assoc.consommable.designation,
@@ -1851,7 +1851,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
 
         if total_selected != needed:
             return Response(
-                {'error': f'La repartition doit totaliser exactement {needed}.'},
+                {'error': f'The distribution must total exactly {needed}.'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -1894,7 +1894,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
         
         if not consommable_id:
             return Response(
-                {'error': 'consommable_id requis'},
+                {'error': 'consommable_id required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -1905,7 +1905,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             )
         except BonTravailConsommable.DoesNotExist:
             return Response(
-                {'error': 'Consommable non trouvé pour ce BT'},
+                {'error': 'Consumable not found for this work order'},
                 status=status.HTTP_404_NOT_FOUND
             )
         
@@ -1914,7 +1914,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
             if needed <= 0:
                 return Response(
                     {
-                        'error': 'Quantite non renseignee pour ce consommable.',
+                        'error': 'No quantity specified for this consumable.',
                         'insuffisants': [{
                             'consommable_id': assoc.consommable_id,
                             'designation': assoc.consommable.designation,
@@ -1948,13 +1948,13 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                         stock = Stocker.objects.get(consommable_id=consommable_id, magasin_id=magasin_id)
                     except Stocker.DoesNotExist:
                         return Response(
-                            {'error': 'Stock introuvable pour ce magasin'},
+                            {'error': 'Stock not found for this store'},
                             status=status.HTTP_404_NOT_FOUND
                         )
                     if stock.quantite < needed:
                         return Response(
                             {
-                                'error': 'Stock insuffisant',
+                                'error': 'Insufficient stock',
                                 'insuffisants': [{
                                     'consommable_id': assoc.consommable_id,
                                     'designation': assoc.consommable.designation,
@@ -1985,9 +1985,9 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                             }
                             for stock in all_stocks
                         ]
-                        error_message = 'Stock insuffisant'
+                        error_message = 'Insufficient stock'
                         if total_available >= needed and total_available > 0:
-                            error_message = 'Le stock existe mais il est réparti sur plusieurs magasins. Aucun magasin ne couvre seul la quantité demandée.'
+                            error_message = 'Stock exists but is spread across multiple stores. No single store covers the requested quantity.'
                         return Response(
                             {
                                 'error': error_message,
@@ -2007,7 +2007,7 @@ class BonTravailViewSet(PaginatedActionMixin, ArchivableViewSetMixin, GimaoModel
                             for s in eligible
                         ]
                         return Response(
-                            {'error': 'Selection magasin requise', 'needs_magasin_selection': True, 'magasins': magasins},
+                            {'error': 'Store selection required', 'needs_magasin_selection': True, 'magasins': magasins},
                             status=status.HTTP_409_CONFLICT
                         )
                     stock = eligible[0]
@@ -2151,16 +2151,16 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             update_calendar_counters()
             bt_crees = update_counter() or 0
             if bt_crees > 0:
-                message = f"{bt_crees} bon(s) de travail préventif(s) généré(s)."
+                message = f"{bt_crees} preventive work order(s) generated."
             else:
-                message = "Calcul effectué : aucun nouveau bon de travail à générer."
+                message = "Calculation complete: no new work orders to generate."
             return Response(
                 {"message": message, "bt_crees": bt_crees},
                 status=status.HTTP_200_OK
             )
         except Exception as e:
             return Response(
-                {"error": f"Erreur lors du calcul des maintenances préventives : {str(e)}"},
+                {"error": f"Error calculating preventive maintenance: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
@@ -2173,7 +2173,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
         equipement_id = request.query_params.get('equipement_id')
         if not equipement_id:
             return Response(
-                {'error': 'Le paramètre equipement_id est requis'},
+                {'error': 'The equipement_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -2198,7 +2198,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             pm_data = seuil_data.get('planMaintenance', {})
         except (json.JSONDecodeError, TypeError):
             return Response(
-                {"error": "Format JSON invalide pour le seuil ou le plan de maintenance"},
+                {"error": "Invalid JSON format for the threshold or maintenance plan"},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -2207,7 +2207,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             type_id = pm_data.get('type_id')
             if not type_id:
                 return Response(
-                    {"error": "Le type de plan de maintenance est obligatoire"},
+                    {"error": "The maintenance plan type is required"},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -2215,7 +2215,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             equipment_id = seuil_data.get('equipmentId') 
             if not equipment_id:
                 return Response(
-                    {"error": "L'équipement est obligatoire"},
+                    {"error": "Equipment is required"},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -2238,7 +2238,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
 
         except Exception as e:
             return Response(
-                {"error": f"Erreur lors de la création du plan de maintenance: {str(e)}"},
+                {"error": f"Error creating maintenance plan: {str(e)}"},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -2249,7 +2249,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             compteur_id = seuil_data.get('compteurId')
             if not compteur_id:
                 return Response(
-                    {"error": "Le compteur est obligatoire pour le déclenchement"},
+                    {"error": "A counter is required to create the threshold"},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -2264,7 +2264,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
 
         except Exception as e:
             return Response(
-                {"error": f"Erreur lors de la création du seuil de déclenchement: {str(e)}"},
+                {"error": f"Error creating threshold: {str(e)}"},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -2308,7 +2308,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
         
         except Exception as e:
             return Response(
-                {"error": f"Erreur lors de la création des documents: {str(e)}"},
+                {"error": f"Error creating documents: {str(e)}"},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -2322,7 +2322,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
         """Mise à jour d'un plan de maintenance existant"""
         data = dict(request.data)
         
-        print("Données reçues pour update:", data)
+        print("Data received for update:", data)
         
         # Extraire les valeurs uniques des listes
         for key, value in data.items():  
@@ -2334,12 +2334,12 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             changes_json = data.get('changes')
             if changes_json:
                 changes = json.loads(changes_json)
-                print("Changements détectés:", changes)
+                print("Changes detected:", changes)
             else:
                 changes = {}
-                print("Aucun changement détecté")
+                print("No changes detected")
         except json.JSONDecodeError as e:
-            print(f"Erreur parsing changes JSON: {e}")
+            print(f"Error parsing changes JSON: {e}")
             changes = {}
         
         # Parser le JSON du seuil si présent
@@ -2347,11 +2347,11 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
             seuil_json = data.get('seuil')
             if seuil_json:
                 seuil_data = json.loads(seuil_json)
-                print("Données seuil:", seuil_data)
+                print("Threshold data:", seuil_data)
             else:
                 seuil_data = {}
         except json.JSONDecodeError as e:
-            print(f"Erreur parsing seuil JSON: {e}")
+            print(f"Error parsing threshold JSON: {e}")
             seuil_data = {}
         
         plan = self.get_object()
@@ -2379,7 +2379,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
                 if field_path in ['derniereIntervention', 'prochaineMaintenance', 
                                 'ecartInterventions', 'estGlissant', 'planMaintenanceId']:
                     # Ces champs concernent le déclenchement, pas le plan
-                    print(f"Changement dans le déclenchement: {field_path}")
+                    print(f"Change in threshold: {field_path}")
                     continue
                 
                 # Pour les champs du plan de maintenance
@@ -2416,7 +2416,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
         # 3. Mettre à jour les consommables si nécessaire
         if changes and 'planMaintenance.consommables' in changes:
             consommable_change = changes['planMaintenance.consommables']
-            print("Changement des consommables détecté")
+            print("Consumables change detected")
             
             # Récupérer les anciens consommables
             old_consommables = consommable_change.get('ancienne', [])
@@ -2469,13 +2469,13 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
                         declencher.save()
         
         except Exception as e:
-            print(f"Erreur lors de la mise à jour du déclenchement: {e}")
+            print(f"Error updating threshold: {e}")
         
         # 5. Mettre à jour les documents si fichiers uploadés
         try:
             uploaded_files = request.FILES.getlist('documents')
             if uploaded_files:
-                print(f"{len(uploaded_files)} fichiers uploadés")
+                print(f"{len(uploaded_files)} files uploaded")
                 
                 # Récupérer les métadonnées des documents
                 documents_metadata = []
@@ -2507,7 +2507,7 @@ class PlanMaintenanceViewSet(GimaoModelViewSet):
                     )
         
         except Exception as e:
-            print(f"Erreur lors de la création des documents: {e}")
+            print(f"Error creating documents: {e}")
         
         serializer = self.get_serializer(plan)
         return Response(serializer.data)
@@ -2538,7 +2538,7 @@ class DashboardStatsViewset(viewsets.ViewSet):
         user_id = request.query_params.get("userId")
         user = Utilisateur.objects.filter(pk=user_id).first()
         if not user:
-            return Response({"detail": "Utilisateur not found"},
+            return Response({"detail": "User not found"},
                             status=status.HTTP_404_NOT_FOUND)
 
         perms = self.get_dashboard_permissions(user)
@@ -2547,28 +2547,28 @@ class DashboardStatsViewset(viewsets.ViewSet):
 
         if 'dash:stats.full' in perms:
             stats = [
-                {"label": "Nombre de DI", "value": DemandeIntervention.objects.filter(~Q(statut="TRANSFORMEE"), archive=False).count()},
-                {"label": "DI en attente", "value": DemandeIntervention.objects.filter(statut="EN_ATTENTE", archive=False).count()},
-                {"label": "DI acceptées", "value": DemandeIntervention.objects.filter(statut="ACCEPTEE", archive=False).count()},
-                {"label": "Nombre de BT", "value": BonTravail.objects.filter(~Q(statut="CLOTURE"), archive=False).count()},
-                {"label": "BT en retard", "value": BonTravail.objects.filter(statut="EN_RETARD", archive=False).count()},
-                {"label": "BT en cours", "value": BonTravail.objects.filter(statut="EN_COURS", archive=False).count()},
+                {"label": "Number of requests", "value": DemandeIntervention.objects.filter(~Q(statut="TRANSFORMEE"), archive=False).count()},
+                {"label": "Pending requests", "value": DemandeIntervention.objects.filter(statut="EN_ATTENTE", archive=False).count()},
+                {"label": "Accepted requests", "value": DemandeIntervention.objects.filter(statut="ACCEPTEE", archive=False).count()},
+                {"label": "Number of work orders", "value": BonTravail.objects.filter(~Q(statut="CLOTURE"), archive=False).count()},
+                {"label": "Overdue work orders", "value": BonTravail.objects.filter(statut="EN_RETARD", archive=False).count()},
+                {"label": "Work orders in progress", "value": BonTravail.objects.filter(statut="EN_COURS", archive=False).count()},
             ]
 
         elif 'dash:stats.bt' in perms:
             bt = BonTravail.objects.filter(utilisateur_assigne=user)
             stats = [
-                {"label": "Vos BT", "value": bt.filter(~Q(statut="CLOTURE"), archive=False).count()},
-                {"label": "Vos BT en cours", "value": bt.filter(statut="EN_COURS", archive=False).count()},
-                {"label": "Vos BT terminés", "value": bt.filter(statut="TERMINE", archive=False).count()},
+                {"label": "Your work orders", "value": bt.filter(~Q(statut="CLOTURE"), archive=False).count()},
+                {"label": "Your work orders in progress", "value": bt.filter(statut="EN_COURS", archive=False).count()},
+                {"label": "Your completed work orders", "value": bt.filter(statut="TERMINE", archive=False).count()},
             ]
 
         elif 'dash:stats.di' in perms:
             di = DemandeIntervention.objects.filter(utilisateur=user)
             stats = [
-                {"label": "Vos DI", "value": DemandeIntervention.objects.filter(utilisateur=user).filter(~Q(statut="TRANSFORMEE"), archive=False).count()},
-                {"label": "Vos DI en attente", "value": di.filter(statut="EN_ATTENTE", archive=False).count()},
-                {"label": "Vos DI acceptées", "value": di.filter(statut="ACCEPTEE", archive=False).count()},
+                {"label": "Your requests", "value": DemandeIntervention.objects.filter(utilisateur=user).filter(~Q(statut="TRANSFORMEE"), archive=False).count()},
+                {"label": "Your pending requests", "value": di.filter(statut="EN_ATTENTE", archive=False).count()},
+                {"label": "Your accepted requests", "value": di.filter(statut="ACCEPTEE", archive=False).count()},
             ]
         else:
             return Response({"detail": "Invalid role"},

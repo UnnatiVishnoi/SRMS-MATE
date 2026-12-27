@@ -101,7 +101,7 @@ class LieuViewSet(GimaoModelViewSet):
                 parent = Lieu.objects.get(id=parent_id)
             except Lieu.DoesNotExist:
                 return Response(
-                    {'error': 'Le lieu parent spécifié n\'existe pas.'},
+                    {'error': 'The specified parent location does not exist.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -205,7 +205,7 @@ class DocumentViewSet(GimaoModelViewSet):
                 instance.cheminAcces.delete(save=False)
             except Exception as e:
                 # En cas d'erreur (fichier manquant, permission, etc), on continue quand même
-                print(f"Erreur lors de la suppression du fichier: {e}")
+                print(f"Error deleting file: {e}")
         
         # Supprimer l'instance (les liaisons M2M seront supprimées en cascade)
         instance.delete()
@@ -221,7 +221,7 @@ class DocumentViewSet(GimaoModelViewSet):
         type_id = request.query_params.get('type_id')
         if not type_id:
             return Response(
-                {'error': 'Le paramètre type_id est requis'},
+                {'error': 'The type_id parameter is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         

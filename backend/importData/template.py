@@ -17,88 +17,88 @@ from openpyxl.utils import get_column_letter
 
 from equipement.models import Equipement, StatutEquipement
 
-EXEMPLE_MARQUEUR = "(EXEMPLE)"
+EXEMPLE_MARQUEUR = "(EXAMPLE)"
 
 # (nom_onglet, en_tetes, ligne_exemple)
 SHEET_DEFINITIONS = [
     (
-        "Lieux",
-        ["Nom *", "Type de lieu", "Lieu parent", "Lien du plan"],
-        [f"Atelier Mecanique {EXEMPLE_MARQUEUR}", "Atelier", "", ""],
+        "Locations",
+        ["Name *", "Location type", "Parent location", "Floor plan link"],
+        [f"Mechanical Workshop {EXEMPLE_MARQUEUR}", "Workshop", "", ""],
     ),
     (
-        "Fabricants",
+        "Manufacturers",
         [
-            "Nom *",
+            "Name *",
             "Email",
-            "Telephone",
-            "Service apres-vente (Oui/Non)",
-            "N adresse",
-            "Rue",
-            "Ville",
-            "Code postal",
-            "Pays",
-            "Complement adresse",
+            "Phone",
+            "After-sales service (Yes/No)",
+            "Street number",
+            "Street",
+            "City",
+            "Postal code",
+            "Country",
+            "Additional address info",
         ],
         [
-            f"Siemens AG {EXEMPLE_MARQUEUR}", "contact@siemens.fr", "0100000000", "Oui",
-            "12", "Rue de l'Industrie", "Anglet", "64600", "France", "",
+            f"Siemens AG {EXEMPLE_MARQUEUR}", "contact@siemens.fr", "0100000000", "Yes",
+            "12", "Industry Street", "Anglet", "64600", "France", "",
         ],
     ),
     (
-        "Fournisseurs",
+        "Suppliers",
         [
-            "Nom *",
+            "Name *",
             "Email",
-            "Telephone",
-            "Service apres-vente (Oui/Non)",
-            "N adresse",
-            "Rue",
-            "Ville",
-            "Code postal",
-            "Pays",
-            "Complement adresse",
+            "Phone",
+            "After-sales service (Yes/No)",
+            "Street number",
+            "Street",
+            "City",
+            "Postal code",
+            "Country",
+            "Additional address info",
         ],
         [
-            f"Distrelec {EXEMPLE_MARQUEUR}", "contact@distrelec.fr", "0200000000", "Non",
-            "5", "Avenue des Fournisseurs", "Bayonne", "64100", "France", "",
+            f"Distrelec {EXEMPLE_MARQUEUR}", "contact@distrelec.fr", "0200000000", "No",
+            "5", "Suppliers Avenue", "Bayonne", "64100", "France", "",
         ],
     ),
     (
-        "Familles",
-        ["Nom *", "Famille parente"],
-        [f"Moteurs electriques {EXEMPLE_MARQUEUR}", f"Equipements electriques {EXEMPLE_MARQUEUR}"],
+        "Families",
+        ["Name *", "Parent family"],
+        [f"Electric Motors {EXEMPLE_MARQUEUR}", f"Electrical Equipment {EXEMPLE_MARQUEUR}"],
     ),
     (
-        "Modeles",
-        ["Nom *", "Fabricant *"],
+        "Models",
+        ["Name *", "Manufacturer *"],
         [f"S7-1200 {EXEMPLE_MARQUEUR}", f"Siemens AG {EXEMPLE_MARQUEUR}"],
     ),
     (
-        "Equipements",
+        "Equipment",
         [
-            "Code GMAO *",
+            "GMAO Code *",
             "Designation *",
             "Type",
-            "Statut *",
-            "Lieu *",
-            "Fabricant",
-            "Fournisseur",
-            "Famille",
-            "Modele",
-            "Date de mise en service (JJ/MM/AAAA)",
-            "Prix d'achat",
-            "N de serie",
+            "Status *",
+            "Location *",
+            "Manufacturer",
+            "Supplier",
+            "Family",
+            "Model",
+            "Commissioning date (DD/MM/YYYY)",
+            "Purchase price",
+            "Serial number",
         ],
         [
             f"EQ-001 {EXEMPLE_MARQUEUR}",
-            f"Perceuse a colonne {EXEMPLE_MARQUEUR}",
+            f"Column Drill {EXEMPLE_MARQUEUR}",
             "MECANIQUE",
             "EN_FONCTIONNEMENT",
-            f"Atelier Mecanique {EXEMPLE_MARQUEUR}",
+            f"Mechanical Workshop {EXEMPLE_MARQUEUR}",
             f"Siemens AG {EXEMPLE_MARQUEUR}",
             f"Distrelec {EXEMPLE_MARQUEUR}",
-            f"Equipements electriques {EXEMPLE_MARQUEUR}",
+            f"Electrical Equipment {EXEMPLE_MARQUEUR}",
             f"S7-1200 {EXEMPLE_MARQUEUR}",
             "15/03/2023",
             "1250.50",
@@ -112,30 +112,30 @@ def _build_instructions_sheet(workbook):
     sheet = workbook.create_sheet(title="Instructions", index=0)
     bold = Font(bold=True)
 
-    sheet.cell(row=1, column=1, value="Comment remplir ce fichier").font = Font(bold=True, size=14)
+    sheet.cell(row=1, column=1, value="How to fill in this file").font = Font(bold=True, size=14)
 
     regles = [
-        "1. Remplissez un onglet par type de donnee (Lieux, Fabricants, Fournisseurs, Familles, Modeles, Equipements).",
-        "2. Les colonnes marquees d'un asterisque (*) sont obligatoires, les autres sont facultatives.",
-        "3. Si un lieu, un fabricant, un fournisseur ou une famille indique dans l'onglet Equipements n'existe pas "
-        "encore, il sera cree automatiquement lors de l'import.",
-        "4. N'ajoutez pas, ne renommez pas et ne supprimez pas les onglets ou les colonnes.",
-        f"5. Valeurs possibles pour la colonne Type (onglet Equipements) : "
+        "1. Fill in one sheet per data type (Locations, Manufacturers, Suppliers, Families, Models, Equipment).",
+        "2. Columns marked with an asterisk (*) are required; all others are optional.",
+        "3. If a location, manufacturer, supplier, or family listed in the Equipment sheet does not exist "
+        "yet, it will be created automatically during the import.",
+        "4. Do not add, rename, or delete any sheets or columns.",
+        f"5. Possible values for the Type column (Equipment sheet): "
         f"{', '.join(code for code, _ in Equipement.TYPE_CHOICES)}.",
-        f"6. Valeurs possibles pour la colonne Statut (onglet Equipements) : "
+        f"6. Possible values for the Status column (Equipment sheet): "
         f"{', '.join(code for code, _ in StatutEquipement.STATUTS_CHOICES)}.",
-        "7. Le Code GMAO identifie chaque equipement de maniere unique : reimporter un fichier avec les memes "
-        "codes GMAO ne creera pas de doublons (les lignes deja presentes sont ignorees).",
-        "8. Les dates doivent etre au format JJ/MM/AAAA.",
-        "9. Chaque onglet contient une ligne d'exemple (EXEMPLE) montrant le format attendu : "
-        "elle est ignoree automatiquement lors de l'import, meme si vous oubliez de la supprimer.",
-        "10. Pour Service apres-vente, utilisez Oui ou Non (Non par defaut si laisse vide).",
-        "11. L'adresse (N adresse, Rue, Ville, Code postal, Pays, Complement) est facultative pour "
-        "un fabricant ou un fournisseur : elle n'est enregistree que si au moins un de ces champs est rempli.",
-        "12. La photo d'un equipement et les consommables associes ne sont PAS geres par cet import "
-        "(l'un est une image, l'autre necessite des quantites) : ajoutez-les ensuite manuellement sur la fiche "
-        "de l'equipement une fois cree.",
-        "13. Une fois rempli, importez ce fichier depuis la page Equipements, bouton 'Importer depuis Excel'.",
+        "7. The GMAO Code uniquely identifies each piece of equipment: re-importing a file with the same "
+        "GMAO codes will not create duplicates (existing rows are ignored).",
+        "8. Dates must be in DD/MM/YYYY format.",
+        "9. Each sheet contains an example row (EXAMPLE) showing the expected format: "
+        "it is ignored automatically during the import, even if you forget to delete it.",
+        "10. For After-sales service, use Yes or No (No by default if left blank).",
+        "11. The address (Street number, Street, City, Postal code, Country, Additional address info) is optional for "
+        "a manufacturer or supplier: it is saved only if at least one of these fields is filled in.",
+        "12. Equipment photos and associated consumables are NOT handled by this import "
+        "(one is an image, the other requires quantities): add them manually afterward on the equipment record "
+        "once it has been created.",
+        "13. Once filled in, import this file from the Equipment page using the 'Import from Excel' button.",
     ]
     row = 3
     for ligne in regles:
@@ -144,7 +144,7 @@ def _build_instructions_sheet(workbook):
 
     # Tableau de référence : une ligne par colonne attendue, avec son exemple
     row += 1
-    headers = ["Onglet", "Colonne", "Obligatoire", "Exemple"]
+    headers = ["Sheet", "Column", "Required", "Example"]
     for col_idx, header in enumerate(headers, start=1):
         cell = sheet.cell(row=row, column=col_idx, value=header)
         cell.font = bold
@@ -152,7 +152,7 @@ def _build_instructions_sheet(workbook):
 
     for sheet_name, sheet_headers, exemple_row in SHEET_DEFINITIONS:
         for header, exemple_valeur in zip(sheet_headers, exemple_row):
-            obligatoire = "Oui" if header.strip().endswith("*") else "Non"
+            obligatoire = "Yes" if header.strip().endswith("*") else "No"
             colonne = header.replace("*", "").strip()
             valeur_affichee = str(exemple_valeur).replace(EXEMPLE_MARQUEUR, "").strip()
             sheet.cell(row=row, column=1, value=sheet_name)
@@ -193,6 +193,6 @@ def generate_equipement_template():
     response = HttpResponse(
         content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
-    response["Content-Disposition"] = 'attachment; filename="modele_import_equipements.xlsx"'
+    response["Content-Disposition"] = 'attachment; filename="equipment_import_template.xlsx"'
     workbook.save(response)
     return response

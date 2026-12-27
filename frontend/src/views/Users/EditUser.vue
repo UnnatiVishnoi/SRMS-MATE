@@ -1,34 +1,35 @@
 <template>
-	<v-app>
-		<v-main>
-			<v-container>
-				<v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-					<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-					Chargement des données...
-				</v-alert>
+	<div class="sh-page sh-form-page">
+		<div class="sh-eyebrow mb-4">Access control</div>
+		<v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
+			<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
+			Loading data...
+		</v-alert>
 
-				<v-alert v-if="errorLoading" type="error" variant="tonal" class="mb-4">
-					{{ errorLoading }}
-				</v-alert>
+		<v-alert v-if="errorLoading" type="error" variant="tonal" class="mb-4">
+			{{ errorLoading }}
+		</v-alert>
 
-				<UserForm
-					v-if="!loading && userData"
-					:title="`Modifier l'utilisateur #${userId}`"
-					submit-button-text="Enregistrer les modifications"
-					submit-button-color="primary"
-					:is-edit="true"
-					:user-id="userId"
-					:initial-data="userData"
-					:roles="roles"
-					:current-user-id="currentUserId"
-					@updated="handleUpdated"
-					@close="handleClose"
-					@user-sync="syncCurrentUserIfNeeded"
-				/>
-			</v-container>
-		</v-main>
-	</v-app>
+		<UserForm
+			v-if="!loading && userData"
+			:title="`Edit User #${userId}`"
+			submit-button-text="Save Changes"
+			submit-button-color="primary"
+			:is-edit="true"
+			:user-id="userId"
+			:initial-data="userData"
+			:roles="roles"
+			:current-user-id="currentUserId"
+			@updated="handleUpdated"
+			@close="handleClose"
+			@user-sync="syncCurrentUserIfNeeded"
+		/>
+	</div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 960px; }
+</style>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue';
@@ -79,7 +80,7 @@ const syncCurrentUserIfNeeded = (updatedUser) => {
 
 const fetchUser = async () => {
 	if (!userId) {
-		errorLoading.value = "Impossible de modifier l'utilisateur : id manquant dans l'URL.";
+		errorLoading.value = "Cannot edit user: missing id in URL.";
 		return;
 	}
 
@@ -95,8 +96,8 @@ const fetchUser = async () => {
 			photoProfil: data?.photoProfil ?? ''
 		};
 	} catch (error) {
-		console.error('Erreur lors du chargement de l\'utilisateur:', error);
-		errorLoading.value = "Erreur lors du chargement de l'utilisateur.";
+		console.error('Error loading user:', error);
+		errorLoading.value = "Error loading user.";
 	}
 };
 
@@ -120,8 +121,8 @@ onMounted(async () => {
 			fetchUser()
 		]);
 	} catch (error) {
-		console.error('Erreur lors du chargement:', error);
-		errorLoading.value = 'Erreur lors du chargement des données';
+		console.error('Error loading data:', error);
+		errorLoading.value = 'Error loading data';
 	} finally {
 		loading.value = false;
 	}

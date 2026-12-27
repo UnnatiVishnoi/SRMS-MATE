@@ -31,9 +31,9 @@ describe('FormActions.vue', () => {
   it('rend les boutons par défaut (Annuler et Enregistrer)', () => {
     renderComponent()
     
-    expect(screen.getByRole('button', { name: /Annuler/i })).not.toBeNull()
-    expect(screen.getByRole('button', { name: /Enregistrer/i })).not.toBeNull()
-    expect(screen.queryByRole('button', { name: /RÃ©initialiser/i })).toBeNull() // Pas affiché par défaut
+    expect(screen.getByRole('button', { name: /Cancel/i })).not.toBeNull()
+    expect(screen.getByRole('button', { name: /Save/i })).not.toBeNull()
+    expect(screen.queryByRole('button', { name: /Reset/i })).toBeNull() // Pas affiché par défaut
   })
 
   it('émet l\'événement submit quand on clique sur enregistrer', async () => {
@@ -41,7 +41,7 @@ describe('FormActions.vue', () => {
     const user = userEvent.setup()
     
     // WHEN on clique  
-    await user.click(screen.getByRole('button', { name: /Enregistrer/i }))
+    await user.click(screen.getByRole('button', { name: /Save/i }))
 
     // THEN l'event doit exister
     expect(emitted().submit).toBeTruthy()
@@ -54,7 +54,7 @@ describe('FormActions.vue', () => {
     // reset du mock pour éviter d'avoir le résultat d'un autre test
     mockRouter.go.mockClear()
 
-    await user.click(screen.getByRole('button', { name: /Annuler/i }))
+    await user.click(screen.getByRole('button', { name: /Cancel/i }))
 
     // En annulant sans customAction, cela émet d'abord 'cancel' :
     expect(emitted().cancel).toBeTruthy()
@@ -71,7 +71,7 @@ describe('FormActions.vue', () => {
     const user = userEvent.setup()
     mockRouter.go.mockClear()
 
-    await user.click(screen.getByRole('button', { name: /Annuler/i }))
+    await user.click(screen.getByRole('button', { name: /Cancel/i }))
 
     // Dans ce mode, 'cancel' n'est pas émis par le composant car le code dit de faire uniquement le custom()
     expect(emitted().cancel).toBeFalsy() 
@@ -83,7 +83,7 @@ describe('FormActions.vue', () => {
     renderComponent({ loading: true })
     
     // Pour vuetify, un bouton "loading" n'a pas forcement l'attribut natif disabled tout de suite
-    const cancelBtn = screen.getByRole('button', { name: /Annuler/i })
+    const cancelBtn = screen.getByRole('button', { name: /Cancel/i })
     expect(cancelBtn.disabled).toBe(true)
 
     // L'indicateur de chargement est là pour le submit
@@ -92,7 +92,7 @@ describe('FormActions.vue', () => {
 
   it('désactive le bouton Enregistrer si submitDisabled est true', () => {
     renderComponent({ submitDisabled: true })
-    const submitBtn = screen.getByRole('button', { name: /Enregistrer/i })
+    const submitBtn = screen.getByRole('button', { name: /Save/i })
     expect(submitBtn.disabled).toBe(true)
   })
 })

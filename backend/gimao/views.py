@@ -1,7 +1,20 @@
 import os
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.conf import settings
+
+
+def health_view(request):
+    """Lightweight health endpoint for Render and load balancers."""
+    return JsonResponse({'status': 'ok', 'service': 'SmartHospital'})
+
+
+def spa_view(request):
+    """Serve the built Vue 3 SPA for non-API routes when SERVE_FRONTEND is enabled."""
+    index = settings.BASE_DIR.parent / 'frontend' / 'dist' / 'index.html'
+    if not index.is_file():
+        return HttpResponse('Frontend build is missing', status=503)
+    return HttpResponse(index.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
 
 def home_view(request):
     """
@@ -14,11 +27,11 @@ def home_view(request):
 
     html = f"""
     <!DOCTYPE html>
-    <html lang="fr">
+    <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>GIMAO - Accueil</title>
+        <title>SmartHospital - Home</title>
         <style>
             * {{
                 margin: 0;
@@ -28,7 +41,7 @@ def home_view(request):
             
             body {{
                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
                 min-height: 100vh;
                 display: flex;
                 justify-content: center;
@@ -67,7 +80,7 @@ def home_view(request):
             }}
             
             .link-card {{
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
                 border-radius: 15px;
                 padding: 30px;
                 text-align: center;
@@ -135,20 +148,20 @@ def home_view(request):
     </head>
     <body>
         <div class="container">
-            <h1>🔧 GIMAO</h1>
-            <p class="subtitle">Gestion Informatisée de Maintenance Assistée par Ordinateur</p>
+            <h1>🏥 SmartHospital</h1>
+            <p class="subtitle">AI-Powered Biomedical Equipment Management System</p>
             
             <div class="links-grid">
                 <a href="{frontend_url}" class="link-card app" target="_blank">
                     <div class="link-icon">🚀</div>
-                    <div class="link-title">Application GIMAO</div>
-                    <div class="link-description">Interface principale de gestion</div>
+                    <div class="link-title">SmartHospital Application</div>
+                    <div class="link-description">Main management interface</div>
                 </a>
                 
                 <a href="/admin/" class="link-card admin">
                     <div class="link-icon">⚙️</div>
                     <div class="link-title">Django Admin</div>
-                    <div class="link-description">Administration du système</div>
+                    <div class="link-description">System administration</div>
                 </a>
                 
                 <a href="/swagger/" class="link-card swagger">
@@ -159,7 +172,7 @@ def home_view(request):
             </div>
             
             <div class="footer">
-                <p>Version 1.0 | © 2025 GIMAO</p>
+                <p>Version 1.0 | © 2026 SmartHospital</p>
             </div>
         </div>
     </body>

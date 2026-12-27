@@ -2,15 +2,15 @@
   <div class="py-2">
     <!-- Intro -->
     <div class="text-body-2 mb-4">
-      En tant qu'opérateur, votre rôle principal est de signaler les pannes constatées sur les équipements et d'en suivre le traitement. Vous n'avez pas accès aux stocks ni à la gestion des comptes.
+      As an operator, your main responsibility is to report failures observed on equipment and track how they are handled. You do not have access to inventory or account management.
     </div>
 
     <!-- Onglets -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
-      <v-tab value="connexion">Connexion</v-tab>
-      <v-tab value="dashboard">Tableau de bord</v-tab>
-      <v-tab value="di">Demandes d'intervention</v-tab>
-      <v-tab value="equipements">Équipements</v-tab>
+      <v-tab value="connexion">Sign In</v-tab>
+      <v-tab value="dashboard">Dashboard</v-tab>
+      <v-tab value="di">Intervention Requests</v-tab>
+      <v-tab value="equipements">Equipment</v-tab>
     </v-tabs>
 
     <v-window v-model="tab">

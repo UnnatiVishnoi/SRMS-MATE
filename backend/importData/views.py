@@ -33,7 +33,7 @@ class EquipementImportView(APIView):
         uploaded_file = request.FILES.get("file")
         if not uploaded_file:
             return Response(
-                {"error": "Aucun fichier reçu. Le champ 'file' est requis."},
+                {"error": "No file received. The 'file' field is required."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -41,7 +41,7 @@ class EquipementImportView(APIView):
             workbook = openpyxl.load_workbook(uploaded_file, data_only=True)
         except Exception:
             return Response(
-                {"error": "Le fichier fourni n'est pas un classeur Excel (.xlsx) valide."},
+                {"error": "The provided file is not a valid Excel workbook (.xlsx)."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

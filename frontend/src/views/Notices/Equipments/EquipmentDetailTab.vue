@@ -1,38 +1,38 @@
 <template>
   <div>
     <div class="text-body-1 font-weight-bold mb-2">
-      Détails d'un équipement
+      Equipment Details
     </div>
 
     <div class="text-body-2 mb-4">
-      Lorsque vous cliquez sur un équipement, vous accédez à sa page de détails. Cette page vous présente une vue
-      d'ensemble des informations disponibles concernant l'équipement. Vous pouvez y consulter ses caractéristiques
-      ainsi que les documents associés, si ceux-ci ont été renseignés par vos supérieurs. Ces documents peuvent
-      notamment contenir des notices ou des manuels d'utilisation utiles.
+      When you click on a piece of equipment, you are taken to its details page. This page gives you an
+      overview of all available information about the equipment. You can review its specifications
+      as well as any associated documents that have been provided by your supervisors. These documents may
+      include useful guides or user manuals.
     </div>
 
-    <ZoomImage v-if="detailEqImg" :src="detailEqImg" alt="Détail équipement" />
+    <ZoomImage v-if="detailEqImg" :src="detailEqImg" alt="Equipment Details" />
 
     <div class="text-body-1 font-weight-bold mb-2">
-      En bas de la colonne gauche, vous pourrez trouver les dits documents associés à l'équipement, s'ils ont été renseignés par vos supérieurs.
+      At the bottom of the left column, you will find the associated documents for this equipment, if they have been provided by your supervisors.
     </div>
 
-    <ZoomImage v-if="detailEqDocsImg" :src="detailEqDocsImg" alt="Documents équipement" />
+    <ZoomImage v-if="detailEqDocsImg" :src="detailEqDocsImg" alt="Equipment Documents" />
 
     <div class="text-body-2 mb-4">
-      Depuis cette page, vous pouvez également signaler une défaillance en cliquant sur le bouton <strong>Créer
-        une DI</strong>. Le formulaire de création de DI s'ouvre alors avec l'équipement déjà sélectionné, ce qui
-      facilite le signalement.
+      From this page, you can also report a failure by clicking the <strong>Create Intervention
+        Request (DI)</strong> button. The DI creation form then opens with the equipment already selected, making
+      it easier to report the issue.
     </div>
 
-    <ZoomImage v-if="detailEqCreerDiImg" :src="detailEqCreerDiImg" alt="Signalement depuis détail équipement" />
+    <ZoomImage v-if="detailEqCreerDiImg" :src="detailEqCreerDiImg" alt="Reporting from Equipment Details" />
 
     <div v-if="roleIsAbove('Technicien prod')" class="mt-4">
       <div class="text-body-1 font-weight-bold mb-2">
-        Modification et compteurs
+        Editing and Counters
       </div>
       <div class="text-body-2 mb-4">
-        - Vous avez accès aux <strong>compteurs</strong> de chaque équipement : consultez et modifiez les valeurs (heures, km, cycles…).
+        - You have access to the <strong>counters</strong> for each piece of equipment: view and edit the values (hours, km, cycles, etc.).
       </div>
     </div>
   </div>

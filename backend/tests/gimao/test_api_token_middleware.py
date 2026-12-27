@@ -30,7 +30,7 @@ def test_should_return_401_when_token_is_missing_for_api_route(request_factory):
     response = middleware(request)
 
     assert response.status_code == 401
-    assert json.loads(response.content) == {"error": "Token manquant"}
+    assert json.loads(response.content) == {"error": "Missing token"}
 
 
 @pytest.mark.django_db
@@ -44,7 +44,7 @@ def test_should_return_401_when_token_is_invalid(request_factory):
     response = middleware(request)
 
     assert response.status_code == 401
-    assert json.loads(response.content) == {"error": "Token invalide"}
+    assert json.loads(response.content) == {"error": "Invalid token"}
 
 
 @pytest.mark.django_db
@@ -64,7 +64,7 @@ def test_should_return_401_when_token_is_revoked(request_factory):
     response = middleware(request)
 
     assert response.status_code == 401
-    assert json.loads(response.content) == {"error": "Token expiré ou révoqué"}
+    assert json.loads(response.content) == {"error": "Token expired or revoked"}
 
 
 @pytest.mark.django_db

@@ -11,7 +11,7 @@ class ApiTokenAdmin(admin.ModelAdmin):
     readonly_fields = ('token_hash', 'created_at')
     ordering        = ('-created_at',)
 
-    @admin.display(description='Token (aperçu)')
+    @admin.display(description='Token (preview)')
     def token_preview(self, obj):
         """Affiche seulement les 10 premiers caractères du hash pour la sécurité."""
         return f"{obj.token_hash[:10]}…"

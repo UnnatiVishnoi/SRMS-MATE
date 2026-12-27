@@ -2,14 +2,14 @@
   <div class="py-2">
     <!-- Intro -->
     <div class="text-body-2 mb-4">
-      En tant que magasinier, vous gérez les stocks de pièces détachées et consommables de l'entreprise.
+      As a storekeeper, you manage the company's spare parts and consumables inventory.
     </div>
 
     <!-- Onglets -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
-      <v-tab value="connexion">Connexion</v-tab>
-      <v-tab value="dashboard">Tableau de bord</v-tab>
-      <v-tab value="stock">Consommables</v-tab>
+      <v-tab value="connexion">Sign In</v-tab>
+      <v-tab value="dashboard">Dashboard</v-tab>
+      <v-tab value="stock">Consumables</v-tab>
     </v-tabs>
 
     <v-window v-model="tab">
@@ -20,11 +20,11 @@
       <v-window-item value="dashboard">
         <v-container class="doc-page">
           <div class="text-body-2 mt-2">
-            Après la connexion, votre tableau de bord s'affiche automatiquement.
-            Il centralise les informations liées à la gestion des stocks et des consommables.
+            After signing in, your dashboard is displayed automatically.
+            It centralizes information related to inventory and consumables management.
             <br /><br />
 
-            <ZoomImage v-if="dashboardMagasinierImg" :src="dashboardMagasinierImg" alt="Tableau de bord magasinier" />
+            <ZoomImage v-if="dashboardMagasinierImg" :src="dashboardMagasinierImg" alt="Storekeeper Dashboard" />
           </div>
         </v-container>
       </v-window-item>

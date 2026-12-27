@@ -1,48 +1,70 @@
 <template>
-  <BaseDetailView 
-    :data="modelEquipment" 
-    :loading="isLoading" 
-    :error-message="errorMessage"
-    :success-message="successMessage" 
-    :title="'Détail du modèle d\'équipement'" 
-    :auto-display="false"
-    :show-edit-button="false" 
-    @delete="handleDelete" 
-    @clear-error="errorMessage = ''"
-    @clear-success="successMessage = ''">
-    
-    <template #default>
-      <v-row v-if="modelEquipment" dense>
-        <v-col cols="12">
-          <h3 class="text-h6 mb-3">Informations générales</h3>
-        </v-col>
-        <v-col cols="12" md="6">
-          <strong>Nom du modèle d'équipement</strong>
-          <div>{{ modelEquipment.nom || '-' }}</div>
-        </v-col>
-        <v-col cols="12" md="6">
-          <strong>Fabricant</strong>
-          <div>{{ modelEquipment.fabricant?.nom || '-' }}</div>
-        </v-col>
-      </v-row>
-      
-      <v-row v-else>
-        <v-col cols="12">
-          <p v-if="isLoading">Chargement en cours...</p>
-          <p v-else>Aucune donnée disponible.</p>
-        </v-col>
-      </v-row>
-    </template>
-  </BaseDetailView>
+  <div class="sh-page sh-detail-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
 
-  <!-- Bouton de modification -->
-  <v-btn color="primary" size="large" icon class="floating-edit-button" elevation="4" @click="editModelEquipment" v-if="store.getters.hasPermission('eqmod:edit')">
-    <v-icon size="large">mdi-pencil</v-icon>
-    <v-tooltip activator="parent" location="left">
-      Modifier le modèle d'équipement
-    </v-tooltip>
-  </v-btn>
+    <BaseDetailView 
+      :data="modelEquipment" 
+      :loading="isLoading" 
+      :error-message="errorMessage"
+      :success-message="successMessage" 
+      :title="'Equipment Model Detail'"
+      subtitle="Model identification and manufacturer."
+      title-class="sh-title" subtitle-class="sh-subtitle"
+      :auto-display="false"
+      :show-edit-button="false" 
+      @delete="handleDelete" 
+      @clear-error="errorMessage = ''"
+      @clear-success="successMessage = ''">
+      
+      <template #default>
+        <div v-if="modelEquipment">
+          <div class="sh-section-title py-2">General Information</div>
+          <v-divider />
+          <div class="sh-detail-list">
+            <div class="sh-detail-row">
+              <span class="sh-detail-label">Equipment Model Name</span>
+              <span class="sh-detail-value">{{ modelEquipment.nom || '-' }}</span>
+            </div>
+            <div class="sh-detail-row">
+              <span class="sh-detail-label">Manufacturer</span>
+              <span class="sh-badge sh-badge--info">{{ modelEquipment.fabricant?.nom || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="sh-empty">
+          <div class="sh-empty-icon"><v-icon icon="mdi-cog" size="24" /></div>
+          <div class="sh-section-title">{{ isLoading ? 'Loading...' : 'No data available' }}</div>
+          <p v-if="!isLoading" class="sh-subtitle">The requested equipment model could not be loaded.</p>
+        </div>
+      </template>
+    </BaseDetailView>
+
+    <!-- Edit action -->
+    <v-btn color="primary" size="large" icon class="floating-edit-button" elevation="4" @click="editModelEquipment" v-if="store.getters.hasPermission('eqmod:edit')">
+      <v-icon size="large">mdi-pencil</v-icon>
+      <v-tooltip activator="parent" location="left">
+        Edit Equipment Model
+      </v-tooltip>
+    </v-btn>
+  </div>
 </template>
+
+<style scoped>
+.sh-detail-page { max-width: 960px; }
+.sh-detail-list { display: flex; flex-direction: column; }
+.sh-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sh-border);
+}
+.sh-detail-row:last-child { border-bottom: none; }
+.sh-detail-label { font-size: 0.75rem; font-weight: 600; color: var(--sh-text-muted); }
+.sh-detail-value { font-size: 0.9rem; font-weight: 600; color: var(--sh-text); text-align: right; }
+</style>
 
 <script setup>
 import { ref, onMounted } from 'vue';
@@ -63,19 +85,19 @@ const errorMessage = ref('');
 const successMessage = ref('');
 
 const loadModelEquipment = async () => {
-  console.log("loadModelEquipment appelée !");
+  console.log('loadModelEquipment called!');
   isLoading.value = true;
   try {
     const id = route.params.id;
-    console.log("ID récupéré :", id);
+    console.log('Retrieved ID:', id);
     
     const response = await api.get(`modele-equipements/${id}/`);
-    console.log("Réponse API :", response);
+    console.log('API response:', response);
     
     modelEquipment.value = response || null;
   } catch (error) {
-    console.error("Erreur API :", error);
-    errorMessage.value = 'Erreur lors du chargement du modèle d\'équipement.';
+    console.error('API error:', error);
+    errorMessage.value = 'Error loading equipment model.';
     modelEquipment.value = null;
   } finally {
     isLoading.value = false;

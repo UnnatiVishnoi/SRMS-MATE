@@ -21,17 +21,17 @@ class DemandeIntervention(ArchivableMixin, models.Model):
     ``date_changementStatut`` est mis à jour à chaque transition de statut.
     """
     STATUT_CHOICES = [
-        ('EN_ATTENTE', 'En attente'),
-        ('ACCEPTEE', 'Acceptée'),
-        ('REFUSEE', 'Refusée'),
-        ('TRANSFORMEE', 'Transformée'),
+        ('EN_ATTENTE', 'Pending'),
+        ('ACCEPTEE', 'Accepted'),
+        ('REFUSEE', 'Rejected'),
+        ('TRANSFORMEE', 'Transformed'),
     ]
     
     STATUTS_EQUIPEMENT_CHOICES = [
-        ('EN_FONCTIONNEMENT', 'En fonctionnement'),
-        ('DEGRADE', 'Dégradé'),
-        ('A_LARRET', 'A l\'arrêt'),
-        ('HORS_SERVICE', 'Hors service'),
+        ('EN_FONCTIONNEMENT', 'Operational'),
+        ('DEGRADE', 'Degraded'),
+        ('A_LARRET', 'Stopped'),
+        ('HORS_SERVICE', 'Out of service'),
     ]
     
     commentaire = models.TextField(blank=True, null=True)
@@ -61,8 +61,8 @@ class DemandeIntervention(ArchivableMixin, models.Model):
     
     class Meta:
         db_table = 'gimao_demande_intervention'
-        verbose_name = 'Demande d\'intervention'
-        verbose_name_plural = 'Demandes d\'intervention'
+        verbose_name = 'Intervention request'
+        verbose_name_plural = 'Intervention requests'
         ordering = ['-date_creation']
         indexes = [
             models.Index(fields=['archive', 'date_creation', 'id'], name='di_arch_date_id_idx'),
@@ -74,7 +74,7 @@ class DemandeIntervention(ArchivableMixin, models.Model):
         try:
             return f"{self.id} - {self.nom} - {self.equipement}"
         except Equipement.DoesNotExist:
-            return f"{self.id} - {self.nom} - Équipement supprimé (id={self.equipement_id})"
+            return f"{self.id} - {self.nom} - Equipment deleted (id={self.equipement_id})"
 
 
 class BonTravail(ArchivableMixin, models.Model):
@@ -92,16 +92,16 @@ class BonTravail(ArchivableMixin, models.Model):
     ``commentaire_refus_cloture`` est renseigné si le responsable refuse la clôture demandée.
     """
     STATUT_CHOICES = [
-        ('EN_ATTENTE', 'En attente'),
-        ('EN_COURS', 'En cours'),
-        ('TERMINE', 'Terminé'),
-        ('EN_RETARD', 'En retard'),
-        ('CLOTURE', 'Clôturé'),
+        ('EN_ATTENTE', 'Pending'),
+        ('EN_COURS', 'In progress'),
+        ('TERMINE', 'Completed'),
+        ('EN_RETARD', 'Overdue'),
+        ('CLOTURE', 'Closed'),
     ]
     
     TYPE_CHOICES = [
-        ('CORRECTIF', 'Correctif'),
-        ('PREVENTIF', 'Préventif')
+        ('CORRECTIF', 'Corrective'),
+        ('PREVENTIF', 'Preventive')
     ]
     
     nom = models.CharField(max_length=255)
@@ -123,12 +123,12 @@ class BonTravail(ArchivableMixin, models.Model):
 
     pieces_recuperees = models.BooleanField(
         default=False,
-        help_text="Indique si toutes les pieces ont ete recuperees pour ce BT"
+        help_text="Indicates whether all parts have been recovered for this work order"
     )
     date_recuperation = models.DateTimeField(
         blank=True,
         null=True,
-        help_text="Date a laquelle les pieces ont ete recuperees"
+        help_text="Date on which the parts were recovered"
     )
     
     # Relations
@@ -164,8 +164,8 @@ class BonTravail(ArchivableMixin, models.Model):
 
     class Meta:
         db_table = 'bon_travail'
-        verbose_name = 'Bon de travail'
-        verbose_name_plural = 'Bons de travail'
+        verbose_name = 'Work order'
+        verbose_name_plural = 'Work orders'
         ordering = ['-date_assignation']
     
     def __str__(self):
@@ -173,8 +173,8 @@ class BonTravail(ArchivableMixin, models.Model):
     
     class Meta:
         db_table = 'gimao_bon_travail'
-        verbose_name = 'Bon de travail'
-        verbose_name_plural = 'Bons de travail'
+        verbose_name = 'Work order'
+        verbose_name_plural = 'Work orders'
         indexes = [
             models.Index(fields=['archive', 'date_assignation', 'id'], name='bt_arch_assign_idx'),
             models.Index(fields=['archive', 'statut', 'date_assignation', 'id'], name='bt_arch_statut_idx'),
@@ -187,16 +187,16 @@ class TypePlanMaintenance(models.Model):
     
     class Meta:
         db_table = 'type_plan_maintenance'
-        verbose_name = 'Type de plan de maintenance'
-        verbose_name_plural = 'Types de plan de maintenance'
+        verbose_name = 'Maintenance plan type'
+        verbose_name_plural = 'Maintenance plan types'
     
     def __str__(self):
         return f"{self.id} - {self.libelle}"
     
     class Meta:
         db_table = 'gimao_type_plan_maintenance'
-        verbose_name = 'Type de plan de maintenance'
-        verbose_name_plural = 'Types de plan de maintenance'
+        verbose_name = 'Maintenance plan type'
+        verbose_name_plural = 'Maintenance plan types'
 
 
 class PlanMaintenance(models.Model):
@@ -204,8 +204,8 @@ class PlanMaintenance(models.Model):
     nom = models.CharField(max_length=255)
     commentaire = models.TextField(blank=True, null=True)
 
-    necessiteHabilitationElectrique = models.BooleanField(default=False, help_text="Nécessite une habilitation électrique")
-    necessitePermisFeu = models.BooleanField(default=False, help_text="Nécessite un permis feu")
+    necessiteHabilitationElectrique = models.BooleanField(default=False, help_text="Requires electrical certification")
+    necessitePermisFeu = models.BooleanField(default=False, help_text="Requires a fire permit")
     
     # Relations
     type_plan_maintenance = models.ForeignKey(
@@ -235,8 +235,8 @@ class PlanMaintenance(models.Model):
     
     class Meta:
         db_table = 'gimao_plan_maintenance'
-        verbose_name = 'Plan de maintenance'
-        verbose_name_plural = 'Plans de maintenance'
+        verbose_name = 'Maintenance plan'
+        verbose_name_plural = 'Maintenance plans'
     
     def __str__(self):
         return f"{self.id} - {self.nom} - {self.equipement}"
@@ -258,17 +258,17 @@ class PlanMaintenanceConsommable(models.Model):
     quantite_necessaire = models.IntegerField(
         validators=[MinValueValidator(1)],
         default=1,
-        help_text="Quantité nécessaire pour ce plan"
+        help_text="Quantity required for this plan"
     )
     
     class Meta:
         db_table = 'gimao_plan_maintenance_consommable'
         unique_together = ['plan_maintenance', 'consommable']
-        verbose_name = 'Consommable nécessaire'
-        verbose_name_plural = 'Consommables nécessaires'
+        verbose_name = 'Required consumable'
+        verbose_name_plural = 'Required consumables'
     
     def __str__(self):
-        return f"{self.id} - {self.plan_maintenance.nom} - Consommable {self.consommable.designation} (x{self.quantite_necessaire})"
+        return f"{self.id} - {self.plan_maintenance.nom} - Consumable {self.consommable.designation} (x{self.quantite_necessaire})"
     
     
 class PlanMaintenanceDocument(models.Model):
@@ -285,8 +285,8 @@ class PlanMaintenanceDocument(models.Model):
     class Meta:
         db_table = 'gimao_plan_maintenance_document'
         unique_together = ['plan_maintenance', 'document']
-        verbose_name = 'Document de plan de maintenance'
-        verbose_name_plural = 'Documents de plans de maintenance'
+        verbose_name = 'Maintenance plan document'
+        verbose_name_plural = 'Maintenance plan documents'
     
     def __str__(self):
         return f"{self.id} - {self.plan_maintenance.nom} - Document {self.document.nomDocument}"
@@ -305,8 +305,8 @@ class DemandeInterventionDocument(models.Model):
     class Meta:
         db_table = 'gimao_demande_intervention_document'
         unique_together = ['demande_intervention', 'document']
-        verbose_name = 'Document de demande d\'intervention'
-        verbose_name_plural = 'Documents de demandes d\'intervention'
+        verbose_name = 'Intervention request document'
+        verbose_name_plural = 'Intervention request documents'
     
     def __str__(self):
         return f"{self.id} - {self.demande_intervention.nom} - Document {self.document.nomDocument}"
@@ -326,8 +326,8 @@ class BonTravailDocument(models.Model):
     class Meta:
         db_table = 'gimao_bon_travail_document'
         unique_together = ['bon_travail', 'document']
-        verbose_name = 'Document de bon de travail'
-        verbose_name_plural = 'Documents de bons de travail'
+        verbose_name = 'Work order document'
+        verbose_name_plural = 'Work order documents'
 
     def __str__(self):
         return f"{self.id} - {self.bon_travail.nom} - Document {self.document.nomDocument}"
@@ -346,30 +346,30 @@ class BonTravailConsommable(models.Model):
     quantite_utilisee = models.IntegerField(
         validators=[MinValueValidator(0)],
         default=0,
-        help_text="Quantité utilisée pour ce bon"
+        help_text="Quantity used for this work order"
     )
     estConfirme = models.BooleanField(
         default=False,
-        help_text="Indique si le consommable a été donné"
+        help_text="Indicates whether the consumable has been issued"
     )
     date_confirme = models.DateTimeField(
         blank=True,
         null=True,
-        help_text="Date à laquelle le consommable a été distribué"
+        help_text="Date on which the consumable was distributed"
     )
     magasin_reserve = models.ForeignKey(
         'stock.Magasin',
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        help_text="Magasin d ou le consommable a ete mis de cote"
+        help_text="Store where the consumable has been set aside"
     )
     
     class Meta:
         db_table = 'gimao_bon_travail_consommable'
         unique_together = ['bon_travail', 'consommable']
-        verbose_name = 'Consommable utilisé'
-        verbose_name_plural = 'Consommables utilisés'
+        verbose_name = 'Used consumable'
+        verbose_name_plural = 'Used consumables'
         indexes = [
             models.Index(fields=['bon_travail', 'estConfirme'], name='bt_conso_conf_idx'),
         ]
@@ -393,14 +393,14 @@ class BonTravailConsommableReservation(models.Model):
     )
     quantite = models.IntegerField(
         validators=[MinValueValidator(1)],
-        help_text="Quantite reservee dans ce magasin pour ce consommable"
+        help_text="Quantity reserved in this store for this consumable"
     )
 
     class Meta:
         db_table = 'gimao_bon_travail_consommable_reservation'
         unique_together = ['bon_travail_consommable', 'magasin']
-        verbose_name = 'Reservation de consommable'
-        verbose_name_plural = 'Reservations de consommables'
+        verbose_name = 'Consumable reservation'
+        verbose_name_plural = 'Consumable reservations'
 
     def __str__(self):
         return f"{self.id} - {self.bon_travail_consommable.bon_travail.nom} - Reservation {self.magasin.nom} (x{self.quantite})"

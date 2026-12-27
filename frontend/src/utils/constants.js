@@ -2,8 +2,13 @@
 // CONSTANTES GÉNÉRALES
 // ============================================
 
-export const BASE_URL = process.env.VUE_APP_BACKEND_BASE_URL;
-export const API_BASE_URL = `${BASE_URL}/api/`;
+// VUE_APP_API_URL : URL complete de l'API en production (ex. https://xxx.onrender.com/api/)
+// En developpement local, VUE_APP_BACKEND_BASE_URL ou l'origine courante (/api/) est utilisee.
+const apiUrlEnv = (process.env.VUE_APP_API_URL || '').trim().replace(/\/+$/, '');
+const backendBaseEnv = (process.env.VUE_APP_BACKEND_BASE_URL || '').trim().replace(/\/+$/, '');
+
+export const BASE_URL = apiUrlEnv ? apiUrlEnv.replace(/\/api$/, '') : backendBaseEnv;
+export const API_BASE_URL = apiUrlEnv ? `${apiUrlEnv}/` : `${BASE_URL}/api/`;
 export const MEDIA_BASE_URL = "/media/";
 export const DEFAULT_ITEMS_PER_PAGE = 10;
 
@@ -12,10 +17,10 @@ export const DEFAULT_ITEMS_PER_PAGE = 10;
 // ============================================
 
 export const EQUIPMENT_STATUS = {
-    EN_FONCTIONNEMENT: "En fonctionnement",
-    A_LARRET: "À l'arrêt",
-    DEGRADE: "Dégradé",
-    HORS_SERVICE: "Hors service",
+    EN_FONCTIONNEMENT: "Operational",
+    A_LARRET: "Stopped",
+    DEGRADE: "Degraded",
+    HORS_SERVICE: "Out of Service",
 };
 
 export const EQUIPMENT_STATUS_COLORS = {
@@ -26,18 +31,18 @@ export const EQUIPMENT_STATUS_COLORS = {
 };
 
 export const EQUIPMENT_CREATE_STEPS = [
-    "Informations Générales",
-    "Modèle d'Équipement",
-    "Lieu d'Installation",
+    "General Information",
+    "Equipment Model",
+    "Installation Location",
 ];
 
 export const EQUIPMENT_TYPES = [
-    { value: "PEDAGOGIQUE", title: "Pédagogique" },
+    { value: "PEDAGOGIQUE", title: "Educational" },
     { value: "INFRASTRUCTURE", title: "Infrastructure" },
-    { value: "MECANIQUE", title: "Mécanique" },
-    { value: "ELECTRIQUE", title: "Électrique" },
-    { value: "HYDRAULIQUE", title: "Hydraulique" },
-    { value: "PLURITECHNIQUE", title: "Pluritechnique" },
+    { value: "MECANIQUE", title: "Mechanical" },
+    { value: "ELECTRIQUE", title: "Electrical" },
+    { value: "HYDRAULIQUE", title: "Hydraulic" },
+    { value: "PLURITECHNIQUE", title: "Multitechnical" },
 ];
 
 // ============================================
@@ -45,10 +50,10 @@ export const EQUIPMENT_TYPES = [
 // ============================================
 
 export const FAILURE_STATUS = {
-    EN_ATTENTE: "En attente",
-    ACCEPTEE: "Acceptée",
-    REFUSEE: "Rejetée",
-    TRANSFORMEE: "Transformée",
+    EN_ATTENTE: "Pending",
+    ACCEPTEE: "Accepted",
+    REFUSEE: "Rejected",
+    TRANSFORMEE: "Converted",
 };
 
 export const FAILURE_STATUS_COLORS = {
@@ -62,11 +67,11 @@ export const FAILURE_STATUS_COLORS = {
 // STATUTS D'INTERVENTION (BT)
 // ============================================
 export const INTERVENTION_STATUS = {
-    EN_ATTENTE: "En attente",
-    EN_COURS: "En cours",
-    TERMINE: "Terminé",
-    EN_RETARD: "En retard",
-    CLOTURE: "Cloturé",
+    EN_ATTENTE: "Pending",
+    EN_COURS: "In Progress",
+    TERMINE: "Completed",
+    EN_RETARD: "Overdue",
+    CLOTURE: "Closed",
 };
 
 // Couleurs (tokens Vuetify) associées aux statuts de BT
@@ -79,23 +84,41 @@ export const INTERVENTION_STATUS_COLORS = {
 };
 
 export const INTERVENTION_TYPE = {
-    PREVENTIF: "Préventif",
-    CORRECTIF: "Correctif",
+    PREVENTIF: "Preventive",
+    CORRECTIF: "Corrective",
 };
 
 // ============================================
 // Unités pour les compteurs
 // ============================================
 export const COUNTER_UNITS = [
-  { value: 'heures', title: 'Heures' },
-  { value: 'km', title: 'Kilomètres' },
+  { value: 'heures', title: 'Hours' },
+  { value: 'km', title: 'Kilometers' },
   { value: 'cycles', title: 'Cycles' },
-  { value: 'jours', title: 'Jours' },
-  { value: 'unites', title: 'Unités' },
-  { value: 'pieces', title: 'Pièces' },
-  { value: 'litres', title: 'Litres' },
+  { value: 'jours', title: 'Days' },
+  { value: 'unites', title: 'Units' },
+  { value: 'pieces', title: 'Parts' },
+  { value: 'litres', title: 'Liters' },
   { value: 'tonnes', title: 'Tonnes' }
 ]
+
+// ============================================
+// LOCATION TYPE DISPLAY LABELS (DB values stay unchanged)
+// ============================================
+export const LOCATION_TYPE_LABELS = {
+  'Bâtiment': 'Building',
+  'Étage': 'Floor',
+  'RDC': 'Ground floor',
+  'Salle': 'Room',
+  'Atelier': 'Workshop',
+  'Couloir': 'Corridor',
+  'Extérieur': 'Outdoor',
+  'Autre': 'Other',
+};
+
+export const LOCATION_TYPE_OPTIONS = Object.entries(LOCATION_TYPE_LABELS).map(
+  ([value, title]) => ({ value, title })
+);
 
 // ============================================
 // HEADERS DE TABLEAUX
@@ -108,25 +131,25 @@ export const TABLE_HEADERS = {
 
     FAILURES_SUPER_LIGHT: [
         {
-            title: "N° DI",
+            title: "Request #",
             align: "start",
             sortable: true,
             value: "id",
         },
         {
-            title: "Désignation",
+            title: "Description",
             align: "start",
             sortable: false,
             value: "commentaire",
         },
         {
-            title: "Equipement",
+            title: "Equipment",
             value: "equipement.designation",
             align: "center",
             sortable: false
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
@@ -135,19 +158,19 @@ export const TABLE_HEADERS = {
 
     FAILURES_LIGHT: [
         {
-            title: "N° DI",
+            title: "Request #",
             align: "start",
             sortable: true,
             value: "id",
         },
         {
-            title: "Désignation",
+            title: "Description",
             align: "start",
             sortable: false,
             value: "commentaire",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
@@ -156,25 +179,25 @@ export const TABLE_HEADERS = {
 
     FAILURES: [
         {
-            title: "N° DI",
+            title: "Request #",
             align: "start",
             sortable: true,
             value: "id",
         },
         {
-            title: "Désignation",
+            title: "Description",
             align: "start",
             sortable: false,
             value: "commentaire",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
         },
         {
-            title: "Équipement",
+            title: "Equipment",
             align: "center",
             sortable: true,
             value: "equipement",
@@ -187,25 +210,25 @@ export const TABLE_HEADERS = {
 
     INTERVENTIONS: [
         {
-            title: "N° BT",
+            title: "Work Order #",
             align: "center",
             sortable: true,
             value: "id",
         },
         {
-            title: "Nom",
+            title: "Name",
             align: "start",
             sortable: true,
             value: "nom",
         },
         {
-            title: "Équipement",
+            title: "Equipment",
             align: "center",
             sortable: true,
             value: "equipement_designation",
         },
         {
-            title: "Diagnostic",
+            title: "Diagnosis",
             align: "center",
             sortable: true,
             value: "diagnostic",
@@ -213,25 +236,25 @@ export const TABLE_HEADERS = {
             maxWidth: "15%",
         },
         {
-            title: "Date d'assignation",
+            title: "Assignment Date",
             align: "center",
             sortable: true,
             value: "date_assignation",
         },
         {
-            title: "Date prévue",
+            title: "Due Date",
             align: "center",
             sortable: true,
             value: "date_prevue",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
         },
         {
-            title: "Acquis",
+            title: "Assigned To",
             align: "center",
             sortable: false,
             value: "utilisateur_assigne",
@@ -240,19 +263,19 @@ export const TABLE_HEADERS = {
 
     INTERVENTIONS_LIGHT: [
         {
-            title: "Nom",
+            title: "Name",
             align: "start",
             sortable: true,
             value: "nom",
         },
         {
-            title: "Équipement",
+            title: "Equipment",
             align: "center",
             sortable: true,
             value: "equipement_designation",
         },
         {
-            title: "Diagnostic",
+            title: "Diagnosis",
             align: "center",
             sortable: true,
             value: "diagnostic",
@@ -260,13 +283,13 @@ export const TABLE_HEADERS = {
             maxWidth: "15%",
         },
         {
-            title: "Date prévue",
+            title: "Due Date",
             align: "center",
             sortable: true,
             value: "date_prevue",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
@@ -275,25 +298,25 @@ export const TABLE_HEADERS = {
 
     INTERVENTIONS_MOBILE: [
         {
-            title: "N° BT",
+            title: "Work Order #",
             align: "start",
             sortable: true,
             value: "id",
         },
         {
-            title: "Désignation",
+            title: "Description",
             align: "start",
             sortable: true,
             value: "nom",
         },
         {
-            title: "Équipement",
+            title: "Equipment",
             align: "center",
             sortable: true,
             value: "equipement_designation",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
@@ -306,19 +329,19 @@ export const TABLE_HEADERS = {
 
     EQUIPMENTS: [
         {
-            title: "Désignation",
+            title: "Description",
             value: "modeleEquipement.nomModeleEquipement",
             sortable: true,
             align: "center",
         },
         {
-            title: "Lieu",
+            title: "Location",
             value: "lieu.nomLieu",
             sortable: true,
             align: "center",
         },
         {
-            title: "Statut",
+            title: "Status",
             value: "statut.statutEquipement",
             sortable: true,
             align: "center",
@@ -327,31 +350,31 @@ export const TABLE_HEADERS = {
 
     INTERVENTIONS_EQUIPMENT: [
         {
-            title: "N° BT",
+            title: "Work Order #",
             align: "center",
             sortable: true,
             value: "id",
         },
         {
-            title: "Nom",
+            title: "Name",
             align: "start",
             sortable: true,
             value: "nom",
         },
         {
-            title: "Date d'assignation",
+            title: "Assignment Date",
             align: "center",
             sortable: true,
             value: "date_assignation",
         },
         {
-            title: "Statut",
+            title: "Status",
             align: "center",
             sortable: true,
             value: "statut",
         },
         {
-            title: "Visualiser",
+            title: "View",
             align: "center",
             sortable: false,
             value: "action",
@@ -366,19 +389,19 @@ export const TABLE_HEADERS = {
             align: "center",
         },
         {
-            title: "Nom du compteur",
+            title: "Counter Name",
             value: "nom",
             sortable: false,
             align: "center",
         },
         {
-            title: "Valeur Courante",
+            title: "Current Value",
             value: "valeurCourante",
             sortable: false,
             align: "center",
         },
         {
-            title: "Unité",
+            title: "Unit",
             value: "unite",
             sortable: false,
             align: "center",
@@ -390,7 +413,7 @@ export const TABLE_HEADERS = {
             align: "center",
         },
         {
-            title: "Visualiser",
+            title: "View",
             value: "action",
             sortable: false,
             align: "center",
@@ -399,37 +422,37 @@ export const TABLE_HEADERS = {
 
     COUNTERS: [
         {
-            title: "Nom du compteur",
+            title: "Counter Name",
             value: "nom",
             sortable: true,
             align: "center",
         },
         {
-            title: "Intervalle de maintenance",
+            title: "Maintenance Interval",
             value: "intervalle",
             sortable: false,
             align: "center",
         },
         {
-            title: "Unité",
+            title: "Unit",
             value: "unite",
             sortable: false,
             align: "center",
         },
         {
-            title: "Valeur actuelle",
+            title: "Current Value",
             value: "valeurCourante",
             sortable: false,
             align: "center",
         },
         {
-            title: "Dernière intervention",
+            title: "Last Intervention",
             value: "derniereIntervention",
             sortable: false,
             align: "center",
         },
         {
-            title: "Plan de maintenance",
+            title: "Maintenance Plan",
             value: "planMaintenance",
             sortable: false,
             align: "center",
@@ -450,13 +473,13 @@ export const TABLE_HEADERS = {
 
     CONSUMABLES: [
         {
-            title: "Désignation",
+            title: "Description",
             value: "designation",
             sortable: true,
             align: "center",
         },
         {
-            title: "Fabricant",
+            title: "Manufacturer",
             value: "fabricant",
             sortable: true,
             align: "center",
@@ -492,7 +515,7 @@ export const TABLE_HEADERS = {
      *******************************/
     SUPPLIERS: [
         {
-            title: "Nom",
+            title: "Name",
             value: "nom",
             sortable: true,
             align: "center",
@@ -504,19 +527,19 @@ export const TABLE_HEADERS = {
             align: "center",
         },
         {
-            title: "Téléphone",
+            title: "Phone",
             value: "numTelephone",
             sortable: true,
             align: "center",
         },
         {
-            title: "SAV",
+            title: "After-Sales Service",
             value: "serviceApresVente",
             sortable: true,
             align: "center",
         },
         {
-            title: "Pays",
+            title: "Country",
             value: "adresse.pays",
             sortable: true,
             align: "center",
@@ -531,7 +554,7 @@ export const TABLE_HEADERS = {
 
     MANUFACTURERS: [
         {
-            title: "Nom",
+            title: "Name",
             value: "nom",
             sortable: true,
             align: "center",
@@ -543,19 +566,19 @@ export const TABLE_HEADERS = {
             align: "center",
         },
         {
-            title: "Téléphone",
+            title: "Phone",
             value: "numTelephone",
             sortable: true,
             align: "center",
         },
         {
-            title: "SAV",
+            title: "After-Sales Service",
             value: "serviceApresVente",
             sortable: true,
             align: "center",
         },
         {
-            title: "Pays",
+            title: "Country",
             value: "adresse.pays",
             sortable: true,
             align: "center",
@@ -576,19 +599,19 @@ export const TABLE_HEADERS = {
             align: "center",
         },
         {
-            title: "Nom du modèle",
+            title: "Model Name",
             value: "nom",
             sortable: true,
             align: "center",
         },
         {
-            title: "Fabricant",
+            title: "Manufacturer",
             value: "fabricant.nom",
             sortable: true,
             align: "center",
         },
         {
-            title: "Visualiser",
+            title: "View",
             value: "action",
             sortable: false,
             align: "center",

@@ -1,94 +1,102 @@
 export const BREADCRUMBS = {
     // Auth
-    Login: "Connexion",
-    SetPassword: "Définir le mot de passe",
+    Login: "Sign In",
+    SetPassword: "Set Password",
 
     // Dashboard
-    Dashboard: "Tableau de bord",
-
-    // Assistant IA
-    AIAssistant: "Assistant IA",
+    Dashboard: "Dashboard",
 
     // Gestion des comptes
-    UserList: "Gestion des comptes",
-    UserDetail: "Utilisateur",
-    EditUser: "Modifier un utilisateur",
-    CreateUser: "Créer un utilisateur",
+    UserList: "Account Management",
+    UserDetail: "User",
+    EditUser: "Edit User",
+    CreateUser: "Create User",
 
     // Rôles
-    RoleList: "Gestion des rôles",
+    RoleList: "Role Management",
     // Permissions utilisateur
     UserPermissions: "Permissions",
 
 
     // Stocks & Consommables
-    Stocks: "Magasin",
-    CreateConsumable: "Créer un consommable",
-    EditConsumable: "Modifier un consommable",
-    ConsumableDetail: "Consommable",
-    DeleteConsumable: "Supprimer un consommable",
+    Stocks: "Inventory",
+    CreateConsumable: "Create Consumable",
+    EditConsumable: "Edit Consumable",
+    ConsumableDetail: "Consumable",
+    DeleteConsumable: "Delete Consumable",
 
     // Magasins
-    MagasinList: "Magasins",
-    MagasinDetail: "Magasin",
-    CreateMagasin: "Créer un magasin",
-    EditMagasin: "Modifier un magasin",
-    DeleteMagasin: "Supprimer un magasin",
+    MagasinList: "Warehouses",
+    MagasinDetail: "Warehouse",
+    CreateMagasin: "Create Warehouse",
+    EditMagasin: "Edit Warehouse",
+    DeleteMagasin: "Delete Warehouse",
 
     // Fabricants
-    ManufacturerList: "Fabricants",
-    CreateManufacturer: "Créer un fabricant",
-    ManufacturerDetail: "Fabricant",
-    EditManufacturer: "Modifier le fabricant",
+    ManufacturerList: "Manufacturers",
+    CreateManufacturer: "Create Manufacturer",
+    ManufacturerDetail: "Manufacturer",
+    EditManufacturer: "Edit Manufacturer",
 
     // Fournisseurs
-    SupplierList: "Fournisseurs",
-    CreateSupplier: "Créer un fournisseur",
-    SupplierDetail: "Fournisseur",
-    EditSupplier: "Modifier le fournisseur",
+    SupplierList: "Suppliers",
+    CreateSupplier: "Create Supplier",
+    SupplierDetail: "Supplier",
+    EditSupplier: "Edit Supplier",
 
     // Gestion des données
-    DataManagement: "Gestion des données",
-    ExportData: "Export de données",
+    DataManagement: "Data Management",
+    ExportData: "Data Export",
 
     // Lieux
-    LocationList: "Lieux",
-    CreateLocation: "Créer un lieu",
-    LocationDetail: "Lieu",
+    LocationList: "Locations",
+    CreateLocation: "Create Location",
+    LocationDetail: "Location",
 
     // Bons de travail
-    InterventionList: "Bons de travail",
-    InterventionDetail: "Bon de travail",
-    CreateIntervention: "Créer un bon de travail",
-    EditIntervention: "Modifier le bon de travail",
-    AddDocumentIntervention: "Ajouter des documents",
+    InterventionList: "Work Orders",
+    InterventionDetail: "Work Order",
+    CreateIntervention: "Create Work Order",
+    EditIntervention: "Edit Work Order",
+    AddDocumentIntervention: "Add Documents",
 
     // Équipements
-    EquipmentList: "Équipements",
-    EquipmentDetail: "Équipement",
-    CreateEquipment: "Créer un équipement",
-    EditEquipment: "Modifier un équipement",
-    CounterDetail: "Compteur",
+    EquipmentList: "Equipment",
+    EquipmentDetail: "Equipment",
+    CreateEquipment: "Create Equipment",
+    EditEquipment: "Edit Equipment",
+    CounterDetail: "Counter",
 
     // Demandes d'intervention
-    FailureList: "Demandes d'intervention",
-    CreateFailure: "Créer une demande d'intervention",
-    FailureDetail: "Demande d'intervention",
-    EditFailure: "Modifier la demande d'intervention",
-    AddDocumentFailure: "Ajouter des documents",
+    FailureList: "Intervention Requests",
+    CreateFailure: "Create Intervention Request",
+    FailureDetail: "Intervention Request",
+    EditFailure: "Edit Intervention Request",
+    AddDocumentFailure: "Add Documents",
 
     // Modèles d'équipements
-    ModelEquipmentList: "Modèles d'équipements",
-    CreateModelEquipment: "Créer un modèle d'équipement",
-    ModelEquipmentDetail: "Modèle d'équipement",
-    EditModelEquipment: "Modifier le modèle d'équipement",
+    ModelEquipmentList: "Equipment Models",
+    CreateModelEquipment: "Create Equipment Model",
+    ModelEquipmentDetail: "Equipment Model",
+    EditModelEquipment: "Edit Equipment Model",
 
     // Notices
-    Notice: "Notices d'utilisation",
+    Notice: "User Guides",
     // Calendrier
-    Calendar: "Calendrier",
+    Calendar: "Calendar",
     // Maintenance préventive
-    PreventiveMaintenance: "Maintenance préventive"
+    PreventiveMaintenance: "Preventive Maintenance",
+
+    // SmartHospital
+    QrTracking: "QR Equipment Tracking",
+    QrScan: "QR Equipment Lookup",
+    AiAssistant: "AI Maintenance Assistant",
+    PredictiveMaintenance: "Predictive Maintenance",
+    Register: "Create an Account",
+    Calibration: "Calibration",
+    EquipmentRiskAnalysis: "Equipment Risk Analysis",
+    ActivityLogs: "Activity Logs",
+    Settings: "Settings"
 };
 
 export const HEADERS = [
@@ -107,6 +115,9 @@ export const HEADERS = [
     "ModelEquipmentList",
     "Notice",
     "PreventiveMaintenance",
-    "Calendar"
+    "Calendar",
+    "QrTracking",
+    "QrScan",
+    "AiAssistant",
+    "PredictiveMaintenance"
 ]
-

@@ -1,20 +1,27 @@
 <template>
-  <v-container fluid>
-    <v-card class="elevation-2 rounded-lg pa-6">
-      <h1 class="text-h4 font-weight-bold mb-6 text-center text-primary">Export de Données</h1>
-      
+  <div class="sh-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Administration</div>
+        <h1 class="sh-title">Data Export</h1>
+        <p class="sh-subtitle">Select a dataset, file format, and fields to generate a report.</p>
+      </div>
+    </div>
+
+    <v-card class="pa-6">
       <v-alert
         v-if="errorMessage"
         type="error"
         variant="tonal"
         closable
-        class="mb-6 mx-auto"
+        class="mb-6"
         @click:close="errorMessage = null"
       >
         {{ errorMessage }}
       </v-alert>
 
       <v-form @submit.prevent="handleExport" ref="exportForm">
+        <div class="sh-section-title mb-4">Export configuration</div>
         <v-row>
           <!-- Type d'export -->
           <v-col cols="12" md="6">
@@ -24,7 +31,7 @@
               :items="availableExportTypes"
               item-title="label"
               item-value="value"
-              label="Type de données à exporter"
+              label="Data Type to Export"
               @update:modelValue="onExportTypeChange"
             />
           </v-col>
@@ -37,7 +44,7 @@
               :items="fileTypes"
               item-title="title"
               item-value="value"
-              label="Format de fichier"
+              label="File Format"
             />
           </v-col>
 
@@ -49,7 +56,7 @@
               :items="filteredArchiveOptions"
               item-title="label"
               item-value="value"
-              label="Données archivées"
+              label="Archived Data"
               :disabled="isArchiveOptionDisabled"
             />
           </v-col>
@@ -109,7 +116,7 @@
               <v-col cols="12" md="6">
                 <v-text-field
                   v-model="form.startDate"
-                  label="Date de début (Optionnel)"
+                  label="Start Date (Optional)"
                   type="date"
                   variant="outlined"
                   color="primary"
@@ -121,7 +128,7 @@
               <v-col cols="12" md="6">
                 <v-text-field
                   v-model="form.endDate"
-                  label="Date de fin (Optionnel)"
+                  label="End Date (Optional)"
                   type="date"
                   variant="outlined"
                   color="primary"
@@ -132,24 +139,24 @@
             </v-row>
           </v-col>
 
-          <!-- Colonnes -->
+          <!-- Columns -->
           <v-col cols="12">
-            <v-card elevation="1" class="rounded-lg mb-4">
-              <v-card-title class="font-weight-bold text-uppercase text-primary text-body-2">
-                Champs spécifiques
+            <v-card class="mb-4">
+              <v-card-title class="py-3">
+                <span class="sh-section-title">Specific Fields</span>
+                <v-spacer />
+                <span v-if="form.exportType && availableFields.length" class="sh-badge sh-badge--info sh-numeric">
+                  {{ form.columns.length }} / {{ availableFields.length }} selected
+                </span>
               </v-card-title>
               <v-divider></v-divider>
               
               <div class="pa-4">
-                <v-alert
-                  v-if="!form.exportType"
-                  type="info"
-                  variant="tonal"
-                  density="compact"
-                  class="mb-0"
-                >
-                  Veuillez sélectionner un type de données à exporter pour voir les champs disponibles.
-                </v-alert>
+                <div v-if="!form.exportType" class="sh-empty">
+                  <div class="sh-empty-icon"><v-icon icon="mdi-table-arrow-down" size="24" /></div>
+                  <div class="sh-section-title">Select a data type</div>
+                  <p class="sh-subtitle">Choose a data type above to view the available fields.</p>
+                </div>
 
                 <div v-else-if="isFieldsLoading" class="d-flex justify-center py-4">
                   <v-progress-circular indeterminate color="primary"></v-progress-circular>
@@ -157,24 +164,21 @@
 
                 <template v-else>
                   <div v-if="availableFields.length > 0">
-                    <div class="mb-4 d-flex align-center flex-wrap gap-2">
+                    <div class="mb-4 d-flex align-center flex-wrap ga-2">
                       <v-btn
                         size="small"
                         variant="tonal"
                         color="primary"
-                        class="mr-2 text-none"
                         @click="form.columns = availableFields.map(f => f.value)"
                       >
-                        Tout sélectionner
+                        Select All
                       </v-btn>
                       <v-btn
                         size="small"
-                        variant="tonal"
-                        color="error"
-                        class="text-none"
+                        variant="outlined"
                         @click="form.columns = []"
                       >
-                        Tout désélectionner
+                        Deselect All
                       </v-btn>
                     </div>
                     
@@ -196,8 +200,9 @@
                     </v-row>
                   </div>
                   
-                  <div v-else class="text-caption text-grey text-center py-4">
-                    Aucun champ spécifique trouvé pour ce type d'export.
+                  <div v-else class="sh-empty">
+                    <div class="sh-empty-icon"><v-icon icon="mdi-format-list-checks" size="24" /></div>
+                    <p class="sh-subtitle">No specific fields found for this export type.</p>
                   </div>
                 </template>
               </div>
@@ -205,14 +210,14 @@
           </v-col>
         </v-row>
 
-        <v-row justify="center" class="mt-8 mb-2">
-          <v-btn color="primary" size="large" type="submit" prepend-icon="mdi-download" elevation="2" class="px-8 text-none">
-            Exporter les données
+        <div class="d-flex justify-end mt-4 pt-4 border-t-sh">
+          <v-btn color="primary" size="large" type="submit" prepend-icon="mdi-download">
+            Export Data
           </v-btn>
-        </v-row>
+        </div>
       </v-form>
     </v-card>
-  </v-container>
+  </div>
 </template>
 
 <script setup>
@@ -254,7 +259,7 @@ onMounted(async () => {
     }))
     consoList.value = consoRes?.results || consoRes || []
   } catch (error) {
-    console.error("Erreur de récupération des dépendances:", error)
+    console.error('Error fetching dependencies:', error)
   } finally {
     isFiltersLoading.value = false
   }
@@ -279,9 +284,9 @@ const fileTypes = [
 ]
 
 const archivedOptions = [
-  { label: 'Uniquement les données actives', value: 'no' },
-  { label: 'Uniquement les données archivées', value: 'yes' },
-  { label: 'Tout inclure', value: 'both' },
+  { label: 'Active Data Only', value: 'no' },
+  { label: 'Archived Data Only', value: 'yes' },
+  { label: 'Include All', value: 'both' },
 ]
 
 const filteredArchiveOptions = computed(() => {
@@ -296,24 +301,24 @@ const isArchiveOptionDisabled = computed(() => {
 })
 
 const exportTypes = [
-  { label: 'Équipements', value: 'equipement', permission: 'export:eq' },
-  { label: 'Statuts des équipements', value: 'statut_equipement', permission: 'export:eqstatus' },
-  { label: 'Bons de travail', value: 'bt', permission: 'export:bt' },
-  { label: 'Demandes d\'intervention', value: 'di', permission: 'export:di' },
-  { label: 'Consommables', value: 'conso', permission: 'export:cons' },
-  { label: 'Historique d\'achat des consommables', value: 'historique_achat_conso', permission: 'export:histcons' },
-  { label: 'Stocks en magasin', value: 'stock', permission: 'export:stockmag' },
-  { label: 'Magasins', value: 'magasins', permission: 'export:mag' },
-  { label: 'Historique de sortie des magasins', value: 'historique_sortie_magasin', permission: 'export:histmag' },
-  { label: 'Logs système', value: 'logs', permission: 'export:logs' },
-  { label: 'Fournisseurs', value: 'fournisseur', permission: 'export:sup' },
-  { label: 'Fabricants', value: 'fabricant', permission: 'export:man' },
-  { label: 'Modèles d\'équipements', value: 'modele_equipement', permission: 'export:eqmod' },
-  { label: 'Lieux', value: 'lieu', permission: 'export:lieu' },
-  { label: 'Compteurs numériques', value: 'compteur', permission: 'export:cp' },
-  { label: 'Seuils de compteurs', value: 'seuils_compteur', permission: 'export:seuils' },
-  { label: 'Périodicités', value: 'periodicites', permission: 'export:periodicites' },
-  { label: 'Utilisateurs', value: 'users', permission: 'export:user' },
+  { label: 'Equipment', value: 'equipement', permission: 'export:eq' },
+  { label: 'Equipment Statuses', value: 'statut_equipement', permission: 'export:eqstatus' },
+  { label: 'Work Orders', value: 'bt', permission: 'export:bt' },
+  { label: 'Intervention Requests', value: 'di', permission: 'export:di' },
+  { label: 'Consumables', value: 'conso', permission: 'export:cons' },
+  { label: 'Consumable Purchase History', value: 'historique_achat_conso', permission: 'export:histcons' },
+  { label: 'Warehouse Stock', value: 'stock', permission: 'export:stockmag' },
+  { label: 'Warehouses', value: 'magasins', permission: 'export:mag' },
+  { label: 'Warehouse Issue History', value: 'historique_sortie_magasin', permission: 'export:histmag' },
+  { label: 'System Logs', value: 'logs', permission: 'export:logs' },
+  { label: 'Suppliers', value: 'fournisseur', permission: 'export:sup' },
+  { label: 'Manufacturers', value: 'fabricant', permission: 'export:man' },
+  { label: 'Equipment Models', value: 'modele_equipement', permission: 'export:eqmod' },
+  { label: 'Locations', value: 'lieu', permission: 'export:lieu' },
+  { label: 'Numeric Counters', value: 'compteur', permission: 'export:cp' },
+  { label: 'Counter Thresholds', value: 'seuils_compteur', permission: 'export:seuils' },
+  { label: 'Frequencies', value: 'periodicites', permission: 'export:periodicites' },
+  { label: 'Users', value: 'users', permission: 'export:user' },
 ]
 
 const availableExportTypes = computed(() => {
@@ -351,19 +356,19 @@ const selectedLabel = computed(() => {
 })
 
 const equipementIdLabel = computed(() =>
-  `ID de l'Équipement (Optionnel) - selectionne un ${selectedLabel.value}`
+  `Equipment ID (Optional) - select a ${selectedLabel.value}`
 )
 
 const magasinIdLabel = computed(() =>
-  `ID du Magasin (Optionnel) - selectionne un ${selectedLabel.value}`
+  `Warehouse ID (Optional) - select a ${selectedLabel.value}`
 )
 
 const utilisateurIdLabel = computed(() =>
-  `ID de l'Utilisateur (Optionnel) - selectionne un ${selectedLabel.value}`
+  `User ID (Optional) - select a ${selectedLabel.value}`
 )
 
 const consoIdLabel = computed(() =>
-  `ID du Consommable (Optionnel) - selectionne un ${selectedLabel.value}`
+  `Consumable ID (Optional) - select a ${selectedLabel.value}`
 )
 
 const onExportTypeChange = async () => {
@@ -387,7 +392,7 @@ const onExportTypeChange = async () => {
       form.columns = []
     }
   } catch (error) {
-    console.error("Erreur de la récupération des champs: ", error)
+    console.error('Error fetching fields:', error)
     availableFields.value = []
     form.columns = []
   } finally {
@@ -398,7 +403,7 @@ const onExportTypeChange = async () => {
 const handleExport = async () => {
   errorMessage.value = null // reset 
   if (!form.exportType) {
-    errorMessage.value = "Veuillez sélectionner un type de données à exporter."
+    errorMessage.value = "Please select a data type to export."
     return
   }
   
@@ -455,7 +460,7 @@ const handleExport = async () => {
     window.URL.revokeObjectURL(url)
     
   } catch (error) {
-    console.error("Erreur d'export :", error)
+    console.error('Export error:', error)
     if (error.response && error.response.data instanceof Blob) {
       try {
         const textData = await error.response.data.text()
@@ -465,19 +470,17 @@ const handleExport = async () => {
           return
         }
       } catch (e) {
-        console.error("Impossible de lire l'erreur Blob", e)
+        console.error('Unable to read Blob error', e)
       }
     } else if (error.response && error.response.data && error.response.data.error) {
       errorMessage.value = error.response.data.error
       return
     }
-    errorMessage.value = "Une erreur s'est produite lors de l'exportation des données."
+    errorMessage.value = "An error occurred while exporting data."
   }
 }
 </script>
 
 <style scoped>
-.text-primary {
-  color: #05004E;
-}
+.border-t-sh { border-top: 1px solid var(--sh-border); }
 </style>

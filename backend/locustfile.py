@@ -216,7 +216,7 @@ class AuthenticatedApiUser(HttpUser):
         self,
         *,
         params: dict[str, Any] | None = None,
-        name: str = "Equipement/List",
+        name: str = "Equipment/List",
     ) -> list[dict[str, Any]]:
         _, payload = self.api_request("GET", "/api/equipements/", name=name, params=params)
         items = self.extract_items(payload)
@@ -250,7 +250,7 @@ class AuthenticatedApiUser(HttpUser):
         self,
         *,
         params: dict[str, Any] | None = None,
-        name: str = "Stock/Consommable List",
+        name: str = "Stock/Consumable List",
     ) -> list[dict[str, Any]]:
         _, payload = self.api_request("GET", "/api/consommables/", name=name, params=params)
         items = self.extract_items(payload)
@@ -261,7 +261,7 @@ class AuthenticatedApiUser(HttpUser):
         self,
         *,
         params: dict[str, Any] | None = None,
-        name: str = "Stock/Magasin List",
+        name: str = "Stock/Warehouse List",
     ) -> list[dict[str, Any]]:
         _, payload = self.api_request("GET", "/api/magasins/", name=name, params=params)
         items = self.extract_items(payload)
@@ -375,7 +375,7 @@ class AuthenticatedApiUser(HttpUser):
         self.api_request(
             "POST",
             f"/api/demandes-intervention/{demande_id}/traiter/",
-            name="DI/Traiter",
+            name="DI/Process",
             expected_status=(200,),
         )
 
@@ -404,7 +404,7 @@ class AuthenticatedApiUser(HttpUser):
         _, payload = self.api_request(
             "GET",
             f"/api/consommables/{consumable_id}/",
-            name="Stock/Consommable Detail",
+            name="Stock/Consumable Detail",
             expected_status=(200,),
         )
         if not isinstance(payload, dict):
@@ -427,7 +427,7 @@ class AuthenticatedApiUser(HttpUser):
         if source_magasin is None:
             return
 
-        self.list_magasins(name="Stock/Magasin List Ordered", params={"ordering": "nom"})
+        self.list_magasins(name="Stock/Warehouse List Ordered", params={"ordering": "nom"})
         destination_candidates = [
             magasin_id
             for magasin_id in self.cache.get("magasins", [])
@@ -549,7 +549,7 @@ class ResponsableGmaoUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/equipement/{equipment_id}/affichage/",
-            name="Equipement/Display Detail Lite",
+            name="Equipment/Display Detail Lite",
             params={"seuils_lite": "true"},
         )
 
@@ -561,7 +561,7 @@ class ResponsableGmaoUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/equipement/{equipment_id}/affichage/",
-            name="Equipement/Display Detail Full",
+            name="Equipment/Display Detail Full",
         )
 
     @task(2)
@@ -569,7 +569,7 @@ class ResponsableGmaoUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             "/api/equipements/form-data/",
-            name="Equipement/Form Data",
+            name="Equipment/Form Data",
         )
 
     @task(2)
@@ -657,7 +657,7 @@ class TechnicienUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/equipement/{equipment_id}/affichage/",
-            name="Equipement/Display Detail Lite",
+            name="Equipment/Display Detail Lite",
             params={"seuils_lite": "true"},
         )
 
@@ -669,7 +669,7 @@ class TechnicienUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/equipement/{equipment_id}/affichage/",
-            name="Equipement/Display Detail Full",
+            name="Equipment/Display Detail Full",
         )
 
 
@@ -690,7 +690,7 @@ class MagasinierUser(AuthenticatedApiUser):
     @task(4)
     def consommables_search(self) -> None:
         self.list_consumables(
-            name="Stock/Consommable Search",
+            name="Stock/Consumable Search",
             params={"search": "a", "ordering": "designation"},
         )
 
@@ -702,12 +702,12 @@ class MagasinierUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/consommables/{consumable_id}/",
-            name="Stock/Consommable Detail",
+            name="Stock/Consumable Detail",
         )
 
     @task(4)
     def magasins_list(self) -> None:
-        self.list_magasins(name="Stock/Magasin List Ordered", params={"ordering": "nom"})
+        self.list_magasins(name="Stock/Warehouse List Ordered", params={"ordering": "nom"})
 
     @task(2)
     def transfer_stock(self) -> None:
@@ -747,7 +747,7 @@ class OperateurUser(AuthenticatedApiUser):
         self.api_request(
             "GET",
             f"/api/equipement/{equipment_id}/affichage/",
-            name="Equipement/Display Detail Lite",
+            name="Equipment/Display Detail Lite",
             params={"seuils_lite": "true"},
         )
 

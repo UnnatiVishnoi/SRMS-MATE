@@ -32,7 +32,7 @@ describe('helpers.js', () => {
       if(knownKey) {
         expect(getStatusLabel(knownKey)).toBe(EQUIPMENT_STATUS[knownKey])
       }
-      expect(getStatusLabel('XXX_UNKNOWN')).toBe('Inconnu')
+      expect(getStatusLabel('XXX_UNKNOWN')).toBe('Unknown')
     })
 
     it('getFailureLevelColor fonctionne (alias interne)', () => {
@@ -50,21 +50,21 @@ describe('helpers.js', () => {
 
   describe('Fonctions de formatage', () => {
     it('formatDate formate correctement une ISO string', () => {
-      expect(formatDate(null)).toBe('Non spécifié')
+      expect(formatDate(null)).toBe('Not specified')
       const formatted = formatDate('2026-03-30T10:00:00Z')
-      expect(formatted).toBe('30/03/2026')
+      expect(formatted).toBe('03/30/2026')
     })
 
     it('formatDateTime formate la date et heure', () => {
-      expect(formatDateTime('')).toBe('Non spécifié')
+      expect(formatDateTime('')).toBe('Not specified')
       const formatted = formatDateTime('2026-03-30T10:30:00Z')
-      // Note : peut varier selon le fuseau horaire du serveur. 
-      // On vérifie quelques inclusions clés.
-      expect(formatted).toContain('30/03/2026')
+      // Note: may vary depending on the server time zone.
+      // Check a few key substrings.
+      expect(formatted).toContain('03/30/2026')
     })
 
     it('formatDuration décompose correctement X jours hh:mm:ss', () => {
-      expect(formatDuration(null)).toBe('Non spécifié')
+      expect(formatDuration(null)).toBe('Not specified')
       
       // Cas simple
       expect(formatDuration('02:30:15')).toBe('2h 30m 15s')

@@ -2,7 +2,7 @@
   <div>
     <v-text-field
       v-model="searchPerm"
-      placeholder="Rechercher une permission..."
+      placeholder="Search permissions..."
       prepend-inner-icon="mdi-magnify"
       variant="outlined"
       density="compact"
@@ -32,7 +32,7 @@
           </v-expansion-panel-title>
           <v-expansion-panel-text>
             <div v-if="types.affichage.length > 0" class="mb-3">
-              <div class="text-caption font-weight-bold text-medium-emphasis mb-1">AFFICHAGE</div>
+              <div class="text-caption font-weight-bold text-medium-emphasis mb-1">VIEW</div>
               <div v-for="perm in types.affichage" :key="perm.id" class="d-flex align-center">
                 <v-checkbox
                   :model-value="modelValue.includes(perm.id)"
@@ -65,7 +65,7 @@
     </div>
 
     <p v-if="Object.keys(filteredPermissionsByModule).length === 0" class="text-body-2 text-medium-emphasis">
-      Aucune permission trouvée.
+      No permissions found.
     </p>
   </div>
 </template>

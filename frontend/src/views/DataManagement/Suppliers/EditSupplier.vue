@@ -1,8 +1,9 @@
 ﻿<template>
-  <v-container>
+  <div class="sh-page sh-form-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
     <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
       <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-      Chargement des données...
+      Loading data...
     </v-alert>
 
     <v-alert v-else-if="errorLoading" type="error" variant="tonal" class="mb-4">
@@ -11,16 +12,20 @@
 
     <FournisseurForm
       v-if="!loading && supplierData"
-      title="Modifier le fournisseur"
-      submit-button-text="Enregistrer les modifications"
+      title="Edit Supplier"
+      submit-button-text="Save Changes"
       :is-edit="true"
       :initial-data="supplierData"
       :connected-user-id="connectedUserId"
       @updated="handleUpdated"
       @close="handleClose"
     />
-  </v-container>
+  </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 960px; }
+</style>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
@@ -50,7 +55,7 @@ const loadSupplierData = async () => {
     originalData.value = JSON.parse(JSON.stringify(supplierData.value));
 } catch (error) {
     console.error("Error loading supplier data:", error);
-    errorMessage.value = "Erreur lors du chargement des données du fournisseur";
+    errorMessage.value = "Error loading supplier data";
     isLoading.value = false;
   } finally {
     isLoading.value = false;
@@ -93,7 +98,7 @@ const handleSubmit = async () => {
     supplierData.value = await api.get(`fournisseurs/${supplierId}`)
   } catch (error) {
     console.error('Error loading supplier data:', error)
-    errorLoading.value = 'Erreur lors du chargement des données du fournisseur'
+    errorLoading.value = 'Error loading supplier data'
   } finally {
     loading.value = false
   }

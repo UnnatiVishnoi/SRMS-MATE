@@ -174,7 +174,7 @@ const props = defineProps({
   },
   createButtonText: {
     type: String,
-    default: 'Créer'
+    default: 'Create'
   },
   createButtonColor: {
     type: String,
@@ -192,11 +192,11 @@ const props = defineProps({
   },
   searchLabel: {
     type: String,
-    default: 'Rechercher'
+    default: 'Search'
   },
   searchPlaceholder: {
     type: String,
-    default: 'Tapez pour rechercher...'
+    default: 'Type to search...'
   },
   searchValue: {
     type: String,
@@ -222,7 +222,7 @@ const props = defineProps({
   },
   loadingMessage: {
     type: String,
-    default: 'Chargement des données...'
+    default: 'Loading data...'
   },
   errorMessage: {
     type: String,
@@ -246,7 +246,7 @@ const props = defineProps({
   // Messages vides
   noDataText: {
     type: String,
-    default: 'Aucune donnée disponible'
+    default: 'No data available'
   },
   noDataIcon: {
     type: String,

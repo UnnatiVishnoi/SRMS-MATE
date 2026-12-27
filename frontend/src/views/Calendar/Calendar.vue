@@ -9,12 +9,12 @@
             <v-tabs v-model="mode" class="mb-4" color="primary" grow @update:modelValue="handleNewMode">
                 <v-tab value="bt" class="text-none font-weight-medium">
                     <v-icon start>mdi-wrench</v-icon>
-                    Bons de Travail
+                    Work Orders
                 </v-tab>
 
                 <v-tab value="maintenance" class="text-none font-weight-medium">
                     <v-icon start>mdi-calendar-refresh</v-icon>
-                    Maintenance Préventive
+                    Preventive Maintenance
                 </v-tab>
             </v-tabs>
 
@@ -26,7 +26,7 @@
                         v-model="dayStartTime"
                         field-name="calendar_day_start_time"
                         type="time"
-                        label="Début (jour/semaine)"
+                        label="Start (day/week)"
                         style="max-width: 180px"
                     />
 
@@ -34,30 +34,30 @@
                         v-model="dayEndTime"
                         field-name="calendar_day_end_time"
                         type="time"
-                        label="Fin (jour/semaine)"
+                        label="End (day/week)"
                         :error="isTimeRangeInvalid"
-                        :error-messages="isTimeRangeInvalid ? 'L\'heure de fin doit être après l\'heure de début.' : ''"
+                        :error-messages="isTimeRangeInvalid ? 'End time must be after start time.' : ''"
                         style="max-width: 180px"
                     />
 
                     <div class="flex-grow-1" style="min-width: 260px;">
                         <FormSelect v-model="technicienSelected" field-name="technicien_filter" :items="techniciensOptions"
-                            item-title="nom" item-value="id" label="Filtrer par technicien" clearable />
+                            item-title="nom" item-value="id" label="Filter by Technician" clearable />
                     </div>
 
                     <div class="flex-grow-1" style="min-width: 260px;">
                         <FormSelect v-model="equipmentSelected" field-name="equipment_filter" :items="equipmentsOptions"
-                            item-title="nom" item-value="id" label="Filtrer par équipement" clearable />
+                            item-title="nom" item-value="id" label="Filter by Equipment" clearable />
                     </div>
                 </div>
 
                 <div v-if="mode === 'maintenance'" class="mb-3 px-2">
                     <FormSelect v-model="equipmentSelected" field-name="equipment_filter" :items="equipmentsOptions"
-                        item-title="nom" item-value="id" label="Filtrer par équipement" clearable />
+                        item-title="nom" item-value="id" label="Filter by Equipment" clearable />
                 </div>
 
                 <vue-cal ref="vuecal" :events="currentEvents" :time-from="calendarTimeFrom" :time-to="calendarTimeTo" :time-step="30"
-                    active-view="month" locale="fr" :first-day-of-week="2" :on-event-click="onEventClick"
+                    active-view="month" locale="en" :first-day-of-week="0" :on-event-click="onEventClick"
                     :max-events-per-cell="3" events-on-month-view="short" :today-button="true"
                     :click-to-navigate="false" show-week-numbers :time-cell-height="48" class="vuecal--custom"
                     @view-change="({ view }) => currentView = view">
@@ -82,12 +82,12 @@
                                     <span class="event-title font-weight-medium">{{ event.title }}</span>
 
                                     <span v-if="event.start && event.end && event.class !== 'event-mp'" class="event-time">
-                                        {{ new Date(event.start).toLocaleString('fr-FR', {
+                                        {{ new Date(event.start).toLocaleString('en-US', {
                                             day: '2-digit', month: '2-digit',
                                             hour: '2-digit', minute: '2-digit'
                                         }) }}
                                         -
-                                        {{ new Date(event.end).toLocaleString('fr-FR', {
+                                        {{ new Date(event.end).toLocaleString('en-US', {
                                             day: '2-digit', month: '2-digit', hour:
                                                 '2-digit', minute: '2-digit'
                                         }) }}
@@ -102,7 +102,7 @@
                                         <span v-if="currentView === 'week'">
                                             <v-icon size="12">mdi-account</v-icon>
                                             {{ event.techniciens.length > 1
-                                                ? event.techniciens.length + ' techniciens'
+                                                ? event.techniciens.length + ' technicians'
                                                 : event.techniciens[0].nom }}
                                         </span>
 
@@ -120,13 +120,13 @@
                 </vue-cal>
 
                 <span class="caption mt-2 d-block text-center" v-if="mode === 'maintenance'">
-                    * Les événements de maintenance préventive sont affichés dans leur jour prévu. Etant donné qu'elles sont souvent sans heure, on leur attribue un créneau fictif pour les rendre visibles dans les vues semaine/jour.
+                    * Preventive maintenance events are displayed on their scheduled day. Since they often have no time set, a placeholder time slot is assigned to make them visible in week/day views.
                 </span>
             </div>
 
             <!-- Message si aucun event -->
             <v-alert v-if="!loading && currentEvents.length === 0" type="info" variant="tonal" class="mt-4">
-                Aucun événement à afficher
+                No events to display
             </v-alert>
         </v-card>
     </v-container>
@@ -327,11 +327,11 @@ const fetchBT = async () => {
             const color = getColorForEntity('technicien', firstTechId, '#E53935')
 
             // Log pour vérifier la couleur
-            console.log(`BT ${e.id} - Tech: ${e.techniciens?.[0]?.nom || 'Aucun'}, Color: ${color}`)
+            console.log(`BT ${e.id} - Tech: ${e.techniciens?.[0]?.nom || 'None'}, Color: ${color}`)
 
             return {
                 id: e.id,
-                title: e.nom || 'BT',
+                title: e.nom || 'WO',
                 start: toVueCalDate(start),
                 end: toVueCalDate(end),
                 equipement: e.equipement ? {
@@ -352,7 +352,7 @@ const fetchBT = async () => {
 
         loadedBT.value = true
     } catch (e) {
-        console.error('Erreur BT', e)
+        console.error('Work order error', e)
         eventsBT.value = []
     } finally {
         loading.value = false
@@ -370,13 +370,13 @@ const fetchTechniciens = async () => {
 
             return {
                 id: t.id,
-                nom: fullName || t.nom || t.username || t.email || `Technicien ${t.id}`
+                nom: fullName || t.nom || t.username || t.email || `Technician ${t.id}`
             }
         })
 
         loadedTechniciens.value = true
     } catch (e) {
-        console.error('Erreur Techniciens', e)
+        console.error('Technicians error', e)
         techniciensOptions.value = []
     }
 }
@@ -430,7 +430,7 @@ const fetchMaintenance = async () => {
 
         loadedMaintenance.value = true
     } catch (e) {
-        console.error('Erreur Maintenance', e)
+        console.error('Maintenance error', e)
         eventsMaintenance.value = []
     } finally {
         loading.value = false
@@ -499,10 +499,10 @@ const ensureSelectedEquipmentOption = async (equipmentId) => {
 
         equipmentsOptions.value.push({
             id: equipment.id,
-            nom: equipment.designation || `Équipement ${equipment.id}`
+            nom: equipment.designation || `Equipment ${equipment.id}`
         })
     } catch (e) {
-        console.error('Erreur chargement équipement sélectionné', e)
+        console.error('Error loading selected equipment', e)
     }
 }
 
@@ -511,7 +511,7 @@ const fetchEquipments = async () => {
         const res = await api.get('equipements/')
         equipmentsOptions.value = normalizeEquipments(res)
     } catch (e) {
-        console.error('Erreur Equipements', e)
+        console.error('Equipment error', e)
         equipmentsOptions.value = []
     }
 }
@@ -584,13 +584,13 @@ watch(equipmentSelected, (selectedEquipmentId) => {
 
     const filteredEvents = getFilteredMaintenanceEvents(selectedEquipmentId)
     if (!selectedEquipmentId) {
-        console.log(`[Maintenance] Aucun filtre équipement. ${filteredEvents.length} événement(s) affiché(s).`, filteredEvents)
+        console.log(`[Maintenance] No equipment filter. ${filteredEvents.length} event(s) displayed.`, filteredEvents)
         return
     }
 
     const selectedEquipment = equipmentsOptions.value.find(e => Number(e.id) === Number(selectedEquipmentId))
     console.log(
-        `[Maintenance] Filtre équipement: ${selectedEquipment?.nom || selectedEquipmentId}. ${filteredEvents.length} événement(s) trouvé(s).`,
+        `[Maintenance] Equipment filter: ${selectedEquipment?.nom || selectedEquipmentId}. ${filteredEvents.length} event(s) found.`,
         filteredEvents
     )
 })
@@ -612,7 +612,7 @@ const PARIS_TZ = 'Europe/Paris'
 
 const formatAsParisDate = (date) => {
     if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null
-    const parts = new Intl.DateTimeFormat('fr-FR', {
+    const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: PARIS_TZ,
         year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', hour12: false

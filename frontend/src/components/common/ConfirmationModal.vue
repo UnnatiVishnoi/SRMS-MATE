@@ -77,20 +77,20 @@ const props = defineProps({
   // Contenu
   title: {
     type: String,
-    default: 'Confirmation requise'
+    default: 'Confirmation required'
   },
   message: {
     type: String,
-    default: 'Êtes-vous sûr de vouloir effectuer cette action ?'
+    default: 'Are you sure you want to perform this action?'
   },
   // Personnalisation des boutons
   confirmText: {
     type: String,
-    default: 'Confirmer'
+    default: 'Confirm'
   },
   cancelText: {
     type: String,
-    default: 'Annuler'
+    default: 'Cancel'
   },
   confirmIcon: {
     type: String,

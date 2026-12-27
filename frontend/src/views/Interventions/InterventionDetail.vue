@@ -1,367 +1,480 @@
 <template>
-  <BaseDetailView :title="'Détail du bon de travail'" :data="intervention" :loading="loading"
-    :error-message="errorMessage" :success-message="successMessage" :auto-display="false" :show-edit-button="false"
-    :show-delete-button="false" @clear-error="errorMessage = ''" @clear-success="successMessage = ''">
-    <template #default="{ data }">
-      <v-row v-if="data">
-        <!-- Colonne gauche : champs du BT -->
-        <v-col cols="12" md="6" class="detail-column">
-          <h3 class="text-h6 mb-4 text-primary detail-title">
-            {{ data.nom }}
-            <span v-if="equipement" class="text-medium-emphasis font-weight-regular">
-              - {{ equipement.designation }}
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <div class="d-flex align-center flex-wrap ga-3">
+          <h1 class="sh-title">Work Order {{ formatBTNumber(intervention?.id) }}</h1>
+          <span
+            v-if="intervention?.statut"
+            class="sh-badge"
+            :class="`sh-badge--${interventionStatusTone(intervention.statut)}`"
+          >
+            <span class="sh-dot" style="background: currentColor" />
+            {{ INTERVENTION_STATUS[intervention.statut] || intervention.statut }}
+          </span>
+          <span v-if="intervention?.archive" class="sh-badge sh-badge--neutral">Archived</span>
+        </div>
+        <p class="sh-subtitle">
+          {{ intervention?.nom || 'Work order details and execution timeline' }}
+          <span v-if="equipement"> · {{ equipement.designation }}</span>
+        </p>
+      </div>
+      <div class="d-flex flex-wrap align-center ga-2">
+        <v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="goBack">Back</v-btn>
+        <v-btn
+          v-if="canUserEditBT"
+          variant="outlined"
+          prepend-icon="mdi-pencil-outline"
+          @click="goToEditIntervention"
+        >
+          Edit
+        </v-btn>
+        <v-btn
+          v-if="!intervention?.archive && store.getters.hasPermission('bt:archive')"
+          variant="outlined"
+          color="warning"
+          prepend-icon="mdi-archive-arrow-down"
+          @click="showArchiveDialog = true"
+        >
+          Archive
+        </v-btn>
+      </div>
+    </div>
+
+    <FormAlert
+      v-if="errorMessage"
+      :message="errorMessage"
+      type="error"
+      dismissible
+      class="mb-4"
+      @close="errorMessage = ''"
+    />
+    <FormAlert
+      v-if="successMessage"
+      :message="successMessage"
+      type="success"
+      dismissible
+      class="mb-4"
+      @close="successMessage = ''"
+    />
+
+    <div v-if="loading" class="sh-skeleton" style="height: 360px" aria-label="Loading work order details" />
+
+    <template v-else-if="intervention">
+      <!-- Workflow action bar -->
+      <v-card class="mb-4">
+        <div class="sh-section-head">
+          <span class="sh-section-title">Workflow Actions</span>
+          <span class="sh-section-caption"> advance or review this work order </span>
+        </div>
+        <v-card-text class="pa-4">
+          <div class="d-flex flex-wrap ga-2">
+            <v-btn
+              v-if="canStartIntervention"
+              color="info"
+              variant="flat"
+              prepend-icon="mdi-play"
+              :disabled="!canStart"
+              @click="openStartModal"
+            >
+              Start Intervention
+            </v-btn>
+            <v-btn
+              v-if="canFinishIntervention"
+              color="info"
+              variant="flat"
+              prepend-icon="mdi-check"
+              :disabled="!canFinish"
+              @click="openFinishModal"
+            >
+              Finish Intervention
+            </v-btn>
+            <v-btn
+              v-if="store.getters.hasPermission('bt:acceptClosure')"
+              color="success"
+              variant="flat"
+              prepend-icon="mdi-check-circle-outline"
+              :disabled="!canClose"
+              @click="openCloseModal"
+            >
+              Close Work Order
+            </v-btn>
+            <v-btn
+              v-if="store.getters.hasPermission('bt:refuseClosure')"
+              color="error"
+              variant="outlined"
+              prepend-icon="mdi-close-circle-outline"
+              :disabled="!canRefuseClose"
+              @click="openRefuseCloseModal"
+            >
+              Refuse Work Order Closure
+            </v-btn>
+            <span v-if="!canStart && !canFinish && !canClose && !canRefuseClose" class="sh-muted text-body-2">
+              No status actions available for the current state of this work order.
             </span>
-          </h3>
-          <div class="detail-field">
-            <label class="detail-label">ID</label>
-            <div class="detail-value">{{ data.id || "Non spécifié" }}</div>
           </div>
+        </v-card-text>
+      </v-card>
 
-          <div class="detail-field">
-            <label class="detail-label">Type</label>
-            <div class="detail-value">
-              {{ INTERVENTION_TYPE[data.type] || data.type || "Non spécifié" }}
+      <v-row dense>
+        <!-- Main column -->
+        <v-col cols="12" lg="8">
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Overview</span>
             </div>
-          </div>
+            <v-card-text class="pa-5">
+              <div class="sh-meta-grid">
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Reference</div>
+                  <div class="sh-meta-value sh-numeric">{{ formatBTNumber(intervention.id) }}</div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Type</div>
+                  <div class="sh-meta-value">
+                    <span class="sh-badge sh-badge--neutral">
+                      {{ INTERVENTION_TYPE[intervention.type] || intervention.type || 'Not specified' }}
+                    </span>
+                  </div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Status</div>
+                  <div class="sh-meta-value">
+                    <span class="sh-badge" :class="`sh-badge--${interventionStatusTone(intervention.statut)}`">
+                      <span class="sh-dot" style="background: currentColor" />
+                      {{ INTERVENTION_STATUS[intervention.statut] || intervention.statut || 'Not specified' }}
+                    </span>
+                  </div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Estimated Duration</div>
+                  <div class="sh-meta-value sh-numeric">{{ formatDuration(intervention.duree_previsionnelle) }}</div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Assignment Date</div>
+                  <div class="sh-meta-value sh-numeric">{{ formatDateTime(intervention.date_assignation) }}</div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Scheduled Start Date</div>
+                  <div class="sh-meta-value sh-numeric">{{ formatDateTime(intervention.date_prevue) }}</div>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
 
-          <div class="detail-field">
-            <label class="detail-label">Statut</label>
-            <div class="detail-value">
-              <v-chip :color="getInterventionStatusColor(data.statut)">
-                {{ INTERVENTION_STATUS[data.statut] || data.statut || "Non spécifié" }}
-              </v-chip>
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Diagnosis &amp; Notes</span>
             </div>
-          </div>
+            <v-card-text class="pa-5">
+              <div class="sh-meta-label">Diagnosis</div>
+              <div class="sh-prose">{{ intervention.diagnostic || 'Not specified' }}</div>
+              <v-divider class="my-4" />
+              <div class="sh-meta-label">Comment</div>
+              <div class="sh-prose">{{ intervention.commentaire || 'No comment' }}</div>
+              <template v-if="intervention.commentaire_refus_cloture">
+                <v-divider class="my-4" />
+                <div class="sh-meta-label">Closure Rejection Comment</div>
+                <div class="sh-prose">{{ intervention.commentaire_refus_cloture }}</div>
+              </template>
+            </v-card-text>
+          </v-card>
 
-          <div class="detail-field">
-            <label class="detail-label">Diagnostic</label>
-            <div class="detail-value text-pre">
-              {{ data.diagnostic || "Non spécifié" }}
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Timeline</span>
             </div>
-          </div>
+            <v-card-text class="pa-5">
+              <div class="sh-timeline">
+                <div v-for="step in timelineSteps" :key="step.label" class="sh-timeline-item">
+                  <span class="sh-timeline-dot" :class="`sh-timeline-dot--${step.tone}`" />
+                  <div>
+                    <div class="sh-meta-label">{{ step.label }}</div>
+                    <div class="sh-meta-value sh-numeric">{{ step.value }}</div>
+                  </div>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
 
-          <div class="detail-field">
-            <label class="detail-label">Date d'assignation</label>
-            <div class="detail-value">{{ formatDateTime(data.date_assignation) }}</div>
-          </div>
-
-          <div class="detail-field">
-            <label class="detail-label">Date de début prévue</label>
-            <div class="detail-value">{{ formatDateTime(data.date_prevue) }}</div>
-          </div>
-
-          <div class="detail-field">
-            <label class="detail-label">Durée prévue</label>
-            <div class="detail-value">{{ formatDuration(data.duree_previsionnelle) }}</div>
-          </div>
-
-          <div class="detail-field">
-            <label class="detail-label">Date de début</label>
-            <div class="detail-value">{{ formatDateTime(data.date_debut) }}</div>
-          </div>
-
-          <div class="detail-field">
-            <label class="detail-label">Date de fin</label>
-            <div class="detail-value">{{ formatDateTime(data.date_fin) }}</div>
-          </div>
-
-          <div class="detail-field">
-            <label class="detail-label">Date de clôture</label>
-            <div class="detail-value">{{ formatDateTime(data.date_cloture) }}</div>
-          </div>
-
-          <!-- Boutons d'action -->
-          <v-row class="mt-6">
-            <v-col cols="12" xl="6" class="py-1">
-              <v-btn color="info" block :disabled="!canStart" @click="openStartModal"
-                v-if="canStartIntervention">Démarrer l'intervention</v-btn>
-            </v-col>
-            <v-col cols="12" xl="6" class="py-1">
-              <v-btn color="info" block :disabled="!canFinish" @click="openFinishModal"
-                v-if="canFinishIntervention">Terminer l'intervention</v-btn>
-            </v-col>
-            <v-col v-if="store.getters.hasPermission('bt:acceptClosure')" cols="12" xl="6" class="py-1">
-              <v-btn color="success" class="text-white" block :disabled="!canClose" @click="openCloseModal"
-                v-if="store.getters.hasPermission('bt:acceptClosure')">Clôturer le BT</v-btn>
-            </v-col>
-            <v-col v-if="store.getters.hasPermission('bt:refuseClosure')" cols="12" xl="6" class="py-1">
-              <v-btn color="error" block :disabled="!canRefuseClose" @click="openRefuseCloseModal">Refuser la clôture du
-                BT</v-btn>
-            </v-col>
-          </v-row>
+          <v-card>
+            <div class="sh-section-head">
+              <span class="sh-section-title">Assignment</span>
+            </div>
+            <v-card-text class="pa-5">
+              <div class="sh-meta-grid">
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Supervisor</div>
+                  <div class="sh-meta-value">
+                    {{ (intervention.responsable && formatUserDisplay(intervention.responsable)) || 'Not specified' }}
+                  </div>
+                </div>
+                <div class="sh-meta-item">
+                  <div class="sh-meta-label">Assigned Technicians</div>
+                  <div v-if="Array.isArray(intervention.utilisateur_assigne) && intervention.utilisateur_assigne.length" class="d-flex flex-wrap ga-2 mt-1">
+                    <span v-for="u in intervention.utilisateur_assigne" :key="u.id" class="sh-tech-chip">
+                      {{ formatUserDisplay(u) || 'Not specified' }}
+                    </span>
+                  </div>
+                  <div v-else class="sh-meta-value sh-muted">Not specified</div>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
         </v-col>
 
-        <!-- Colonne droite : commentaires + FK en sous-sections -->
-        <v-col cols="12" md="6" class="detail-column">
-          <!-- Spacer pour aligner avec le titre (nom) de la colonne gauche -->
-          <h3 class="text-h6 mb-4">&nbsp;</h3>
-
-          <div class="detail-field">
-            <label class="detail-label">Commentaire</label>
-            <div class="detail-value text-pre">
-              {{ data.commentaire || "Aucun commentaire" }}
+        <!-- Side column -->
+        <v-col cols="12" lg="4">
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Equipment</span>
+              <v-btn
+                size="small"
+                variant="text"
+                color="primary"
+                prepend-icon="mdi-open-in-new"
+                :disabled="!equipementId"
+                @click="openEquipement"
+              >
+                Open
+              </v-btn>
             </div>
-          </div>
+            <v-card-text class="pa-4">
+              <div v-if="!equipement" class="sh-muted text-body-2">No equipment associated</div>
+              <div v-else class="d-flex flex-column ga-3">
+                <div v-for="(value, key) in formattedEquipement" :key="key">
+                  <div class="sh-meta-label">{{ key }}</div>
+                  <div v-if="key !== 'Status'" class="sh-meta-value">{{ value }}</div>
+                  <div v-else class="sh-meta-value">
+                    <span
+                      v-if="equipement.dernier_statut?.statut"
+                      class="sh-badge"
+                      :class="`sh-badge--${equipmentStatusTone(value)}`"
+                    >
+                      <span class="sh-dot" style="background: currentColor" />
+                      {{ getStatusLabel(value) }}
+                    </span>
+                    <span v-else class="sh-muted">{{ value }}</span>
+                  </div>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
 
-          <div class="detail-field">
-            <label class="detail-label">Commentaire de refus de clôture</label>
-            <div class="detail-value text-pre">
-              {{ data.commentaire_refus_cloture || "Non spécifié" }}
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Intervention Request</span>
+              <v-btn
+                size="small"
+                variant="text"
+                color="primary"
+                prepend-icon="mdi-open-in-new"
+                :disabled="!demandeId"
+                @click="openFailure"
+              >
+                Open
+              </v-btn>
             </div>
-          </div>
-
-          <!-- Section Affectation -->
-          <v-card class="mt-4" elevation="2">
-            <v-card-title class="text-h6 d-flex align-center cursor-pointer"
-              @click="showAffectation = !showAffectation">
-              Affectation
-              <v-spacer></v-spacer>
-              <v-icon>
-                {{ showAffectation ? "mdi-chevron-up" : "mdi-chevron-down" }}
-              </v-icon>
-            </v-card-title>
-            <v-expand-transition>
-              <div v-show="showAffectation">
-                <v-divider></v-divider>
-                <v-card-text>
-                  <div class="detail-field">
-                    <label class="detail-label">Responsable</label>
-                    <div class="detail-value">
-                      <span v-if="data.responsable">{{
-                        formatUserDisplay(data.responsable) || "Non spécifié"
-                        }}</span>
-                      <span v-else>Non spécifié</span>
-                    </div>
-                  </div>
-                  <div class="detail-field">
-                    <label class="detail-label">Utilisateurs assignés</label>
-                    <div class="detail-value">
-                      <div v-if="
-                        Array.isArray(data.utilisateur_assigne) &&
-                        data.utilisateur_assigne.length
-                      ">
-                        <div v-for="u in data.utilisateur_assigne" :key="u.id">
-                          - {{ formatUserDisplay(u) || 'Non spécifié' }}
-                        </div>
-                      </div>
-                      <div v-else>Non spécifié</div>
-                    </div>
-                  </div>
-                </v-card-text>
+            <v-card-text class="pa-4">
+              <div v-for="(value, key) in formattedDemande" :key="key" class="mb-3">
+                <div class="sh-meta-label">{{ key }}</div>
+                <div class="sh-meta-value text-pre">{{ value }}</div>
               </div>
-            </v-expand-transition>
+              <div v-if="!Object.keys(formattedDemande).length" class="sh-muted text-body-2">
+                No linked intervention request
+              </div>
+            </v-card-text>
           </v-card>
 
-          <!-- Section DI -->
-          <v-card class="mt-4" elevation="2">
-            <v-card-title class="text-h6 d-flex align-center cursor-pointer" @click="toggleDemandeDetails">
-              Demande d'intervention
-              <v-spacer></v-spacer>
-              <v-btn color="primary" size="small" class="mr-2" @click.stop="openFailure" :disabled="!demandeId">
-                Ouvrir
+          <v-card class="mb-4">
+            <div class="sh-section-head">
+              <span class="sh-section-title">Documents</span>
+              <v-btn
+                v-if="canUserEditBT"
+                size="small"
+                variant="text"
+                color="primary"
+                prepend-icon="mdi-plus"
+                @click="addDocument"
+              >
+                Add
               </v-btn>
-              <v-icon>
-                {{ showDemandeDetails ? "mdi-chevron-up" : "mdi-chevron-down" }}
-              </v-icon>
-            </v-card-title>
-            <v-expand-transition>
-              <div v-show="showDemandeDetails">
-                <v-divider></v-divider>
-                <v-card-text>
-                  <div v-for="(value, key) in formattedDemande" :key="key" class="detail-field">
-                    <label class="detail-label">{{ key }}</label>
-                    <div class="detail-value">{{ value }}</div>
-                  </div>
-                </v-card-text>
+            </div>
+            <v-card-text class="pa-4">
+              <div class="sh-meta-label mb-2">Work Order Documents</div>
+              <DocumentList
+                v-if="(intervention.documentsBT || intervention.liste_documents_intervention || []).length > 0"
+                :documents="intervention.documentsBT || intervention.liste_documents_intervention || []"
+                :show-type="true"
+                :show-delete="canUserEditBT"
+                @delete-success="handleDeleteSuccess"
+                @delete-error="handleDeleteError"
+                @download-error="handleDownloadError"
+                @download-success="handleDownloadSuccess"
+              />
+              <div v-else class="sh-empty sh-empty--compact">
+                <span class="text-body-2">No documents associated with the work order</span>
               </div>
-            </v-expand-transition>
+
+              <v-divider class="my-4" />
+              <div class="sh-meta-label mb-2">Intervention Request Documents</div>
+              <DocumentList
+                v-if="(intervention.documentsDI || []).length > 0"
+                :documents="intervention.documentsDI || []"
+                :show-type="true"
+                :show-delete="canUserEditBT"
+                @delete-success="handleDeleteSuccess"
+                @delete-error="handleDeleteError"
+                @download-error="handleDownloadError"
+                @download-success="handleDownloadSuccess"
+              />
+              <div v-else class="sh-empty sh-empty--compact">
+                <span class="text-body-2">No documents associated with the intervention request</span>
+              </div>
+            </v-card-text>
           </v-card>
 
-          <!-- Section Équipement (provient de la DI) -->
-          <v-card class="mt-4" elevation="2">
-            <v-card-title class="text-h6 d-flex align-center cursor-pointer" @click="toggleEquipementDetails">
-              {{ equipement ? equipement.designation : 'Équipement' }}
-              <v-spacer></v-spacer>
-              <v-btn color="primary" size="small" class="mr-2" @click.stop="openEquipement" :disabled="!equipementId">
-                Ouvrir
-              </v-btn>
-              <v-icon>
-                {{ showEquipementDetails ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
-              </v-icon>
-            </v-card-title>
-            <v-expand-transition>
-              <div v-show="showEquipementDetails">
-                <v-divider></v-divider>
-                <v-card-text>
-                  <div v-if="!equipement">
-                    Aucun équipement associé
+          <v-card>
+            <div class="sh-section-head">
+              <span class="sh-section-title">Consumables</span>
+            </div>
+            <v-card-text class="pa-4">
+              <v-data-table
+                v-if="Array.isArray(intervention.consommables) && intervention.consommables.length"
+                :headers="consommableHeaders"
+                :items="intervention.consommables"
+                hide-default-footer
+                :items-per-page="-1"
+                class="sh-data-table"
+              >
+                <template #item.image="{ item }">
+                  <div class="d-flex justify-center">
+                    <v-img
+                      v-if="item.image"
+                      :src="`${BASE_URL}/media/${String(item.image).replace(/^\/+/, '')}`"
+                      max-width="48"
+                      max-height="48"
+                      cover
+                    />
+                    <span v-else class="sh-muted">—</span>
                   </div>
-                  <div v-else>
-                    <div v-for="(value, key) in formattedEquipement" :key="key" class="detail-field">
-                      <label class="detail-label">{{ key }}</label>
-                      <div v-if="key !== 'Statut'" class="detail-value">{{ value }}</div>
-                      <v-chip v-else :color="getStatusColor(value)" variant="tonal">{{ getStatusLabel(value) }}</v-chip>
-                    </div>
-                  </div>
-                </v-card-text>
+                </template>
+                <template #item.designation="{ item }">
+                  {{ item.designation || 'Not specified' }}
+                </template>
+                <template #item.quantite="{ item }">
+                  <span class="sh-numeric">{{ Number.isFinite(item.quantite) ? item.quantite : item.quantite ?? 0 }}</span>
+                </template>
+              </v-data-table>
+              <div v-else class="sh-empty sh-empty--compact">
+                <div class="sh-empty-icon">
+                  <v-icon icon="mdi-package-variant-outline" size="20" />
+                </div>
+                <span class="text-body-2">No consumables associated</span>
               </div>
-            </v-expand-transition>
-          </v-card>
-
-          <!-- Section Documents -->
-          <v-card class="mt-4" elevation="2">
-            <v-card-title class="text-h6 d-flex align-center cursor-pointer" @click="toggleDocumentsDetails">
-              Documents
-              <v-spacer></v-spacer>
-              <v-btn color="primary" size="small" class="mr-2" @click.stop="addDocument" v-if="canUserEditBT">
-                <v-icon left>mdi-plus</v-icon>
-                Ajouter
-              </v-btn>
-              <v-icon>
-                {{ showDocumentsDetails ? "mdi-chevron-up" : "mdi-chevron-down" }}
-              </v-icon>
-            </v-card-title>
-            <v-expand-transition>
-              <div v-show="showDocumentsDetails">
-                <v-divider></v-divider>
-                <v-card-text>
-                  <h4 class="text-subtitle-1 mb-2">Documents du BT</h4>
-                  <DocumentList v-if="(data.documentsBT || data.liste_documents_intervention || []).length > 0"
-                    :documents="data.documentsBT || data.liste_documents_intervention || []" :show-type="true"
-                    :show-delete="canUserEditBT" @delete-success="handleDeleteSuccess" @delete-error="handleDeleteError"
-                    @download-error="handleDownloadError" @download-success="handleDownloadSuccess" />
-                  <p v-else class="text-caption text-grey">Aucun document associé au Bon de Travail</p>
-
-                  <h4 class="text-subtitle-1 mt-6 mb-2">Documents de la DI</h4>
-                  <DocumentList v-if="(data.documentsDI || []).length > 0" :documents="data.documentsDI || []"
-                    :show-type="true" :show-delete="canUserEditBT" @delete-success="handleDeleteSuccess"
-                    @delete-error="handleDeleteError" @download-error="handleDownloadError"
-                    @download-success="handleDownloadSuccess" />
-                  <p v-else class="text-caption text-grey">Aucun document associé à la Demande d'Intervention</p>
-                </v-card-text>
-              </div>
-            </v-expand-transition>
-          </v-card>
-
-          <!-- Section Consommables (juste après Documents) -->
-          <v-card class="mt-4" elevation="2">
-            <v-card-title class="text-h6 d-flex align-center cursor-pointer" @click="toggleConsommablesDetails">
-              Consommables
-              <v-spacer></v-spacer>
-              <v-icon>
-                {{ showConsommablesDetails ? "mdi-chevron-up" : "mdi-chevron-down" }}
-              </v-icon>
-            </v-card-title>
-            <v-expand-transition>
-              <div v-show="showConsommablesDetails">
-                <v-divider></v-divider>
-                <v-card-text>
-                  <v-data-table v-if="Array.isArray(data.consommables) && data.consommables.length"
-                    :headers="consommableHeaders" :items="data.consommables" class="elevation-1" hide-default-footer
-                    :items-per-page="-1">
-                    <template #item.image="{ item }">
-                      <div class="d-flex justify-center">
-                        <v-img v-if="item.image" :src="`${BASE_URL}/media/${String(item.image).replace(
-                          /^\/+/,
-                          ''
-                        )}`" max-width="48" max-height="48" cover />
-                        <span v-else class="text-caption text-grey">-</span>
-                      </div>
-                    </template>
-                    <template #item.designation="{ item }">
-                      {{ item.designation || "Non spécifié" }}
-                    </template>
-                    <template #item.quantite="{ item }">
-                      {{
-                        Number.isFinite(item.quantite)
-                          ? item.quantite
-                          : item.quantite ?? 0
-                      }}
-                    </template>
-                  </v-data-table>
-                  <p v-else class="text-caption text-grey">Aucun consommable associé</p>
-                </v-card-text>
-              </div>
-            </v-expand-transition>
+            </v-card-text>
           </v-card>
         </v-col>
       </v-row>
     </template>
-  </BaseDetailView>
 
-  <!-- Boutons flottants -->
-  <div class="floating-buttons">
-    <v-btn v-if="!intervention?.archive && store.getters.hasPermission('bt:archive')" color="warning" size="large" icon
-      elevation="4" class="mb-3 d-block" @click="showArchiveDialog = true">
-      <v-icon size="large">mdi-archive-arrow-down</v-icon>
-      <v-tooltip activator="parent" location="left">
-        Archiver le bon de travail
-      </v-tooltip>
-    </v-btn>
+    <ConfirmationModal
+      v-model="showArchiveDialog"
+      type="warning"
+      title="Archive Work Order"
+      message="Are you sure you want to archive this work order? It will no longer be visible in the main list."
+      confirm-text="Archive"
+      confirm-icon="mdi-archive-arrow-down"
+      :loading="archiving"
+      @confirm="archiveIntervention"
+      @cancel="showArchiveDialog = false"
+    />
 
-    <v-btn color="primary" size="large" icon elevation="4" class="d-block" @click="goToEditIntervention"
-      v-if="canUserEditBT">
-      <v-icon size="large">mdi-pencil</v-icon>
-      <v-tooltip activator="parent" location="left">
-        Modifier l'intervention
-      </v-tooltip>
-    </v-btn>
-  </div>
+    <ConfirmationModal
+      v-model="showStart"
+      type="info"
+      title="Start Intervention"
+      message="Are you sure you want to start this intervention?"
+      confirm-text="Start"
+      confirm-icon="mdi-play"
+      :loading="actionLoading"
+      @confirm="startIntervention"
+      @cancel="showStart = false"
+    />
+    <ConfirmationModal
+      v-model="showFinish"
+      type="info"
+      title="Finish Intervention"
+      message="Are you sure you want to finish this intervention?"
+      confirm-text="Finish"
+      confirm-icon="mdi-check"
+      :loading="actionLoading"
+      @confirm="finishIntervention"
+      @cancel="showFinish = false"
+    />
+    <ConfirmationModal
+      v-model="showClose"
+      type="success"
+      title="Close Work Order"
+      message="Are you sure you want to close this work order?"
+      confirm-text="Close"
+      confirm-icon="mdi-check-circle-outline"
+      :loading="actionLoading"
+      @confirm="closeBonTravail"
+      @cancel="showClose = false"
+    />
 
-  <!-- Modale d'archivage -->
-  <ConfirmationModal v-model="showArchiveDialog" title="Confirmer l'archivage" message="Êtes-vous sûr de vouloir archiver ce bon de travail ?
-            Il ne sera plus visible dans la liste principale." confirmText="Archiver" @confirm="archiveIntervention"
-    @cancel="showArchiveDialog = false" />
-
-  <!-- Modales de confirmation (comme DI) -->
-  <ConfirmationModal v-model="showStart" type="info" title="Démarrer l'intervention"
-    message="Êtes-vous sûr de vouloir démarrer cette intervention ?" confirm-text="Démarrer" confirm-icon="mdi-play"
-    :loading="actionLoading" @confirm="startIntervention" @cancel="showStart = false" />
-  <ConfirmationModal v-model="showFinish" type="info" title="Terminer l'intervention"
-    message="Êtes-vous sûr de vouloir terminer cette intervention ?" confirm-text="Terminer" confirm-icon="mdi-check"
-    :loading="actionLoading" @confirm="finishIntervention" @cancel="showFinish = false" />
-  <ConfirmationModal v-model="showClose" type="success" title="Clôturer le bon de travail"
-    message="Êtes-vous sûr de vouloir clôturer ce bon de travail ?" confirm-text="Clôturer"
-    confirm-icon="mdi-check-circle-outline" :loading="actionLoading" @confirm="closeBonTravail"
-    @cancel="showClose = false" />
-
-  <!-- Refuser la clôture : formulaire (commentaire obligatoire) -->
-  <v-dialog v-model="showRefuseClose" max-width="600" scrollable>
-    <v-card class="rounded-xl intervention-dialog-card">
-      <v-card-text class="pa-6 refuse-close-dialog__body">
-        <BaseForm v-model="refuseCloseFormData" title="Refuser la clôture"
-          :validation-schema="refuseCloseValidationSchema" :loading="actionLoading" :error-message="errorMessage"
-          :success-message="successMessage" submit-button-text="Refuser" submit-button-color="error"
-          cancel-button-text="Annuler" :custom-cancel-action="() => (showRefuseClose = false)"
-          :handleSubmit="refuseCloseBonTravail" @clear-error="errorMessage = ''" @clear-success="successMessage = ''"
-          container-class="dialog-form-shell" card-class="dialog-form-card" title-class="dialog-form-title"
-          content-class="dialog-form-content" elevation="0">
+    <v-dialog v-model="showRefuseClose" max-width="560">
+      <v-card>
+        <div class="sh-dialog-head">
+          <div class="sh-eyebrow">Maintenance</div>
+          <div class="sh-section-title">Reject Closure</div>
+          <p class="sh-dialog-subtitle">Explain why the work order closure is being refused.</p>
+        </div>
+        <v-divider />
+        <BaseForm
+          v-model="refuseCloseFormData"
+          title=""
+          :validation-schema="refuseCloseValidationSchema"
+          :loading="actionLoading"
+          :error-message="errorMessage"
+          :success-message="successMessage"
+          submit-button-text="Reject"
+          submit-button-color="error"
+          cancel-button-text="Cancel"
+          :custom-cancel-action="() => (showRefuseClose = false)"
+          :handleSubmit="refuseCloseBonTravail"
+          @clear-error="errorMessage = ''"
+          @clear-success="successMessage = ''"
+          elevation="0"
+          container-class="pa-0"
+          content-class="pa-5"
+        >
           <template #default>
-            <v-row dense>
-              <v-col cols="12">
-                <FormTextarea v-model="refuseCloseFormData.commentaire_refus_cloture"
-                  field-name="commentaire_refus_cloture" label="Commentaire de refus" rows="4" />
-              </v-col>
-            </v-row>
+            <FormTextarea
+              v-model="refuseCloseFormData.commentaire_refus_cloture"
+              field-name="commentaire_refus_cloture"
+              label="Rejection Comment"
+              rows="4"
+            />
           </template>
         </BaseForm>
-      </v-card-text>
-    </v-card>
-  </v-dialog>
-
+      </v-card>
+    </v-dialog>
+  </v-container>
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useStore } from 'vuex';
-import BaseDetailView from '@/components/common/BaseDetailView.vue';
 import ConfirmationModal from '@/components/common/ConfirmationModal.vue';
 import DocumentList from '@/components/DocumentList.vue';
-import { BaseForm, FormTextarea } from '@/components/common';
+import { BaseForm, FormAlert, FormTextarea } from '@/components/common';
 import { useApi } from '@/composables/useApi';
-import { API_BASE_URL, BASE_URL, MEDIA_BASE_URL, INTERVENTION_STATUS, INTERVENTION_TYPE } from '@/utils/constants';
-import { formatDateTime, formatDuration, getInterventionStatusColor, getStatusColor, getStatusLabel } from '@/utils/helpers';
+import { API_BASE_URL, BASE_URL, INTERVENTION_STATUS, INTERVENTION_TYPE } from '@/utils/constants';
+import { formatDateTime, formatDuration, getStatusLabel } from '@/utils/helpers';
 
 const router = useRouter();
 const route = useRoute();
@@ -371,9 +484,43 @@ const api = useApi(API_BASE_URL);
 
 const currentUser = computed(() => store.getters.currentUser);
 
-const userRole = computed(() => store.getters.userRole);
-
 const intervention = ref(null);
+
+const formatBTNumber = (id) => (id != null ? `BT-${String(id).padStart(4, '0')}` : 'BT-????');
+
+const interventionStatusTone = (code) => (
+  {
+    EN_ATTENTE: 'warning',
+    EN_COURS: 'info',
+    TERMINE: 'success',
+    EN_RETARD: 'danger',
+    CLOTURE: 'neutral',
+  }[code] || 'neutral'
+);
+
+const equipmentStatusTone = (code) => (
+  { EN_FONCTIONNEMENT: 'success', A_LARRET: 'danger', DEGRADE: 'warning', HORS_SERVICE: 'neutral' }[code] || 'neutral'
+);
+
+const timelineSteps = computed(() => {
+  const bt = intervention.value;
+  if (!bt) return [];
+  return [
+    { label: 'Assigned', value: formatDateTime(bt.date_assignation), tone: 'info' },
+    { label: 'Scheduled start', value: formatDateTime(bt.date_prevue), tone: 'neutral' },
+    { label: 'Started', value: formatDateTime(bt.date_debut), tone: 'info' },
+    { label: 'Finished', value: formatDateTime(bt.date_fin), tone: 'warning' },
+    { label: 'Closed', value: formatDateTime(bt.date_cloture), tone: 'success' },
+  ];
+});
+
+const goBack = () => {
+  if (route.query?.from) {
+    router.go(-1);
+    return;
+  }
+  router.push({ name: 'InterventionList' });
+};
 const loading = ref(false);
 const actionLoading = ref(false);
 const errorMessage = ref("");
@@ -404,15 +551,15 @@ const refuseCloseValidationSchema = {
 };
 
 const documentHeaders = [
-  { title: "Nom du document", value: "titre" },
+  { title: "Document Name", value: "titre" },
   { title: "Type", value: "type_nom" },
   { title: "Actions", value: "actions", sortable: false },
 ];
 
 const consommableHeaders = [
   { title: "Image", value: "image", sortable: false, align: "center" },
-  { title: "Désignation", value: "designation" },
-  { title: "Quantité", value: "quantite", align: "center" },
+  { title: "Description", value: "designation" },
+  { title: "Quantity", value: "quantite", align: "center" },
 ];
 
 const demandeId = computed(() => intervention.value?.demande_intervention?.id);
@@ -426,10 +573,10 @@ const formattedDemande = computed(() => {
   const demande = intervention.value?.demande_intervention;
   if (!demande) return {};
   return {
-    'Nom de la demande': demande.nom || 'Non spécifié',
-    'Commentaire': demande.commentaire || 'Aucun commentaire',
-    'Demandeur': formatUserDisplay(demande.utilisateur) || 'Non spécifié',
-    'Date de creation': formatDateTime(demande.date_creation) || 'Non spécifié',
+    'Request name': demande.nom || 'Not specified',
+    'Comment': demande.commentaire || 'No comment',
+    'Requester': formatUserDisplay(demande.utilisateur) || 'Not specified',
+    'Creation date': formatDateTime(demande.date_creation) || 'Not specified',
   };
 });
 
@@ -437,10 +584,10 @@ const formattedEquipement = computed(() => {
   const e = equipement.value;
   if (!e) return {};
   return {
-    "Code GMAO": e.reference || "Non spécifié",
-    Désignation: e.designation || "Non spécifié",
-    Lieu: e.lieu || "Non spécifié",
-    Statut: e.dernier_statut?.statut || "Non spécifié",
+    "GMAO Code": e.reference || "Not specified",
+    Designation: e.designation || "Not specified",
+    Location: e.lieu || "Not specified",
+    Status: e.dernier_statut?.statut || "Not specified",
   };
 });
 
@@ -527,14 +674,14 @@ const archiveIntervention = async () => {
   archiving.value = true;
   try {
     await api.patch(`bons-travail/${route.params.id}/set-archive/`, { archive: true });
-    successMessage.value = 'Bon de travail archivé avec succès';
+    successMessage.value = 'Work order archived successfully';
     showArchiveDialog.value = false;
     setTimeout(() => {
       router.push({ name: 'InterventionList' });
     }, 1000);
   } catch (error) {
-    console.error("Erreur lors de l'archivage:", error);
-    errorMessage.value = "Erreur lors de l'archivage du bon de travail";
+    console.error('Error archiving work order:', error);
+    errorMessage.value = 'Error archiving work order';
     showArchiveDialog.value = false;
   } finally {
     archiving.value = false;
@@ -547,7 +694,7 @@ const fetchData = async () => {
   try {
     intervention.value = await api.get(`bons-travail/${route.params.id}`);
   } catch (error) {
-    errorMessage.value = "Erreur lors du chargement des données";
+    errorMessage.value = "Error loading data";
     setTimeout(() => (errorMessage.value = ""), MESSAGE_TIMEOUT_MS);
   } finally {
     loading.value = false;
@@ -630,12 +777,12 @@ const closeBonTravail = async () => {
       statut: "CLOTURE",
       user: currentUser.value?.id,
     });
-    successMessage.value = "Bon de travail clôturé";
+    successMessage.value = "Work order closed";
     setTimeout(() => (successMessage.value = ""), MESSAGE_TIMEOUT_MS);
     showClose.value = false;
     await fetchData();
   } catch (error) {
-    errorMessage.value = "Erreur lors de la clôture du bon de travail";
+    errorMessage.value = "Error closing work order";
     setTimeout(() => (errorMessage.value = ""), MESSAGE_TIMEOUT_MS);
   } finally {
     actionLoading.value = false;
@@ -651,12 +798,12 @@ const refuseCloseBonTravail = async () => {
       commentaire_refus_cloture: refuseCloseFormData.value.commentaire_refus_cloture,
       user: currentUser.value?.id,
     });
-    successMessage.value = "Clôture refusée";
+    successMessage.value = "Closure rejected";
     setTimeout(() => (successMessage.value = ""), MESSAGE_TIMEOUT_MS);
     showRefuseClose.value = false;
     await fetchData();
   } catch (error) {
-    errorMessage.value = "Erreur lors du refus de clôture";
+    errorMessage.value = "Error rejecting closure";
     setTimeout(() => (errorMessage.value = ""), MESSAGE_TIMEOUT_MS);
   } finally {
     actionLoading.value = false;
@@ -671,12 +818,12 @@ const startIntervention = async () => {
       statut: "EN_COURS",
       user: currentUser.value?.id,
     });
-    successMessage.value = "Intervention démarrée";
+    successMessage.value = "Intervention started";
     setTimeout(() => (successMessage.value = ""), MESSAGE_TIMEOUT_MS);
     showStart.value = false;
     await fetchData();
   } catch (error) {
-    errorMessage.value = "Erreur lors du démarrage de l'intervention";
+    errorMessage.value = "Error starting intervention";
     setTimeout(() => (errorMessage.value = ""), MESSAGE_TIMEOUT_MS);
   } finally {
     actionLoading.value = false;
@@ -691,12 +838,12 @@ const finishIntervention = async () => {
       statut: "TERMINE",
       user: currentUser.value?.id,
     });
-    successMessage.value = "Intervention terminée";
+    successMessage.value = "Intervention finished";
     setTimeout(() => (successMessage.value = ""), MESSAGE_TIMEOUT_MS);
     showFinish.value = false;
     await fetchData();
   } catch (error) {
-    errorMessage.value = "Erreur lors de la fin de l'intervention";
+    errorMessage.value = "Error finishing intervention";
     setTimeout(() => (errorMessage.value = ""), MESSAGE_TIMEOUT_MS);
   } finally {
     actionLoading.value = false;
@@ -704,23 +851,23 @@ const finishIntervention = async () => {
 };
 
 const handleDownloadError = (message) => {
-  errorMessage.value = message || 'Erreur lors du téléchargement du fichier';
+  errorMessage.value = message || 'Error downloading file';
   setTimeout(() => (errorMessage.value = ''), MESSAGE_TIMEOUT_MS);
 };
 
 const handleDownloadSuccess = () => {
-  successMessage.value = 'Document téléchargé';
+  successMessage.value = 'Document downloaded';
   setTimeout(() => (successMessage.value = ''), MESSAGE_TIMEOUT_MS);
 };
 
 const handleDeleteSuccess = async () => {
-  successMessage.value = 'Document supprimé';
+  successMessage.value = 'Document deleted';
   setTimeout(() => (successMessage.value = ''), MESSAGE_TIMEOUT_MS);
   await fetchData();
 };
 
 const handleDeleteError = (message) => {
-  errorMessage.value = message || 'Erreur lors de la suppression du document';
+  errorMessage.value = message || 'Error deleting document';
   setTimeout(() => (errorMessage.value = ''), MESSAGE_TIMEOUT_MS);
 };
 
@@ -728,124 +875,124 @@ onMounted(fetchData);
 </script>
 
 <style scoped>
-.floating-buttons {
-  position: fixed !important;
-  bottom: 24px;
-  right: 24px;
-  z-index: 100;
+.sh-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--sh-border);
+  background: var(--sh-surface-subtle);
+}
+
+.sh-section-caption,
+.sh-muted {
+  font-size: 0.78rem;
+  color: var(--sh-text-muted);
+}
+
+.sh-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px 24px;
+}
+
+.sh-meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sh-text-muted);
+  margin-bottom: 6px;
+}
+
+.sh-meta-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--sh-text);
+  line-height: 1.5;
+}
+
+.sh-prose {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--sh-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+
+.sh-timeline {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-</style>
-
-<style scoped>
-.doc-truncate {
-  display: block;
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  gap: 0;
 }
 
-.doc-actions {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  white-space: nowrap;
+.sh-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 20px;
 }
 
-.detail-column {
-  min-width: 0;
+.sh-timeline-item:last-child {
+  padding-bottom: 0;
 }
 
-.detail-field {
-  margin-bottom: 16px;
-  min-width: 0;
+.sh-timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: var(--sh-border);
 }
 
-.detail-title {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
+.sh-timeline-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 5px;
+  background: var(--sh-text-subtle);
+  box-shadow: 0 0 0 3px var(--sh-surface);
 }
 
-.detail-label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--text-color);
-  opacity: 0.7;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.sh-timeline-dot--success { background: var(--sh-success); }
+.sh-timeline-dot--warning { background: var(--sh-warning); }
+.sh-timeline-dot--danger  { background: var(--sh-danger); }
+.sh-timeline-dot--info    { background: var(--sh-cyan); }
+
+.sh-tech-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--sh-surface-subtle);
+  border: 1px solid var(--sh-border);
+  color: var(--sh-text);
 }
 
-.detail-value {
-  font-size: 1rem;
-  color: var(--text-color);
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
+.sh-dialog-head {
+  padding: 20px 24px 16px;
 }
 
-.cursor-pointer {
-  cursor: pointer;
+.sh-dialog-subtitle {
+  font-size: 0.85rem;
+  color: var(--sh-text-muted);
+  margin: 6px 0 0;
 }
 
-.intervention-dialog-card {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
-  box-shadow: 0 22px 50px rgba(10, 15, 30, 0.18);
-}
-
-.refuse-close-dialog__body {
-  background: transparent;
-}
-
-.refuse-close-dialog__body :deep(.dialog-form-shell) {
-  padding: 0;
-}
-
-.refuse-close-dialog__body :deep(.dialog-form-card) {
-  background: rgba(var(--v-theme-on-surface), 0.02);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.refuse-close-dialog__body :deep(.dialog-form-title) {
-  color: rgba(var(--v-theme-on-surface), 0.96);
-  font-weight: 600;
-  padding: 24px 24px 10px;
-}
-
-.refuse-close-dialog__body :deep(.dialog-form-content) {
-  color: rgba(var(--v-theme-on-surface), 0.82);
-  padding-top: 12px;
+.sh-empty--compact {
+  padding: 20px 12px;
+  gap: 4px;
 }
 
 .text-pre {
   white-space: pre-wrap !important;
   overflow-wrap: anywhere !important;
   word-break: break-word !important;
-  display: block;
-  width: 100%;
-}
-
-.floating-create-button {
-  position: fixed !important;
-  bottom: 24px;
-  right: 24px;
-  z-index: 100;
 }
 </style>

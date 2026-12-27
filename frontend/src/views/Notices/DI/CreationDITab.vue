@@ -1,40 +1,40 @@
 <template>
   <v-container class="doc-page">
-    <h4>Créer une DI</h4>
+    <h4>Creating a DI</h4>
 
     <div class="text-body-2 mb-4" v-if="role === 'Opérateur prod'">
-      Si vous souhaitez signaler une nouvelle défaillance sur un équipement,
-      vous pouvez le faire directement depuis le tableau de bord.
-      En effet, vous disposez d'un bouton <strong>"Créer une DI"</strong>
-      qui permet le signalement de la défaillance.
+      If you want to report a new failure on a piece of equipment,
+      you can do so directly from the dashboard.
+      It provides a <strong>"Create a DI"</strong> button
+      for reporting the failure.
     </div>
     <div class="text-body-2 mb-4" v-else>
-      Si vous souhaitez signaler une nouvelle défaillance, vous pouvez le faire depuis la page des demandes d'interventions.
-      Pour cela, rendez-vous sur la page des demandes d'interventions et cliquez sur le bouton "+" en bas à droite.
+      If you want to report a new failure, you can do so from the Intervention Requests page.
+      To do this, go to the Intervention Requests page and click the "+" button in the bottom right corner.
     </div>
 
-    <ZoomImage v-if="listeCreerDiImg" :src="listeCreerDiImg" alt="Bouton créer DI" />
+    <ZoomImage v-if="listeCreerDiImg" :src="listeCreerDiImg" alt="Create DI Button" />
 
     <div class="text-body-2 mb-4">
-      En cliquant dessus, vous serez redirigé vers un formulaire à remplir
-      afin que vous puissiez fournir toutes les informations en votre
-      possession au Responsable de la maintenance.
+      Clicking it takes you to a form to fill out
+      so you can provide all the information at your
+      disposal to the Maintenance Manager.
     </div>
 
-    <ZoomImage v-if="creerDiImg" :src="creerDiImg" alt="Formulaire DI" />
+    <ZoomImage v-if="creerDiImg" :src="creerDiImg" alt="DI Form" />
 
     <div class="text-body-2 mb-4">
-      Les différents champs du formulaire ont la signification suivante :<br />
-      <strong>Nom</strong> : description synthétique de la panne ou du problème constaté.<br />
-      <strong>Équipement</strong> : équipement concerné par la défaillance.<br />
-      <strong>Statut supposé</strong> : nouvel état proposé pour l'équipement à la suite du signalement.<br />
-      <strong>Commentaires</strong> : espace permettant d'apporter des précisions sur l'incident, par exemple les circonstances ou les éléments observés.<br />
-      <strong>Documents</strong> : possibilité d'ajouter des fichiers (par exemple des photos). Veillez à sélectionner le type de document approprié et à lui attribuer un nom explicite.
+      The various form fields have the following meanings:<br />
+      <strong>Name</strong>: a concise description of the failure or problem observed.<br />
+      <strong>Equipment</strong>: the equipment affected by the failure.<br />
+      <strong>Assumed Status</strong>: the proposed new status for the equipment following the report.<br />
+      <strong>Comments</strong>: space to provide further details about the incident, such as the circumstances or observations.<br />
+      <strong>Documents</strong>: the option to attach files (for example, photos). Make sure to select the appropriate document type and give it a clear name.
     </div>
 
     <div class="text-body-2 mb-4">
-      Pour lui donner ces informations, il vous suffit de remplir les champs
-      demandés, puis de cliquer sur <strong>"Valider"</strong>.
+      To submit this information, simply fill in the required
+      fields and then click <strong>"Submit"</strong>.
     </div>
 
   </v-container>

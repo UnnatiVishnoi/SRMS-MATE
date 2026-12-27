@@ -227,9 +227,9 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         type_id = request.data.get('typeDocument_id')
 
         if not uploaded_file:
-            return Response({'error': 'Fichier requis'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'File required'}, status=status.HTTP_400_BAD_REQUEST)
         if not type_id:
-            return Response({'error': 'Type de document requis'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Document type required'}, status=status.HTTP_400_BAD_REQUEST)
 
         document = Document.objects.create(
             nomDocument=nom or uploaded_file.name,
@@ -244,7 +244,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
     def create(self, request, *args, **kwargs):
         """Création d'un nouvel équipement"""
         data = dict(request.data)
-        print('Données de la requête de création d\'équipement:')
+        print('Equipment creation request data:')
         print(data)
         
         # Extraire les valeurs uniques des listes
@@ -290,7 +290,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         
         if not utilisateur:
             return Response(
-                {"error": "Utilisateur non authentifié ou introuvable"},
+                {"error": "User not authenticated or not found"},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
@@ -395,7 +395,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
                 uploaded_file = request.FILES.get(file_key)
                 if not uploaded_file:
                     return Response(
-                        {"error": f"Fichier manquant pour le document #{doc_index + 1} (clé attendue: {file_key})"},
+                        {"error": f"Missing file for document #{doc_index + 1} (expected key: {file_key})"},
                         status=status.HTTP_400_BAD_REQUEST,
                     )
 
@@ -411,7 +411,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
                     type_document_id = int(type_document_id)
                 except (TypeError, ValueError):
                     return Response(
-                        {"error": f"Type de document invalide pour le document '{nom_document}'"},
+                        {"error": f"Invalid document type for document '{nom_document}'"},
                         status=status.HTTP_400_BAD_REQUEST,
                     )
 
@@ -448,7 +448,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
 
         ecart = float(seuil_data.get("ecartInterventions", 0))
         if compteur.type == 'Calendaire':
-            print("Création d'un seuil calendaire")
+            print("Creating a calendar threshold")
             # Dates en jours
             derniere = self.formatFromDateToDays(
                 seuil_data.get("derniereIntervention")
@@ -478,10 +478,10 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
             date_value = datetime.datetime.strptime(date_str, '%Y-%m-%d')
             base_date = datetime.datetime(1, 1, 1)  # Date de référence
             delta = date_value - base_date
-            print(f"Conversion de la date {date_str} en jours: {delta.days}")
+            print(f"Converting date {date_str} to days: {delta.days}")
             return delta.days
         except Exception:
-            print(f"Erreur de conversion de la date {date_str}, retour 0")
+            print(f"Error converting date {date_str}, returning 0")
             return 0
     
     @transaction.atomic
@@ -505,7 +505,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         changes_data = data.get("changes")
         if not changes_data:
             return Response(
-                {"error": "Aucune donnée de changement fournie"},
+                {"error": "No change data provided"},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -513,13 +513,13 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
             changes = json.loads(changes_data)
         except json.JSONDecodeError:
             return Response(
-                {"error": "Format JSON invalide pour les changements"},
+                {"error": "Invalid JSON format for changes"},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        print('Données de la requête:')
-        print(f"  Changements: {changes}")
-        print(f"  Fichiers: {list(request.FILES.keys())}")
+        print('Request data:')
+        print(f"  Changes: {changes}")
+        print(f"  Files: {list(request.FILES.keys())}")
 
         # -------------------------
         # Traitement des modifications
@@ -632,7 +632,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
 
     def _update_compteur_from_changes(self, compteur, modifications, request):
         """Met à jour un compteur existant"""
-        print(f"Mise à jour du compteur {compteur.id} avec modifications: {modifications}")
+        print(f"Updating counter {compteur.id} with changes: {modifications}")
         
         # Mapping des champs du frontend vers le modèle Compteur
         field_mapping = {
@@ -659,18 +659,18 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         # Gérer les modifications du seuil (Declencher)
         seuil_fields = ['derniereIntervention', 'intervalle', 'estGlissant']
         if any(f in modifications for f in seuil_fields):
-            print(f"  Modification du seuil détectée")
+            print(f"  Threshold change detected")
             self._update_declencher_from_changes(compteur, modifications, request)
         
         # Gérer le plan de maintenance si présent dans les modifications
         plan_keys = [k for k in modifications.keys() if k.startswith('planMaintenance') or k in ['habElec', 'permisFeu', 'description']]
         if plan_keys:
-            print(f"  Modification du plan de maintenance: {plan_keys}")
+            print(f"  Maintenance plan change: {plan_keys}")
             self._update_plan_maintenance_from_changes(compteur, modifications, request)
 
     def _update_declencher_from_changes(self, compteur, modifications, request):
         """Met à jour le seuil Declencher d'un compteur"""
-        print(f"Mise à jour du seuil pour le compteur {compteur.id}")
+        print(f"Updating threshold for counter {compteur.id}")
 
         def to_float(value, default=0.0):
             try:
@@ -688,7 +688,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         declencher = compteur.declenchements.first()
         
         if not declencher:
-            print("  Aucun seuil trouvé, création d'un nouveau")
+            print("  No threshold found, creating a new one")
             # Si pas de Declencher, en créer un
             declencher = Declencher.objects.create(
                 compteur=compteur,
@@ -720,23 +720,23 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         
         # Recalculer la prochaine maintenance
         declencher.prochaineMaintenance = to_float(declencher.derniereIntervention) + to_float(declencher.ecartInterventions)
-        print(f"  prochaineMaintenance calculée: {declencher.prochaineMaintenance}")
+        print(f"  prochaineMaintenance calculated: {declencher.prochaineMaintenance}")
         
         declencher.save()
 
     def _update_plan_maintenance_from_changes(self, compteur, modifications, request):
         """Met à jour le plan de maintenance d'un compteur"""
-        print(f"Traitement du plan de maintenance pour compteur {compteur.id}")
+        print(f"Processing maintenance plan for counter {compteur.id}")
         
         # Récupérer le Declencher pour trouver le PlanMaintenance associé
         declencher = compteur.declenchements.first()
         
         if not declencher or not declencher.planMaintenance:
-            print("  Aucun plan de maintenance trouvé, création d'un nouveau")
+            print("  No maintenance plan found, creating a new one")
             # Créer un nouveau plan de maintenance
             plan = PlanMaintenance.objects.create(
                 equipement=compteur.equipement,
-                nom="Nouveau plan",
+                nom="New plan",
                 type_plan_maintenance_id=1  # Type par défaut, à ajuster selon vos besoins
             )
             
@@ -760,35 +760,35 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         if 'planMaintenance.nom' in modifications:
             new_name = modifications['planMaintenance.nom'].get('nouvelle')
             if new_name and plan.nom != new_name:
-                print(f"  Nom du plan: {plan.nom} -> {new_name}")
+                print(f"  Plan name: {plan.nom} -> {new_name}")
                 plan.nom = new_name
         
         # Mise à jour du type
         if 'planMaintenance.type' in modifications:
             new_type = modifications['planMaintenance.type'].get('nouvelle')
             if new_type and plan.type_plan_maintenance_id != new_type:
-                print(f"  Type du plan: {plan.type_plan_maintenance_id} -> {new_type}")
+                print(f"  Plan type: {plan.type_plan_maintenance_id} -> {new_type}")
                 plan.type_plan_maintenance_id = new_type
         
         # Mise à jour du commentaire (description)
         if 'description' in modifications:
             new_desc = modifications['description'].get('nouvelle')
             if new_desc is not None:
-                print(f"  Commentaire: {plan.commentaire} -> {new_desc}")
+                print(f"  Comment: {plan.commentaire} -> {new_desc}")
                 plan.commentaire = new_desc
         
         # Mise à jour de l'habilitation électrique
         if 'habElec' in modifications:
             new_val = modifications['habElec'].get('nouvelle')
             if new_val is not None:
-                print(f"  Habilitation électrique: {plan.necessiteHabilitationElectrique} -> {new_val}")
+                print(f"  Electrical certification: {plan.necessiteHabilitationElectrique} -> {new_val}")
                 plan.necessiteHabilitationElectrique = bool(new_val)
         
         # Mise à jour du permis feu
         if 'permisFeu' in modifications:
             new_val = modifications['permisFeu'].get('nouvelle')
             if new_val is not None:
-                print(f"  Permis feu: {plan.necessitePermisFeu} -> {new_val}")
+                print(f"  Fire permit: {plan.necessitePermisFeu} -> {new_val}")
                 plan.necessitePermisFeu = bool(new_val)
         
         # Mise à jour des consommables
@@ -798,7 +798,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
             ajoutes = consommables_data.get('ajoutes', [])
             retires = consommables_data.get('retires', [])
             
-            print(f"  Consommables: {len(nouveaux_consommables)} total, {len(ajoutes)} ajoutés, {len(retires)} retirés")
+            print(f"  Consumables: {len(nouveaux_consommables)} total, {len(ajoutes)} added, {len(retires)} removed")
             
             # Supprimer les consommables retirés
             if retires:
@@ -828,7 +828,7 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
             nouveaux_documents = documents_data.get('nouvelle', [])
             anciens_documents = documents_data.get('ancienne', [])
             
-            print(f"  Documents: {len(nouveaux_documents)} nouveau(x), {len(anciens_documents)} ancien(s)")
+            print(f"  Documents: {len(nouveaux_documents)} new, {len(anciens_documents)} old")
             
             # Créer un mapping pour trouver les fichiers
             file_mapping = {}
@@ -868,12 +868,12 @@ class EquipementViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
                         plan_maintenance=plan,
                         document=document
                     )
-                    print(f"  Document ajouté: {document.nomDocument}")
+                    print(f"  Document added: {document.nomDocument}")
                 
                 elif 'titre' in doc_data and 'type' in doc_data:
                     # Document sans fichier (métadonnées seulement)
                     # C'est peut-être un document qui existait déjà
-                    print(f"Document métadonnées seulement: {doc_data.get('titre')}")
+                    print(f"Metadata-only document: {doc_data.get('titre')}")
         
         plan.save()
 
@@ -900,7 +900,7 @@ class ModeleEquipementViewSet(GimaoModelViewSet):
     def create(self, request, *args, **kwargs):
         """Création d'un nouveau modèle d'équipement"""
         data = request.data
-        print(f"Data reçue pour création modèle : {data}")
+        print(f"Data received for model creation: {data}")
         
         # Extraire le nom et le fabricant_id
         nom = data.get('nom')
@@ -908,13 +908,13 @@ class ModeleEquipementViewSet(GimaoModelViewSet):
         
         if not nom:
             return Response(
-                {"error": "Le nom du modèle est requis"}, 
+                {"error": "Model name is required"}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
         
         if not fabricant_id:
             return Response(
-                {"error": "Le fabricant est requis"}, 
+                {"error": "Manufacturer is required"}, 
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -932,7 +932,7 @@ class ModeleEquipementViewSet(GimaoModelViewSet):
                 status=status.HTTP_201_CREATED
             )
         except Exception as e:
-            print(f"Erreur lors de la création du modèle : {str(e)}")
+            print(f"Error creating model: {str(e)}")
             return Response(
                 {"error": str(e)}, 
                 status=status.HTTP_400_BAD_REQUEST
@@ -943,10 +943,10 @@ class ModeleEquipementViewSet(GimaoModelViewSet):
         """Mise à jour d'un modèle d'équipement - gère aussi les consommables associés"""
         modele = self.get_object()
         data = request.data
-        print(f"Data reçue : {data}")
+        print(f"Data received: {data}")
         
         changes = data
-        print(f"Changes : {changes}")
+        print(f"Changes: {changes}")
         
         
         # Mise à jour des champs du modèle
@@ -1004,13 +1004,13 @@ class CompteurViewSet(GimaoModelViewSet):
             # Parser les données JSON du compteur
             compteur_data = json.loads(request.data.get('compteur', '{}'))
 
-            print(f"Données reçues pour création compteur : {compteur_data}")
+            print(f"Data received for counter creation: {compteur_data}")
             
             # Vérifier que l'équipement est fourni
             equipement_id = compteur_data.get('equipement')
             if not equipement_id:
                 return Response(
-                    {"error": "L'ID de l'équipement est requis"},
+                    {"error": "Equipment ID is required"},
                     status=status.HTTP_400_BAD_REQUEST
                 )
             
@@ -1019,7 +1019,7 @@ class CompteurViewSet(GimaoModelViewSet):
                 equipement = Equipement.objects.get(id=equipement_id)
             except Equipement.DoesNotExist:
                 return Response(
-                    {"error": "Équipement introuvable"},
+                    {"error": "Equipment not found"},
                     status=status.HTTP_404_NOT_FOUND
                 )
             
@@ -1052,7 +1052,7 @@ class CompteurViewSet(GimaoModelViewSet):
             
         except json.JSONDecodeError:
             return Response(
-                {"error": "Format JSON invalide"},
+                {"error": "Invalid JSON format"},
                 status=status.HTTP_400_BAD_REQUEST
             )
         except Exception as e:
@@ -1066,10 +1066,10 @@ class CompteurViewSet(GimaoModelViewSet):
             date_value = datetime.datetime.strptime(date_str, '%Y-%m-%d')
             base_date = datetime.datetime(1, 1, 1)  # Date de référence
             delta = date_value - base_date
-            print(f"Conversion de la date {date_str} en jours: {delta.days}")
+            print(f"Converting date {date_str} to days: {delta.days}")
             return delta.days
         except Exception:
-            print(f"Erreur de conversion de la date {date_str}, retour 0")
+            print(f"Error converting date {date_str}, returning 0")
             return 0
 
     @transaction.atomic
@@ -1077,11 +1077,11 @@ class CompteurViewSet(GimaoModelViewSet):
         """ Mise à jour d'un compteur """      
         changes = request.data
         compteur = self.get_object()
-        print(f"Data reçue pour mise à jour du compteur {compteur.id} : {changes}")    
+        print(f"Data received for updating counter {compteur.id}: {changes}")    
 
         if len(changes.keys()) == 0:
             return Response(
-                {"message": "Aucune modification détectée."},
+                {"message": "No changes detected."},
                 status=status.HTTP_200_OK
             )
 
@@ -1155,7 +1155,7 @@ class DeclenchementViewSet(GimaoModelViewSet):
         # Récupération et normalisation des données
         data = dict(request.data)
 
-        print(f"Données reçues pour création déclenchement : {data}")
+        print(f"Data received for threshold creation: {data}")
 
         # Extraire les valeurs uniques des listes (compatibilité FormData)
         for key, value in list(data.items()):
@@ -1186,19 +1186,19 @@ class DeclenchementViewSet(GimaoModelViewSet):
             try:
                 compteur = Compteur.objects.get(id=compteur_id)
             except Compteur.DoesNotExist:
-                return Response({'error': 'Compteur introuvable'}, status=status.HTTP_404_NOT_FOUND)
+                return Response({'error': 'Counter not found'}, status=status.HTTP_404_NOT_FOUND)
         else:
             if not equipment_id:
-                return Response({'error': 'Il faut fournir "compteur" ou "equipmentId"'}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'error': 'Either "compteur" or "equipmentId" must be provided'}, status=status.HTTP_400_BAD_REQUEST)
             try:
                 equipment = Equipement.objects.get(id=equipment_id)
             except Equipement.DoesNotExist:
-                return Response({'error': 'Équipement introuvable'}, status=status.HTTP_404_NOT_FOUND)
+                return Response({'error': 'Equipment not found'}, status=status.HTTP_404_NOT_FOUND)
 
             # Créer un compteur par défaut lié à l'équipement
             compteur = Compteur.objects.create(
                 equipement=equipment,
-                nomCompteur=plan_data.get('nom', f"Compteur pour {equipment.id}"),
+                nomCompteur=plan_data.get('nom', f"Counter for {equipment.id}"),
                 valeurCourante=0,
                 unite=plan_data.get('unite', 'heures'),
                 estPrincipal=False,
@@ -1211,7 +1211,7 @@ class DeclenchementViewSet(GimaoModelViewSet):
             try:
                 plan = PlanMaintenance.objects.get(id=pm_id)
             except PlanMaintenance.DoesNotExist:
-                return Response({'error': 'Plan de maintenance introuvable'}, status=status.HTTP_404_NOT_FOUND)
+                return Response({'error': 'Maintenance plan not found'}, status=status.HTTP_404_NOT_FOUND)
         
         else :
             # Créer le plan de maintenance
@@ -1310,10 +1310,10 @@ class DeclenchementViewSet(GimaoModelViewSet):
             date_value = datetime.datetime.strptime(date_str, '%Y-%m-%d')
             base_date = datetime.datetime(1, 1, 1)  # Date de référence
             delta = date_value - base_date
-            print(f"Conversion de la date {date_str} en jours: {delta.days}")
+            print(f"Converting date {date_str} to days: {delta.days}")
             return delta.days
         except Exception:
-            print(f"Erreur de conversion de la date {date_str}, retour 0")
+            print(f"Error converting date {date_str}, returning 0")
             return 0
         
         
@@ -1433,7 +1433,7 @@ class DeclenchementViewSet(GimaoModelViewSet):
                                 document = Document.objects.get(id=existing_document_id)
                             except Document.DoesNotExist:
                                 return Response(
-                                    {"error": f"Document introuvable (id={existing_document_id})"},
+                                    {"error": f"Document not found (id={existing_document_id})"},
                                     status=status.HTTP_400_BAD_REQUEST,
                                 )
 
@@ -1441,7 +1441,7 @@ class DeclenchementViewSet(GimaoModelViewSet):
                                 if type_document_id in (None, ""):
                                     return Response(
                                         {
-                                            "error": f"Type manquant pour le document #{index + 1}"
+                                            "error": f"Missing type for document #{index + 1}"
                                         },
                                         status=status.HTTP_400_BAD_REQUEST,
                                     )
@@ -1473,7 +1473,7 @@ class DeclenchementViewSet(GimaoModelViewSet):
 
                         if type_document_id in (None, ""):
                             return Response(
-                                {"error": f"Type manquant pour le document #{index + 1}"},
+                                {"error": f"Missing type for document #{index + 1}"},
                                 status=status.HTTP_400_BAD_REQUEST,
                             )
 
@@ -1532,6 +1532,6 @@ class DeclenchementViewSet(GimaoModelViewSet):
             Log.objects.bulk_create(logs)
 
         return Response(
-            {"detail": "Modifications appliquées avec succès"},
+            {"detail": "Changes applied successfully"},
             status=status.HTTP_200_OK
         )

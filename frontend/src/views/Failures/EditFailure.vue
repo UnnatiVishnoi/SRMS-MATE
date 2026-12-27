@@ -1,30 +1,32 @@
 <template>
-  <v-app>
-    <v-main>
-      <v-container>
-        <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-          <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-          Chargement des données...
-        </v-alert>
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <h1 class="sh-title">Edit Intervention Request #{{ failureId }}</h1>
+        <p class="sh-subtitle">Update the assumed equipment status, comments and supporting documents.</p>
+      </div>
+      <v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="handleClose">Back</v-btn>
+    </div>
 
-        <v-alert v-if="errorLoading" type="error" variant="tonal" class="mb-4">
-          {{ errorLoading }}
-        </v-alert>
+    <v-alert v-if="errorLoading" type="error" variant="tonal" density="compact" class="mb-4">
+      {{ errorLoading }}
+    </v-alert>
 
-        <FailureForm
-          v-if="!loading && failureData"
-          :title="`Modifier la demande d'intervention #${failureId}`"
-          submit-button-text="Enregistrer les modifications"
-          :is-edit="true"
-          :initial-data="failureData"
-          :equipments="equipments"
-          :types-documents="typesDocuments"
-          @updated="handleUpdated"
-          @close="handleClose"
-        />
-      </v-container>
-    </v-main>
-  </v-app>
+    <div v-if="loading" class="sh-skeleton" style="height: 260px" aria-label="Loading request data" />
+
+    <FailureForm
+      v-else-if="failureData"
+      title=""
+      submit-button-text="Save Changes"
+      :is-edit="true"
+      :initial-data="failureData"
+      :equipments="equipments"
+      :types-documents="typesDocuments"
+      @updated="handleUpdated"
+      @close="handleClose"
+    />
+  </v-container>
 </template>
 
 <script setup>
@@ -50,7 +52,7 @@ const fetchEquipments = async () => {
   try {
     equipments.value = await fetchAllPages(api, 'equipements/')
   } catch (error) {
-    console.error('Erreur lors de la récupération des équipements:', error)
+    console.error('Error retrieving equipment:', error)
   }
 }
 
@@ -58,7 +60,7 @@ const fetchTypesDocuments = async () => {
   try {
     typesDocuments.value = await api.get('types-documents/')
   } catch (error) {
-    console.error('Erreur lors de la récupération des types de documents:', error)
+    console.error('Error retrieving document types:', error)
   }
 }
 
@@ -68,8 +70,7 @@ const fetchFailureData = async () => {
 
   try {
     const response = await api.get(`demandes-intervention/${failureId.value}/`)
-    
-    // Formatter les documents existants pour DocumentForm
+
     const documentsLines = Array.isArray(response?.documentsDI)
       ? response.documentsDI.map((d) => ({
           document_id: d?.id ?? null,
@@ -79,7 +80,7 @@ const fetchFailureData = async () => {
           existingFileName: d?.path ? d.path.split('/').pop() : null
         }))
       : []
-    
+
     failureData.value = {
       id: failureId.value,
       nom: response.nom || '',
@@ -89,8 +90,8 @@ const fetchFailureData = async () => {
       statut_suppose: response.statut_suppose || '',
     }
   } catch (error) {
-    console.error('Erreur lors de la récupération des données:', error)
-    errorLoading.value = 'Erreur lors du chargement des données de la demande'
+    console.error('Error retrieving data:', error)
+    errorLoading.value = 'Error loading request data'
   } finally {
     loading.value = false
   }

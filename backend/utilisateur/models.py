@@ -8,11 +8,11 @@ class Role(models.Model):
     """
     nomRole = models.CharField(
         max_length=50,
-        help_text="Nom du rôle (ex: Administrateur, Technicien, etc.)"
+        help_text="Role name (e.g., Administrator, Technician, etc.)"
     )
     estDefaut = models.BooleanField(
         default=False,
-        help_text="Rôle par défaut non supprimable"
+        help_text="Default role that cannot be deleted"
     )
     # rang = models.PositiveSmallIntegerField(
     #     help_text="Rang du rôle pour hiérarchiser les permissions (plus petit = plus élevé)"
@@ -21,7 +21,7 @@ class Role(models.Model):
         'Permission',
         through='RolePermission',
         related_name='roles',
-        help_text="Permissions associées à ce rôle"
+        help_text="Permissions associated with this role"
     )
 
     def __str__(self):
@@ -29,8 +29,8 @@ class Role(models.Model):
     
     class Meta:
         db_table = 'gimao_role'
-        verbose_name = 'Rôle'
-        verbose_name_plural = 'Rôles'
+        verbose_name = 'Role'
+        verbose_name_plural = 'Roles'
         indexes = [
             models.Index(fields=['nomRole'], name='role_nom_idx'),
         ]
@@ -44,51 +44,51 @@ class Utilisateur(models.Model):
     nomUtilisateur = models.CharField(
         max_length=50,
         unique=True,
-        help_text="Identifiant unique pour la connexion"
+        help_text="Unique identifier used for login"
     )
     motDePasse = models.CharField(
         max_length=128,
         null=True,
         blank=True,
-        help_text="Mot de passe hashé de l'utilisateur (null si pas encore défini)"
+        help_text="Hashed password of the user (null if not yet set)"
     )
     prenom = models.CharField(
         max_length=50,
-        help_text="Prénom de l'utilisateur"
+        help_text="First name of the user"
     )
     nomFamille = models.CharField(
         max_length=50,
-        help_text="Nom de famille de l'utilisateur"
+        help_text="Last name of the user"
     )
     email = models.EmailField(
         max_length=150,
         unique=True,
-        help_text="Adresse email de l'utilisateur"
+        help_text="Email address of the user"
     )
     photoProfil = models.FileField(
         upload_to='utilisateur_photos/',
         null=True,
         blank=True,
-        help_text="Photo de profil de l'utilisateur"
+        help_text="Profile photo of the user"
     )
     derniereConnexion = models.DateTimeField(
         null=True,
         blank=True,
-        help_text="Date et heure de la dernière connexion"
+        help_text="Date and time of the last login"
     )
     dateCreation = models.DateTimeField(
         auto_now_add=True,
-        help_text="Date de création du compte"
+        help_text="Date the account was created"
     )
     actif = models.BooleanField(
         default=True,
-        help_text="Indique si le compte est actif"
+        help_text="Indicates whether the account is active"
     )
     role = models.ForeignKey(
         Role,
         on_delete=models.PROTECT,
         related_name="utilisateurs",
-        help_text="Rôle attribué à l'utilisateur"
+        help_text="Role assigned to the user"
     )
 
     def save(self, *args, **kwargs):
@@ -146,8 +146,8 @@ class Utilisateur(models.Model):
     
     class Meta:
         db_table = 'gimao_utilisateur'
-        verbose_name = 'Utilisateur'
-        verbose_name_plural = 'Utilisateurs'
+        verbose_name = 'User'
+        verbose_name_plural = 'Users'
         ordering = ['nomFamille', 'prenom']
         indexes = [
             models.Index(fields=['nomFamille', 'prenom', 'id'], name='user_name_list_idx'),
@@ -161,21 +161,21 @@ class Log(models.Model):
     """
     type = models.CharField(
         max_length=50,
-        help_text="Type de log (ex: création, modification, suppression)"
+        help_text="Log type (e.g., création, modification, suppression)"
     )
     nomTable = models.CharField(
         max_length=50,
-        help_text="Nom de la table affectée par l'action"
+        help_text="Name of the table affected by the action"
     )
     idCible = models.JSONField(
-        help_text="Identifiant(s) de l'objet modifié"
+        help_text="Identifier(s) of the modified object"
     )
     champsModifies = models.JSONField(
-        help_text="Champs modifiés et leurs nouvelles valeurs"
+        help_text="Modified fields and their new values"
     )
     date = models.DateTimeField(
         auto_now_add=True,
-        help_text="Date et heure de l'action"
+        help_text="Date and time of the action"
     )
     utilisateur = models.ForeignKey(
         Utilisateur,
@@ -183,17 +183,17 @@ class Log(models.Model):
         null=True,
         blank=True,
         related_name="logs",
-        help_text="Utilisateur qui a effectué l'action"
+        help_text="User who performed the action"
     )
     group = models.UUIDField(
         null=True,
         blank=True,
         editable=False,
-        help_text="Identifiant unique du groupe de logs (lié à une requête)"
+        help_text="Unique identifier of the log group (linked to a request)"
     )
 
     def __str__(self):
-        return f"{self.id} - {self.nomTable} - action : {self.type} - {self.date}"
+        return f"{self.id} - {self.nomTable} - action: {self.type} - {self.date}"
     
     class Meta:
         db_table = 'gimao_log'
@@ -218,11 +218,11 @@ class Module(models.Model):
     code = models.CharField(
         max_length=20,
         unique=True,
-        help_text="Code court du module (ex: di, bt, eq)"
+        help_text="Short code of the module (e.g., di, bt, eq)"
     )
     nom = models.CharField(
         max_length=100,
-        help_text="Nom lisible du module (ex: Demandes d'intervention)"
+        help_text="Readable name of the module (e.g., Intervention Requests)"
     )
 
     def __str__(self):
@@ -242,27 +242,27 @@ class Permission(models.Model):
     TYPE_AFFICHAGE = 'affichage'
     TYPE_ACTION = 'action'
     TYPE_CHOICES = [
-        (TYPE_AFFICHAGE, 'Affichage'),
+        (TYPE_AFFICHAGE, 'Display'),
         (TYPE_ACTION, 'Action'),
     ]
 
     nomPermission = models.CharField(
         max_length=100,
-        help_text="Nom de la permission (ex: ajouter_utilisateur, supprimer_equipement)",
+        help_text="Permission name (e.g., ajouter_utilisateur, supprimer_equipement)",
         unique=True
     )
 
     description = models.TextField(
         null=True,
         blank=True,
-        help_text="Description détaillée de la permission"
+        help_text="Detailed description of the permission"
     )
 
     type = models.CharField(
         max_length=10,
         choices=TYPE_CHOICES,
         default=TYPE_ACTION,
-        help_text="Type de permission : affichage (lecture) ou action (écriture)"
+        help_text="Permission type: display (read) or action (write)"
     )
 
     parent = models.ForeignKey(
@@ -271,7 +271,7 @@ class Permission(models.Model):
         null=True,
         blank=True,
         related_name='enfants',
-        help_text="Permission prérequise : cocher cette permission coche aussi son parent"
+        help_text="Prerequisite permission: checking this permission also checks its parent"
     )
 
     module = models.ForeignKey(
@@ -280,101 +280,101 @@ class Permission(models.Model):
         related_name='permissions',
         null=True,
         blank=True,
-        help_text="Module auquel appartient cette permission"
+        help_text="Module to which this permission belongs"
     )
 
     def __str__(self):
         FULL_LABELS = {
-            'di:viewList': 'Voir la liste des DI',
-            'di:viewDetail': "Voir le détail d'une DI",
-            'di:create': 'Créer une DI',
-            'di:editCreated': 'Modifier ses propres DI',
-            'di:editAll': 'Modifier toutes les DI',
-            'di:delete': 'Supprimer une DI',
-            'di:accept': 'Accepter une DI',
-            'di:refuse': 'Refuser une DI',
-            'di:transform': 'Transformer une DI en BT',
-            'bt:viewList': 'Voir la liste des BT',
-            'bt:viewDetail': "Voir le détail d'un BT",
-            'bt:create': 'Créer un BT',
-            'bt:editAll': 'Modifier tous les BT',
-            'bt:editAssigned': 'Modifier ses BT assignés',
-            'bt:delete': 'Supprimer un BT',
-            'bt:start': 'Démarrer un BT',
-            'bt:end': "Clôturer un BT",
-            'bt:refuse': 'Refuser un BT',
-            'bt:refuseClosure': "Refuser la clôture d'un BT",
-            'bt:acceptClosure': "Accepter la clôture d'un BT",
-            'bt:acceptConsumableRequest': 'Valider une demande de consommable',
-            'eq:viewList': 'Voir la liste des équipements',
-            'eq:viewDetail': "Voir le détail d'un équipement",
-            'eq:create': 'Créer un équipement',
-            'eq:edit': 'Modifier un équipement',
-            'eq:delete': 'Supprimer un équipement',
-            'cp:viewList': 'Voir la liste des compteurs',
-            'cp:viewDetail': "Voir le détail d'un compteur",
-            'cp:create': 'Créer un compteur',
-            'cp:edit': 'Modifier un compteur',
-            'cp:delete': 'Supprimer un compteur',
-            'mp:viewList': 'Voir la liste des maintenances préventives',
-            'mp:viewDetail': "Voir le détail d'une maintenance préventive",
-            'mp:create': 'Créer une maintenance préventive',
-            'mp:edit': 'Modifier une maintenance préventive',
-            'mp:delete': 'Supprimer une maintenance préventive',
-            'stock:view': 'Voir les stocks',
-            'cons:viewDetail': "Voir le détail d'un consommable",
-            'cons:create': 'Créer un consommable',
-            'cons:edit': 'Modifier un consommable',
-            'cons:delete': 'Supprimer un consommable',
-            'mag:viewList': 'Voir la liste des magasins',
-            'mag:viewDetail': "Voir le détail d'un magasin",
-            'mag:create': 'Créer un magasin',
-            'mag:edit': 'Modifier un magasin',
-            'mag:delete': 'Supprimer un magasin',
-            'user:viewList': 'Voir la liste des utilisateurs',
-            'user:viewDetail': "Voir le détail d'un utilisateur",
-            'user:create': 'Créer un utilisateur',
-            'user:edit': 'Modifier un utilisateur',
-            'user:disable': 'Désactiver un utilisateur',
-            'user:enable': 'Activer un utilisateur',
-            'user:delete': 'Supprimer un utilisateur',
-            'role:viewList': 'Voir la liste des rôles',
-            'role:viewDetail': "Voir le détail d'un rôle",
-            'role:create': 'Créer un rôle',
-            'role:edit': 'Modifier un rôle',
-            'role:delete': 'Supprimer un rôle',
-            'loc:viewList': 'Voir la liste des lieux',
-            'loc:viewDetail': "Voir le détail d'un lieu",
-            'loc:create': 'Créer un lieu',
-            'loc:edit': 'Modifier un lieu',
-            'loc:delete': 'Supprimer un lieu',
-            'sup:viewList': 'Voir la liste des fournisseurs',
-            'sup:viewDetail': "Voir le détail d'un fournisseur",
-            'sup:create': 'Créer un fournisseur',
-            'sup:edit': 'Modifier un fournisseur',
-            'sup:delete': 'Supprimer un fournisseur',
-            'man:viewList': 'Voir la liste des fabricants',
-            'man:viewDetail': "Voir le détail d'un fabricant",
-            'man:create': 'Créer un fabricant',
-            'man:edit': 'Modifier un fabricant',
-            'man:delete': 'Supprimer un fabricant',
-            'eqmod:viewList': "Voir la liste des modèles d'équipement",
-            'eqmod:viewDetail': "Voir le détail d'un modèle d'équipement",
-            'eqmod:create': "Créer un modèle d'équipement",
-            'eqmod:edit': "Modifier un modèle d'équipement",
-            'eqmod:delete': "Supprimer un modèle d'équipement",
-            'menu:view': 'Accéder au menu de navigation',
-            'menu:dataManagement': 'Accéder au menu Gestion des données',
-            'dash:display.bt': 'Afficher les BT sur le dashboard',
-            'dash:display.btAssigned': 'Afficher ses BT assignés sur le dashboard',
-            'dash:display.di': 'Afficher les DI sur le dashboard',
-            'dash:display.diCreated': 'Afficher ses DI créées sur le dashboard',
-            'dash:display.eq': 'Afficher les équipements sur le dashboard',
-            'dash:display.mag': 'Afficher les magasins sur le dashboard',
-            'dash:display.vertical': 'Afficher le dashboard en mode vertical',
-            'dash:stats.bt': 'Voir les statistiques de ses BT',
-            'dash:stats.di': 'Voir les statistiques de ses DI',
-            'dash:stats.full': 'Voir toutes les statistiques',
+            'di:viewList': 'View intervention requests',
+            'di:viewDetail': 'View intervention request details',
+            'di:create': 'Create an intervention request',
+            'di:editCreated': 'Edit own intervention requests',
+            'di:editAll': 'Edit all intervention requests',
+            'di:delete': 'Delete an intervention request',
+            'di:accept': 'Accept an intervention request',
+            'di:refuse': 'Reject an intervention request',
+            'di:transform': 'Convert an intervention request into a work order',
+            'bt:viewList': 'View work orders',
+            'bt:viewDetail': 'View work order details',
+            'bt:create': 'Create a work order',
+            'bt:editAll': 'Edit all work orders',
+            'bt:editAssigned': 'Edit assigned work orders',
+            'bt:delete': 'Delete a work order',
+            'bt:start': 'Start a work order',
+            'bt:end': 'Close a work order',
+            'bt:refuse': 'Reject a work order',
+            'bt:refuseClosure': 'Reject work order closure',
+            'bt:acceptClosure': 'Accept work order closure',
+            'bt:acceptConsumableRequest': 'Approve a consumable request',
+            'eq:viewList': 'View equipment',
+            'eq:viewDetail': 'View equipment details',
+            'eq:create': 'Create equipment',
+            'eq:edit': 'Edit equipment',
+            'eq:delete': 'Delete equipment',
+            'cp:viewList': 'View counters',
+            'cp:viewDetail': 'View counter details',
+            'cp:create': 'Create a counter',
+            'cp:edit': 'Edit a counter',
+            'cp:delete': 'Delete a counter',
+            'mp:viewList': 'View preventive maintenance',
+            'mp:viewDetail': 'View preventive maintenance details',
+            'mp:create': 'Create preventive maintenance',
+            'mp:edit': 'Edit preventive maintenance',
+            'mp:delete': 'Delete preventive maintenance',
+            'stock:view': 'View stock',
+            'cons:viewDetail': 'View consumable details',
+            'cons:create': 'Create a consumable',
+            'cons:edit': 'Edit a consumable',
+            'cons:delete': 'Delete a consumable',
+            'mag:viewList': 'View warehouses',
+            'mag:viewDetail': 'View warehouse details',
+            'mag:create': 'Create a warehouse',
+            'mag:edit': 'Edit a warehouse',
+            'mag:delete': 'Delete a warehouse',
+            'user:viewList': 'View users',
+            'user:viewDetail': 'View user details',
+            'user:create': 'Create a user',
+            'user:edit': 'Edit a user',
+            'user:disable': 'Disable a user',
+            'user:enable': 'Enable a user',
+            'user:delete': 'Delete a user',
+            'role:viewList': 'View roles',
+            'role:viewDetail': 'View role details',
+            'role:create': 'Create a role',
+            'role:edit': 'Edit a role',
+            'role:delete': 'Delete a role',
+            'loc:viewList': 'View locations',
+            'loc:viewDetail': 'View location details',
+            'loc:create': 'Create a location',
+            'loc:edit': 'Edit a location',
+            'loc:delete': 'Delete a location',
+            'sup:viewList': 'View suppliers',
+            'sup:viewDetail': 'View supplier details',
+            'sup:create': 'Create a supplier',
+            'sup:edit': 'Edit a supplier',
+            'sup:delete': 'Delete a supplier',
+            'man:viewList': 'View manufacturers',
+            'man:viewDetail': 'View manufacturer details',
+            'man:create': 'Create a manufacturer',
+            'man:edit': 'Edit a manufacturer',
+            'man:delete': 'Delete a manufacturer',
+            'eqmod:viewList': 'View equipment models',
+            'eqmod:viewDetail': 'View equipment model details',
+            'eqmod:create': 'Create an equipment model',
+            'eqmod:edit': 'Edit an equipment model',
+            'eqmod:delete': 'Delete an equipment model',
+            'menu:view': 'Access the navigation menu',
+            'menu:dataManagement': 'Access the Data Management menu',
+            'dash:display.bt': 'Display work orders on the dashboard',
+            'dash:display.btAssigned': 'Display assigned work orders on the dashboard',
+            'dash:display.di': 'Display intervention requests on the dashboard',
+            'dash:display.diCreated': 'Display own intervention requests on the dashboard',
+            'dash:display.eq': 'Display equipment on the dashboard',
+            'dash:display.mag': 'Display warehouses on the dashboard',
+            'dash:display.vertical': 'Display the dashboard in vertical mode',
+            'dash:stats.bt': 'View own work order statistics',
+            'dash:stats.di': 'View own intervention request statistics',
+            'dash:stats.full': 'View all statistics',
         }
         return f"{self.id} - {self.nomPermission} - {FULL_LABELS.get(self.nomPermission, self.nomPermission)}"
     
@@ -392,13 +392,13 @@ class RolePermission(models.Model):
         Role,
         on_delete=models.CASCADE,
         related_name="role_permissions",
-        help_text="Rôle auquel la permission est attribuée"
+        help_text="Role to which the permission is assigned"
     )
     permission = models.ForeignKey(
         Permission,
         on_delete=models.CASCADE,
         related_name="permission_roles",
-        help_text="Permission attribuée au rôle"
+        help_text="Permission assigned to the role"
     )
 
     def __str__(self):
@@ -406,8 +406,8 @@ class RolePermission(models.Model):
     
     class Meta:
         db_table = 'gimao_role_permission'
-        verbose_name = 'Rôle-Permission'
-        verbose_name_plural = 'Rôles-Permissions'
+        verbose_name = 'Role-Permission'
+        verbose_name_plural = 'Role-Permissions'
         unique_together = ('role', 'permission')
 
     
@@ -463,13 +463,13 @@ class UtilisateurPermission(models.Model):
         Utilisateur,
         on_delete=models.CASCADE,
         related_name="permissions_personnalisees",
-        help_text="Utilisateur concerné"
+        help_text="User concerned"
     )
     permission = models.ForeignKey(
         Permission,
         on_delete=models.CASCADE,
         related_name="utilisateur_permissions",
-        help_text="Permission accordée à l'utilisateur"
+        help_text="Permission granted to the user"
     )
 
     def __str__(self):
@@ -477,6 +477,6 @@ class UtilisateurPermission(models.Model):
 
     class Meta:
         db_table = 'gimao_utilisateur_permission'
-        verbose_name = 'Permission utilisateur'
-        verbose_name_plural = 'Permissions utilisateur'
+        verbose_name = 'User permission'
+        verbose_name_plural = 'User permissions'
         unique_together = ('utilisateur', 'permission')

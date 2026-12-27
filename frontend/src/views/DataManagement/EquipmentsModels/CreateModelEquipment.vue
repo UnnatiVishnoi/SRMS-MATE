@@ -1,21 +1,26 @@
 <template>
-  <v-container>
+  <div class="sh-page sh-form-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
     <v-alert v-if="loadingData" type="info" variant="tonal" class="mb-4">
       <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-      Chargement des données...
+      Loading data...
     </v-alert>
 
     <ModeleEquipementForm
       v-if="!loadingData"
-      title="Créer un modèle d'équipement"
-      submit-button-text="Créer le modèle"
+      title="Create Equipment Model"
+      submit-button-text="Create Model"
       :fabricants="fabricants"
       @created="handleCreated"
       @close="handleClose"
       @fabricant-created="handleFabricantCreated"
     />
-  </v-container>
+  </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 880px; }
+</style>
 
 <script setup>
 import { ref, onMounted } from 'vue'

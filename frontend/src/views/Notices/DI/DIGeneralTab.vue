@@ -4,11 +4,11 @@
       <!-- CONSULTER DI -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title v-if="role === 'Opérateur prod'">
-          Consulter vos demandes d'intervention
+          Viewing Your Intervention Requests
         </v-expansion-panel-title>
 
         <v-expansion-panel-title v-if="roleIsAbove('Technicien prod')">
-          Consulter les demandes d'intervention
+          Viewing Intervention Requests
         </v-expansion-panel-title>
 
         <v-expansion-panel-text>
@@ -19,7 +19,7 @@
       <!-- CRÉER DI -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title>
-          Créer une demande d'intervention
+          Creating an Intervention Request
         </v-expansion-panel-title>
 
         <v-expansion-panel-text>
@@ -30,7 +30,7 @@
       <!-- MODIFIER DI -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title>
-          Modifier une demande d'intervention
+          Editing an Intervention Request
         </v-expansion-panel-title>
 
         <v-expansion-panel-text>

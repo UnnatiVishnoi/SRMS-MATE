@@ -65,10 +65,10 @@ describe('useFormValidation.js', () => {
     })
     
     expect(isInvalid).toBe(false)
-    expect(errors.value.emailField[0]).toBe('Email invalide')
+    expect(errors.value.emailField[0]).toBe('Invalid email')
     expect(errors.value.amount.length).toBeGreaterThan(0) // positive error, min error... Note: validateField stops at first error usually
     expect(errors.value.code[0]).toBe('Seulement majuscules')
-    expect(errors.value.password[0]).toMatch(/Minimum 5 caract/i)
+    expect(errors.value.password[0]).toMatch(/Minimum 5 characters/i)
     expect(errors.value.customField[0]).toBe('Incorrect')
 
     const isValid = validateAll({

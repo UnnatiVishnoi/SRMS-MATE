@@ -2,14 +2,14 @@ from django.core.management.base import BaseCommand
 from tasks.create_initial_data import create_initial_data
 
 class Command(BaseCommand):
-    help = 'Lance la création des données initiales (roles, types fixes)'
+    help = 'Create initial data (roles, fixed types)'
 
     def handle(self, *args, **options):
-        self.stdout.write("Lancement de la création des données initiales...")
+        self.stdout.write("Creating initial data...")
         try:
             create_initial_data()
-            self.stdout.write(self.style.SUCCESS("Création des données initiales terminée avec succès."))
+            self.stdout.write(self.style.SUCCESS("Initial data created successfully."))
         except Exception as e:
-            self.stdout.write(self.style.ERROR(f"Erreur lors de la création des données initiales : {str(e)}"))
+            self.stdout.write(self.style.ERROR(f"Error creating initial data: {str(e)}"))
 
         self.stdout.write("------------------------------------------")

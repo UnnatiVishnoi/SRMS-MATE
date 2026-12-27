@@ -16,7 +16,7 @@
       <template v-if="!$slots['no-data']" #no-data>
         <v-list-item>
           <v-list-item-title>
-            Aucun élément trouvé
+            No items found
           </v-list-item-title>
         </v-list-item>
       </template>

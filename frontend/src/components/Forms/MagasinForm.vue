@@ -1,7 +1,8 @@
 <template>
     <BaseForm
         v-model="formData"
-        :title="isEditMode ? 'Modifier le magasin' : 'Ajouter un magasin'"
+        :title="isEditMode ? 'Edit warehouse' : 'Add warehouse'"
+        title-class="sh-section-title"
         :validation-schema="validationSchema"
         :loading="loading"
         :error-message="errorMessage"
@@ -10,103 +11,121 @@
         :custom-cancel-action="close"
         elevation="0"
     >
-        <v-row dense>
+        <div class="sh-form-section">
+            <div class="sh-section-title mb-3">Warehouse Details</div>
+            <v-row dense>
+                <!-- Name: select from locations or free entry -->
+                <v-col cols="12">
+                    <v-select
+                        v-model="nomSelection"
+                        :items="lieuOptions"
+                        item-title="label"
+                        item-value="value"
+                        label="Warehouse name"
+                        placeholder="Choose a location or enter a name"
+                        variant="outlined"
+                        density="comfortable"
+                        color="primary"
+                        :loading="lieuxLoading"
+                    />
+                </v-col>
 
-            <!-- Nom : sélection depuis les lieux ou saisie libre -->
-            <v-col cols="12">
-                <v-select
-                    v-model="nomSelection"
-                    :items="lieuOptions"
-                    item-title="label"
-                    item-value="value"
-                    label="Nom du magasin"
-                    placeholder="Choisir un lieu ou saisir un nom"
-                    variant="outlined"
-                    density="comfortable"
-                    :loading="lieuxLoading"
-                />
-            </v-col>
+                <!-- Free text field when "Other" is selected -->
+                <v-col cols="12" v-if="nomSelection === '__autre__'">
+                    <FormField
+                        v-model="formData.nom"
+                        field-name="nom"
+                        label="Custom name"
+                        placeholder="Enter the warehouse name"
+                    />
+                </v-col>
 
-            <!-- Champ libre si "Autre" est sélectionné -->
-            <v-col cols="12" v-if="nomSelection === '__autre__'">
-                <FormField
-                    v-model="formData.nom"
-                    field-name="nom"
-                    label="Nom personnalisé"
-                    placeholder="Saisir le nom du magasin"
-                />
-            </v-col>
+                <v-col cols="12">
+                    <FormCheckbox
+                        v-model="formData.estMobile"
+                        field-name="estMobile"
+                        label="Mobile warehouse"
+                    />
+                </v-col>
+            </v-row>
+        </div>
 
-            <v-col cols="12">
-                <FormCheckbox
-                    v-model="formData.estMobile"
-                    field-name="estMobile"
-                    label="Magasin mobile"
-                />
-            </v-col>
+        <div class="sh-form-section">
+            <div class="sh-section-title mb-3">Address <span class="sh-section-optional">(optional)</span></div>
+            <v-row dense>
+                <v-col cols="4">
+                    <FormField
+                        v-model="formData.adresse.numero"
+                        field-name="adresse.numero"
+                        label="No."
+                        placeholder="123"
+                    />
+                </v-col>
+                <v-col cols="8">
+                    <FormField
+                        v-model="formData.adresse.rue"
+                        field-name="adresse.rue"
+                        label="Street"
+                        placeholder="123 Main Street"
+                    />
+                </v-col>
 
-            <v-divider class="my-4"></v-divider>
+                <v-col cols="6">
+                    <FormField
+                        v-model="formData.adresse.ville"
+                        field-name="adresse.ville"
+                        label="City"
+                        placeholder="Paris"
+                    />
+                </v-col>
+                <v-col cols="6">
+                    <FormField
+                        v-model="formData.adresse.code_postal"
+                        field-name="adresse.code_postal"
+                        label="Postal code"
+                        placeholder="75000"
+                    />
+                </v-col>
 
-            <v-col cols="12">
-                <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Adresse (optionnelle)
-                </v-card-subtitle>
-            </v-col>
+                <v-col cols="12">
+                    <FormField
+                        v-model="formData.adresse.pays"
+                        field-name="adresse.pays"
+                        label="Country"
+                        placeholder="France"
+                    />
+                </v-col>
 
-            <v-col cols="4">
-                <FormField
-                    v-model="formData.adresse.numero"
-                    field-name="adresse.numero"
-                    label="N°"
-                    placeholder="123"
-                />
-            </v-col>
-            <v-col cols="8">
-                <FormField
-                    v-model="formData.adresse.rue"
-                    field-name="adresse.rue"
-                    label="Rue"
-                    placeholder="Rue de la République"
-                />
-            </v-col>
-
-            <v-col cols="6">
-                <FormField
-                    v-model="formData.adresse.ville"
-                    field-name="adresse.ville"
-                    label="Ville"
-                    placeholder="Paris"
-                />
-            </v-col>
-            <v-col cols="6">
-                <FormField
-                    v-model="formData.adresse.code_postal"
-                    field-name="adresse.code_postal"
-                    label="Code postal"
-                    placeholder="75000"
-                />
-            </v-col>
-
-            <v-col cols="12">
-                <FormField
-                    v-model="formData.adresse.pays"
-                    field-name="adresse.pays"
-                    label="Pays"
-                    placeholder="France"
-                />
-            </v-col>
-
-            <v-col cols="12">
-                <FormField
-                    v-model="formData.adresse.complement"
-                    field-name="adresse.complement"
-                    label="Complément"
-                    placeholder="Bâtiment A, Etage 3"
-                />
-            </v-col>
-        </v-row>
+                <v-col cols="12">
+                    <FormField
+                        v-model="formData.adresse.complement"
+                        field-name="adresse.complement"
+                        label="Additional info"
+                        placeholder="Building A, Floor 3"
+                    />
+                </v-col>
+            </v-row>
+        </div>
     </BaseForm>
 </template>
+
+<style scoped>
+.sh-form-section {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+.sh-section-optional { font-size: 0.75rem; font-weight: 500; color: var(--sh-text-subtle); }
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
@@ -132,7 +151,7 @@ const lieuxLoading = ref(false)
 
 const lieuOptions = computed(() => [
     ...lieux.value.map(l => ({ label: l.nomLieu, value: l.nomLieu })),
-    { label: 'Autre (saisir un nom)', value: '__autre__' }
+    { label: 'Other (enter a name)', value: '__autre__' }
 ])
 
 onMounted(async () => {
@@ -175,7 +194,7 @@ const validationSchema = {
     'adresse.numero': [{ name: 'minLength', params: [1] }],
     'adresse.rue': [{ name: 'minLength', params: [2] }],
     'adresse.ville': [{ name: 'minLength', params: [2] }],
-    'adresse.code_postal': [{ name: 'pattern', params: [/^[0-9]{4,6}$/], message: 'Le code postal doit contenir entre 4 et 6 chiffres' }],
+    'adresse.code_postal': [{ name: 'pattern', params: [/^[0-9]{4,6}$/], message: 'Postal code must be 4 to 6 digits' }],
     'adresse.pays': [{ name: 'minLength', params: [2] }]
 }
 
@@ -214,16 +233,16 @@ const save = async () => {
         let response
         if (isEditMode.value) {
             response = await api.patch(`magasins/${props.magasin.id}/`, formData.value)
-            successMessage.value = 'Magasin modifié avec succès'
+            successMessage.value = 'Warehouse updated successfully'
             emit('updated', response)
         } else {
             response = await api.post('magasins/', formData.value)
-            successMessage.value = 'Magasin créé avec succès'
+            successMessage.value = 'Warehouse created successfully'
             emit('created', { id: response.id, nom: response.nom, estMobile: response.estMobile })
         }
         setTimeout(() => emit('close'), 500)
     } catch (error) {
-        errorMessage.value = error.message || 'Une erreur est survenue'
+        errorMessage.value = error.message || 'An error occurred'
     } finally {
         loading.value = false
     }

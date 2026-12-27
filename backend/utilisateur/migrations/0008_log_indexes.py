@@ -25,6 +25,14 @@ def create_module_table_if_missing(apps, schema_editor):
                     nom  VARCHAR(100) NOT NULL
                 )
             """)
+        elif connection.vendor == 'postgresql':
+            cursor.execute("""
+                CREATE TABLE gimao_module (
+                    id   BIGSERIAL    NOT NULL PRIMARY KEY,
+                    code VARCHAR(20)  NOT NULL UNIQUE,
+                    nom  VARCHAR(100) NOT NULL
+                )
+            """)
         else:
             cursor.execute("""
                 CREATE TABLE gimao_module (
@@ -59,6 +67,13 @@ def add_module_fk_if_missing(apps, schema_editor):
             # la colonne suffit ici, la relation est déjà modélisée côté Django
             # (state_operations) et SQLite n'impose pas les FK par défaut.
             cursor.execute("ALTER TABLE gimao_permission ADD COLUMN module_id INTEGER NULL")
+        elif connection.vendor == 'postgresql':
+            cursor.execute("ALTER TABLE gimao_permission ADD COLUMN module_id BIGINT NULL")
+            cursor.execute("""
+                ALTER TABLE gimao_permission
+                ADD CONSTRAINT fk_permission_module
+                    FOREIGN KEY (module_id) REFERENCES gimao_module(id)
+            """)
         else:
             cursor.execute("""
                 ALTER TABLE gimao_permission
@@ -81,12 +96,44 @@ def remove_module_fk(apps, schema_editor):
     with connection.cursor() as cursor:
         if connection.vendor == 'sqlite':
             cursor.execute("ALTER TABLE gimao_permission DROP COLUMN module_id")
+        elif connection.vendor == 'postgresql':
+            cursor.execute("ALTER TABLE gimao_permission DROP CONSTRAINT IF EXISTS fk_permission_module")
+            cursor.execute("ALTER TABLE gimao_permission DROP COLUMN IF EXISTS module_id")
         else:
             cursor.execute("""
                 ALTER TABLE gimao_permission
                 DROP FOREIGN KEY IF EXISTS fk_permission_module,
                 DROP COLUMN IF EXISTS module_id
             """)
+
+
+def create_user_indexes(apps, schema_editor):
+    """Cree les index utilisateur/role avec la syntaxe du moteur actif."""
+    connection = schema_editor.connection
+    statements = [
+        ("CREATE INDEX IF NOT EXISTS role_nom_idx ON gimao_role (nomRole)", "role_nom_idx"),
+        ("CREATE INDEX IF NOT EXISTS user_name_list_idx ON gimao_utilisateur (nomFamille, prenom, id)", "user_name_list_idx"),
+        ("CREATE INDEX IF NOT EXISTS user_role_list_idx ON gimao_utilisateur (role_id, nomFamille, prenom, id)", "user_role_list_idx"),
+    ]
+    with connection.cursor() as cursor:
+        for sql, _ in statements:
+            cursor.execute(sql)
+
+
+def drop_user_indexes(apps, schema_editor):
+    """Supprime les index avec la syntaxe du moteur actif."""
+    connection = schema_editor.connection
+    index_tables = [
+        ('role_nom_idx', 'gimao_role'),
+        ('user_name_list_idx', 'gimao_utilisateur'),
+        ('user_role_list_idx', 'gimao_utilisateur'),
+    ]
+    with connection.cursor() as cursor:
+        for name, table in index_tables:
+            if connection.vendor == 'mysql':
+                cursor.execute(f"DROP INDEX IF EXISTS {name} ON {table}")
+            else:
+                cursor.execute(f"DROP INDEX IF EXISTS {name}")
 
 
 class Migration(migrations.Migration):
@@ -139,20 +186,9 @@ class Migration(migrations.Migration):
         ),
 
         # ── Index sur Role et Utilisateur — IF NOT EXISTS (peuvent déjà exister) ──
-        migrations.RunSQL(
-            sql=[
-                "CREATE INDEX IF NOT EXISTS role_nom_idx ON gimao_role (nomRole)",
-                "CREATE INDEX IF NOT EXISTS user_name_list_idx ON gimao_utilisateur (nomFamille, prenom, id)",
-                "CREATE INDEX IF NOT EXISTS user_role_list_idx ON gimao_utilisateur (role_id, nomFamille, prenom, id)",
-            ],
-            reverse_sql=[
-                # DROP INDEX ... ON table est la syntaxe MySQL/MariaDB (SQLite n'accepte pas
-                # la clause ON, mais ce chemin ne s'exécute qu'en cas de retour arrière de
-                # migration, non utilisé lors de la simple création d'une base de test).
-                "DROP INDEX IF EXISTS role_nom_idx ON gimao_role",
-                "DROP INDEX IF EXISTS user_name_list_idx ON gimao_utilisateur",
-                "DROP INDEX IF EXISTS user_role_list_idx ON gimao_utilisateur",
-            ],
+        migrations.RunPython(
+            create_user_indexes,
+            reverse_code=drop_user_indexes,
         ),
         # Synchroniser uniquement l'état Django pour ces index
         migrations.SeparateDatabaseAndState(

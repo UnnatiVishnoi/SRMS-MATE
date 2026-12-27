@@ -4,7 +4,7 @@
     <!-- LISTE -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')" >
       <v-expansion-panel-title>
-        Liste des équipements
+        Equipment List
       </v-expansion-panel-title>
 
       <v-expansion-panel-text>
@@ -15,7 +15,7 @@
     <!-- DÉTAIL -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
       <v-expansion-panel-title>
-        Détails d'un équipement
+        Equipment Details
       </v-expansion-panel-title>
 
       <v-expansion-panel-text>
@@ -26,7 +26,7 @@
     <!-- DÉFAILLANCE -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
       <v-expansion-panel-title>
-        Signaler une défaillance
+        Reporting a Failure
       </v-expansion-panel-title>
 
       <v-expansion-panel-text>

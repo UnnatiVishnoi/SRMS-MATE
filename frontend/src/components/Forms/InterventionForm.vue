@@ -1,92 +1,100 @@
 <template>
 	<BaseForm v-model="formData" v-bind="mergedBaseFormProps" :validation-schema="validationSchema" :loading="loading"
 		:error-message="errorMessage" :success-message="successMessage" :custom-disabled="!isFormValidForSubmit"
-		:handleSubmit="save" :custom-cancel-action="close" actions-container-class="d-flex justify-end gap-2 mt-2"
-		submit-button-class="mt-2" cancel-button-class="mt-2 mr-3">
+		:handleSubmit="save" :custom-cancel-action="close" actions-container-class="d-flex justify-end gap-2 mt-2">
 		<template #default>
-			<!-- Informations générales -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Bon de travail</h4>
+			<div class="sh-form-group">
+				<div class="sh-group-head">
+					<span class="sh-section-title">Work Order</span>
+					<span class="sh-group-caption">Equipment, scheduling and estimated effort</span>
+				</div>
 				<v-row dense>
 					<v-col cols="12" md="6">
-						<FormSelect v-model="formData.equipement_id" field-name="equipement_id" label="Équipement"
+						<FormSelect v-model="formData.equipement_id" field-name="equipement_id" label="Equipment"
 							:items="equipments" item-title="designation" item-value="id" :disabled="isEdit" />
 					</v-col>
 
 					<v-col cols="12" md="6">
-						<FormField v-model="formData.nom" field-name="nom" label="Nom du bon de travail"
-							placeholder="Saisir le nom" :maxlength="MAX_NOM_LENGTH" counter />
+						<FormField v-model="formData.nom" field-name="nom" label="Work order name"
+							placeholder="Enter a name" :maxlength="MAX_NOM_LENGTH" counter />
 					</v-col>
 
 					<v-col cols="12" md="6">
-						<FormField v-model="formData.date_prevue" field-name="date_prevue" label="Date prévue"
+						<FormField v-model="formData.date_prevue" field-name="date_prevue" label="Scheduled date"
 							type="datetime-local" clearable />
 					</v-col>
 
 					<v-col cols="12" md="6">
 						<FormField v-model="formData.duree_previsionnelle" field-name="duree_previsionnelle"
-							label="Durée prévisionnelle" type="text" placeholder="HH:MM (ex: 84:00)" />
+							label="Estimated duration" type="text" placeholder="HH:MM (e.g. 84:00)" />
 					</v-col>
 				</v-row>
-			</v-sheet>
+			</div>
 
-			<!-- Statut -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Nouveau statut de l'équipement</h4>
-
+			<div class="sh-form-group">
+				<div class="sh-group-head">
+					<span class="sh-section-title">New Equipment Status</span>
+					<span class="sh-group-caption">Status recorded after the intervention</span>
+				</div>
 				<v-row dense>
 					<v-col cols="12" md="6">
 						<FormSelect v-model="formData.statut_equipement" field-name="statut_equipement"
-							label="Statut de l'équipement" :items="statusItems" item-title="label" item-value="value" />
+							label="Equipment status" :items="statusItems" item-title="label" item-value="value" />
 					</v-col>
 				</v-row>
-			</v-sheet>
+			</div>
 
-			<!-- Détails -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Détails</h4>
+			<div class="sh-form-group">
+				<div class="sh-group-head">
+					<span class="sh-section-title">Details</span>
+				</div>
 				<v-row dense>
 					<v-col cols="12">
-						<FormTextarea v-model="formData.diagnostic" field-name="diagnostic" label="Diagnostic"
-							placeholder="Saisir un diagnostic" rows="2" :maxlength="MAX_TEXT_LENGTH" counter />
+						<FormTextarea v-model="formData.diagnostic" field-name="diagnostic" label="Diagnosis"
+							placeholder="Enter a diagnosis" rows="2" :maxlength="MAX_TEXT_LENGTH" counter />
 					</v-col>
 
 					<v-col cols="12">
-						<FormTextarea v-model="formData.commentaire" field-name="commentaire" label="Commentaire"
-							placeholder="Saisir un commentaire" rows="4" :maxlength="MAX_TEXT_LENGTH" counter />
+						<FormTextarea v-model="formData.commentaire" field-name="commentaire" label="Comment"
+							placeholder="Enter a comment" rows="4" :maxlength="MAX_TEXT_LENGTH" counter />
 					</v-col>
 				</v-row>
-			</v-sheet>
+			</div>
 
-			<!-- Affectation -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Affectation</h4>
+			<div class="sh-form-group">
+				<div class="sh-group-head">
+					<span class="sh-section-title">Assignment</span>
+				</div>
 				<v-row dense>
 					<v-col cols="12" md="6">
-						<FormSelect v-model="formData.responsable_id" field-name="responsable_id" label="Responsable"
+						<FormSelect v-model="formData.responsable_id" field-name="responsable_id" label="Manager"
 							:items="responsableItems" item-title="label" item-value="id" :disabled="true" />
 					</v-col>
 
 					<v-col cols="12" md="6">
 						<FormSelect v-model="formData.utilisateur_assigne_ids" field-name="utilisateur_assigne_ids"
-							label="Techniciens assignés" :items="assignableUserItems" item-title="label" item-value="id"
+							label="Assigned technicians" :items="assignableUserItems" item-title="label" item-value="id"
 							multiple chips clearable />
 					</v-col>
 				</v-row>
-			</v-sheet>
+			</div>
 
-			<!-- Documents -->
-			<v-sheet v-if="typeDocumentItems.length" class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Documents</h4>
+			<div v-if="typeDocumentItems.length" class="sh-form-group">
+				<div class="sh-group-head">
+					<span class="sh-section-title">Documents</span>
+					<span class="sh-badge sh-badge--neutral">Optional</span>
+				</div>
 				<DocumentForm v-model="formData.documents" :type-documents="typeDocumentItems" />
-			</v-sheet>
+			</div>
 
-			<!-- Consommables -->
-			<v-sheet class="pa-4 mb-4" elevation="1" rounded>
-				<h4 class="mb-3">Consommables</h4>
+			<div class="sh-form-group sh-form-group--last">
+				<div class="sh-group-head">
+					<span class="sh-section-title">Consumables</span>
+					<span class="sh-group-caption">Parts and materials used during the intervention</span>
+				</div>
 				<v-row v-for="(c, index) in consommableLines" :key="index" dense class="mb-2">
 					<v-col cols="12" md="7">
-						<FormSelect v-model="c.consommable_id" :field-name="`consommable_${index}`" label="Consommable"
+						<FormSelect v-model="c.consommable_id" :field-name="`consommable_${index}`" label="Consumable"
 							:items="getAvailableConsommablesForIndex(index)" item-title="designation" item-value="id"
 							clearable @focus="markTouched('consommable', index)"
 							:error="shouldShowConsommableError(index) && Boolean(getConsommableLineError(index))"
@@ -95,26 +103,26 @@
 
 					<v-col cols="10" md="4">
 						<FormField v-model.number="c.quantite_utilisee" :field-name="`quantite_utilisee_${index}`"
-							type="number" label="Quantité" placeholder="1" min="0" step="1"
+							type="number" label="Quantity" placeholder="1" min="0" step="1"
 							@focus="markTouched('quantite', index)" :error="Boolean(getQuantiteLineError(index))"
 							:error-messages="getQuantiteLineError(index) ? [getQuantiteLineError(index)] : []" />
 					</v-col>
 
 					<v-col cols="2" md="1" class="d-flex align-center justify-center">
-						<v-btn icon="mdi-delete" size="small" color="error" @click="removeConsommableLine(index)" />
+						<v-btn icon="mdi-delete-outline" size="small" color="error" variant="text"
+							@click="removeConsommableLine(index)" />
 					</v-col>
 				</v-row>
 
 				<v-row dense>
 					<v-col cols="12">
-						<v-btn variant="outlined" color="primary" size="small" @click="addConsommableLine">
-							<v-icon left>mdi-plus</v-icon>
-							Ajouter un consommable
+						<v-btn variant="outlined" color="primary" size="small" prepend-icon="mdi-plus"
+							@click="addConsommableLine">
+							Add consumable
 						</v-btn>
 					</v-col>
 				</v-row>
-			</v-sheet>
-
+			</div>
 		</template>
 	</BaseForm>
 </template>
@@ -130,11 +138,11 @@ import { toTimeInputValue } from '@/utils/helpers';
 const props = defineProps({
 	title: {
 		type: String,
-		default: 'Bon de travail'
+		default: 'Work Order'
 	},
 	submitButtonText: {
 		type: String,
-		default: 'Valider'
+		default: 'Submit'
 	},
 	submitButtonColor: {
 		type: String,
@@ -447,7 +455,7 @@ const save = async () => {
 
 	try {
 		if (!props.connectedUserId) {
-			errorMessage.value = 'Utilisateur non identifié';
+			errorMessage.value = 'User not identified';
 			loading.value = false;
 			return;
 		}
@@ -458,7 +466,7 @@ const save = async () => {
 			const documentsChanged = haveDocumentsChanged(formData.value);
 
 			if (Object.keys(patch).length === 0 && !documentsChanged) {
-				successMessage.value = 'Aucune modification à enregistrer';
+				successMessage.value = 'No changes to save';
 				loading.value = false;
 				return;
 			}
@@ -466,7 +474,7 @@ const save = async () => {
 			// Valider les documents avant toute modification
 			const docValidationErrors = validateDocumentsBeforeSubmit(formData.value.documents, originalFormData.value?.documents);
 			if (docValidationErrors.length) {
-				errorMessage.value = `Documents invalides: ${docValidationErrors.join(', ')}`;
+				errorMessage.value = `Invalid documents: ${docValidationErrors.join(', ')}`;
 				loading.value = false;
 				return;
 			}
@@ -508,13 +516,13 @@ const save = async () => {
 
 			await api.patch(`bons-travail/${props.initialData.id}/`, form);
 
-			successMessage.value = 'Bon de travail modifié avec succès';
+			successMessage.value = 'Work order updated successfully';
 			emit('updated');
 		} else {
 			// Mode création (transaction côté backend)
 			const docValidationErrors = validateDocumentsBeforeSubmit(formData.value.documents);
 			if (docValidationErrors.length) {
-				errorMessage.value = `Documents invalides: ${docValidationErrors.join(', ')}`;
+				errorMessage.value = `Invalid documents: ${docValidationErrors.join(', ')}`;
 				loading.value = false;
 				return;
 			}
@@ -548,7 +556,7 @@ const save = async () => {
 
 			const createdBonTravail = await api.post('bons-travail/create_with_di/', form);
 
-			successMessage.value = 'Bon de travail créé avec succès';
+			successMessage.value = 'Work order created successfully';
 			emit('created', createdBonTravail);
 		}
 
@@ -556,7 +564,7 @@ const save = async () => {
 			emit('close');
 		}, 1500);
 	} catch (error) {
-		console.error('Erreur lors de l\'enregistrement:', error);
+		console.error('Error during save:', error);
 		const serverData = error?.response?.data;
 		if (serverData) {
 			if (typeof serverData === 'string') {
@@ -575,13 +583,13 @@ const save = async () => {
 							parts.push(`${key}: ${String(value)}`);
 						}
 					}
-					errorMessage.value = parts.join(' | ') || 'Erreur de validation';
+					errorMessage.value = parts.join(' | ') || 'Validation error';
 				} catch (_) {
-					errorMessage.value = 'Erreur de validation';
+					errorMessage.value = 'Validation error';
 				}
 			}
 		} else {
-			errorMessage.value = error.message || 'Une erreur est survenue lors de l\'enregistrement du bon de travail';
+			errorMessage.value = error.message || 'An error occurred while saving the work order';
 		}
 	} finally {
 		loading.value = false;
@@ -592,20 +600,20 @@ const mergedBaseFormProps = computed(() => ({
 	title: props.title,
 	submitButtonText: props.submitButtonText,
 	submitButtonColor: props.submitButtonColor,
-	elevation: 2,
-	cardClass: 'rounded-lg',
+	elevation: 0,
+	containerClass: 'pa-0',
 	contentClass: 'pa-6'
 }));
 
 const typeItems = [
-	{ label: 'Correctif', value: 'CORRECTIF' },
-	{ label: 'Préventif', value: 'PREVENTIF' }
+	{ label: 'Corrective', value: 'CORRECTIF' },
+	{ label: 'Preventive', value: 'PREVENTIF' }
 ];
 
 const formatUserLabel = (user) => {
 	const parts = [user?.prenom, user?.nomFamille].filter(Boolean);
 	if (parts.length) return parts.join(' ');
-	return user?.nomUtilisateur || user?.email || `Utilisateur #${user?.id}`;
+	return user?.nomUtilisateur || user?.email || `User #${user?.id}`;
 };
 
 const userItems = computed(() =>
@@ -686,13 +694,13 @@ const getConsommableLineError = (index) => {
 	const hasQty = q !== null && q !== undefined && q !== '';
 	if (!hasId && !hasQty) return null;
 	// Mais si l'utilisateur a mis une quantité, il faut un consommable.
-	if (!hasId && hasQty) return 'Choisir un consommable';
+	if (!hasId && hasQty) return 'Select a consumable';
 
 	const numericId = Number(id);
-	if (!Number.isFinite(numericId)) return 'Consommable invalide';
+	if (!Number.isFinite(numericId)) return 'Invalid consumable';
 	const ids = getSelectedConsommableIds();
 	const count = ids.filter((x) => x === numericId).length;
-	if (count > 1) return 'Déjà sélectionné';
+	if (count > 1) return 'Already selected';
 	return null;
 };
 
@@ -705,14 +713,14 @@ const getQuantiteLineError = (index) => {
 	const hasId = id !== null && id !== undefined && id !== '';
 	const hasQty = q !== null && q !== undefined && q !== '';
 	if (!hasId && !hasQty) return null;
-	if (hasId && !hasQty) return 'Quantité requise';
+	if (hasId && !hasQty) return 'Quantity required';
 	// Si pas de consommable, on ne force pas la quantité.
 	if (!hasId) return null;
 
 	const n = Number(q);
-	if (!Number.isFinite(n)) return 'Doit être un nombre';
-	if (!Number.isInteger(n)) return 'Doit être un entier';
-	if (n < 0) return 'Doit être ≥ 0';
+	if (!Number.isFinite(n)) return 'Must be a number';
+	if (!Number.isInteger(n)) return 'Must be an integer';
+	if (n < 0) return 'Must be ≥ 0';
 	return null;
 };
 
@@ -723,15 +731,15 @@ const getDocumentLineError = (doc) => {
 	const hasExistingId = doc.document_id !== null && doc.document_id !== undefined && doc.document_id !== '';
 	if (hasExistingId) {
 		const n = Number(doc.document_id);
-		if (!Number.isFinite(n)) return 'Document invalide';
+		if (!Number.isFinite(n)) return 'Invalid document';
 		return null;
 	}
 	const hasName = Boolean((doc.nomDocument ?? '').trim());
 	const hasType = doc.typeDocument_id !== null && doc.typeDocument_id !== undefined && doc.typeDocument_id !== '';
 	const hasFile = Boolean(doc.file);
 	if (!hasName && !hasType && !hasFile) return null;
-	if (!hasType) return 'Type requis';
-	if (!hasFile) return 'Fichier requis';
+	if (!hasType) return 'Type required';
+	if (!hasFile) return 'File required';
 	return null;
 };
 
@@ -750,7 +758,7 @@ const selectedResponsableItem = computed(() => {
 	return (
 		userItems.value.find((user) => user.id === selectedId) || {
 			id: selectedId,
-			label: `Utilisateur #${selectedId}`
+			label: `User #${selectedId}`
 		}
 	);
 });
@@ -803,7 +811,7 @@ const isFormValidForSubmit = computed(() => {
 	if (datePrevue && typeof datePrevue !== 'string') return false;
 	// datetime-local renvoie typiquement 'YYYY-MM-DDTHH:mm'
 	if (datePrevue && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(datePrevue)) {
-		console.log('Date prévue invalide:', datePrevue);
+		console.log('Invalid scheduled date:', datePrevue);
 		return false;
 	}
 
@@ -813,7 +821,7 @@ const isFormValidForSubmit = computed(() => {
 		dureePrevisionnelle &&
 		!(DUREE_PREVISIONNELLE_REGEX.test(dureePrevisionnelle) || DUREE_PREVISIONNELLE_DAYS_REGEX.test(dureePrevisionnelle))
 	) {
-		console.log('Duree previsionnelle invalide:', dureePrevisionnelle);
+		console.log('Invalid estimated duration:', dureePrevisionnelle);
 		return false;
 	}
 
@@ -830,3 +838,31 @@ const isFormValidForSubmit = computed(() => {
 	return true;
 });
 </script>
+
+<style scoped>
+.sh-form-group {
+	padding-bottom: 24px;
+	margin-bottom: 24px;
+	border-bottom: 1px solid var(--sh-border);
+}
+
+.sh-form-group--last {
+	padding-bottom: 0;
+	margin-bottom: 0;
+	border-bottom: none;
+}
+
+.sh-group-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.sh-group-caption {
+	font-size: 0.78rem;
+	color: var(--sh-text-muted);
+}
+</style>

@@ -2,6 +2,7 @@
     <BaseForm
         v-model="formData"
         :title="title"
+        title-class="sh-section-title"
         :validation-schema="validationSchema"
         :loading="loading"
         :error-message="errorMessage"
@@ -11,130 +12,153 @@
         :submit-button-text="submitButtonText"
         elevation="0"
     >
-        <v-row dense>
-            <v-col cols="12">
-                <FormField
-                    v-model="formData.nomLieu"
-                    field-name="nomLieu"
-                    label="Nom du lieu"
-                    placeholder="Saisir le nom du lieu"
-                />
-            </v-col>
-
-            <v-col cols="12">
-                <FormSelect
-                    v-model="typeLieuSelection"
-                    field-name="typeLieu"
-                    label="Type de lieu"
-                    :items="TYPE_LIEU_OPTIONS"
-                    @update:model-value="onTypeLieuChange"
-                />
-            </v-col>
-
-            <v-col cols="12" v-if="typeLieuSelection === 'Autre'">
-                <FormField
-                    v-model="formData.typeLieu"
-                    field-name="typeLieuAutre"
-                    label="Préciser le type de lieu"
-                    placeholder="Saisir le type de lieu"
-                />
-            </v-col>
-
-            <v-col cols="12" v-if="showLienPlan">
-                <FormField
-                    v-model="formData.lienPlan"
-                    field-name="lienPlan"
-                    label="Lien vers le plan (optionnel)"
-                    placeholder="https://..."
-                />
-            </v-col>
-
-            <v-col cols="12" v-if="showParentSelection">
-                <!-- Mode TreeView -->
-                <template v-if="useTreeView">
-                    <v-divider class="my-4"></v-divider>
-                    <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                        Lieu parent (optionnel)
-                    </v-card-subtitle>
-                    
-                    <v-card variant="outlined" class="pa-4">
-                        <p v-if="!locations || locations.length === 0" class="text-caption text-center">
-                            Aucun lieu disponible
-                        </p>
-                        <VTreeview 
-                            v-else 
-                            :items="locations" 
-                            item-value="id" 
-                            item-title="nomLieu"
-                            v-model:opened="openNodes"
-                            activatable
-                            hoverable
-                            rounded
-                            density="compact"
-                        >
-                            <template #prepend="{ item }">
-                                <v-checkbox
-                                    :model-value="isSelected(item)"
-                                    @update:model-value="() => onSelect(item)"
-                                    density="compact"
-                                    hide-details
-                                ></v-checkbox>
-                            </template>
-                        </VTreeview>
-
-                        <v-chip 
-                            v-if="selectedParent" 
-                            color="primary" 
-                            class="mt-2" 
-                            closable 
-                            @click:close="selectedParent = null; formData.lieuParent = null"
-                        >
-                            <v-icon start>mdi-map-marker</v-icon>
-                            Lieu parent : {{ selectedParent.nomLieu }}
-                        </v-chip>
-                        
-                        <v-alert v-if="!selectedParent" type="info" variant="tonal" density="compact" class="mt-2">
-                            <v-icon start>mdi-information</v-icon>
-                            Aucun lieu parent sélectionné - Ce lieu sera à la racine
-                        </v-alert>
-                    </v-card>
-                </template>
-
-                <!-- Mode Select simple -->
-                <template v-else>
-                    <FormSelect
-                        v-model="formData.lieuParent"
-                        field-name="lieuParent"
-                        label="Lieu parent (optionnel)"
-                        :items="locations"
-                        item-title="nomLieu"
-                        item-value="id"
-                        clearable
-                        @change="console.log('Lieu parent sélectionné :', formData.lieuParent)"
+        <div class="sh-form-section">
+            <div class="sh-section-title mb-3">Location Details</div>
+            <v-row dense>
+                <v-col cols="12" md="6">
+                    <FormField
+                        v-model="formData.nomLieu"
+                        field-name="nomLieu"
+                        label="Location name"
+                        placeholder="Enter the location name"
                     />
-                </template>
-            </v-col>
-        </v-row>
+                </v-col>
+
+                <v-col cols="12" md="6">
+                    <FormSelect
+                        v-model="typeLieuSelection"
+                        field-name="typeLieu"
+                        label="Location type"
+                        :items="LOCATION_TYPE_OPTIONS"
+                        @update:model-value="onTypeLieuChange"
+                    />
+                </v-col>
+
+                <v-col cols="12" v-if="typeLieuSelection === 'Autre'">
+                    <FormField
+                        v-model="formData.typeLieu"
+                        field-name="typeLieuAutre"
+                        label="Specify location type"
+                        placeholder="Enter the location type"
+                    />
+                </v-col>
+
+                <v-col cols="12" v-if="showLienPlan">
+                    <FormField
+                        v-model="formData.lienPlan"
+                        field-name="lienPlan"
+                        label="Link to floor plan (optional)"
+                        placeholder="https://..."
+                    />
+                </v-col>
+            </v-row>
+        </div>
+
+        <div v-if="showParentSelection" class="sh-form-section">
+            <div class="sh-section-title mb-3">Parent Location <span class="sh-section-optional">(optional)</span></div>
+
+            <!-- TreeView mode -->
+            <template v-if="useTreeView">
+                <div class="sh-tree-box">
+                    <p v-if="!locations || locations.length === 0" class="sh-subtitle text-center" style="margin: 0;">
+                        No locations available
+                    </p>
+                    <VTreeview 
+                        v-else 
+                        :items="locations" 
+                        item-value="id" 
+                        item-title="nomLieu"
+                        v-model:opened="openNodes"
+                        activatable
+                        hoverable
+                        rounded
+                        density="compact"
+                    >
+                        <template #prepend="{ item }">
+                            <v-checkbox
+                                :model-value="isSelected(item)"
+                                @update:model-value="() => onSelect(item)"
+                                density="compact"
+                                hide-details
+                                color="primary"
+                            ></v-checkbox>
+                        </template>
+                    </VTreeview>
+
+                    <v-chip 
+                        v-if="selectedParent" 
+                        color="primary" 
+                        class="mt-2" 
+                        closable 
+                        @click:close="selectedParent = null; formData.lieuParent = null"
+                    >
+                        <v-icon start>mdi-map-marker</v-icon>
+                        Parent location: {{ selectedParent.nomLieu }}
+                    </v-chip>
+                    
+                    <v-alert v-if="!selectedParent" type="info" variant="tonal" density="compact" class="mt-2">
+                        <v-icon start>mdi-information</v-icon>
+                        No parent location selected - This location will be at the root
+                    </v-alert>
+                </div>
+            </template>
+
+            <!-- Simple select mode -->
+            <template v-else>
+                <FormSelect
+                    v-model="formData.lieuParent"
+                    field-name="lieuParent"
+                    label="Parent location (optional)"
+                    :items="locations"
+                    item-title="nomLieu"
+                    item-value="id"
+                    clearable
+                    @change="console.log('Parent location selected:', formData.lieuParent)"
+                />
+            </template>
+        </div>
     </BaseForm>
 </template>
+
+<style scoped>
+.sh-form-section {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+.sh-section-optional { font-size: 0.75rem; font-weight: 500; color: var(--sh-text-subtle); }
+.sh-tree-box {
+  padding: 14px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface);
+}
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { VTreeview } from 'vuetify/labs/components'
 import { BaseForm, FormField, FormSelect } from '@/components/common'
 import { useApi } from '@/composables/useApi'
-import { API_BASE_URL } from '@/utils/constants'
-
-const TYPE_LIEU_OPTIONS = ['Bâtiment', 'Étage', 'RDC', 'Salle', 'Atelier', 'Couloir', 'Extérieur', 'Autre']
+import { API_BASE_URL, LOCATION_TYPE_LABELS, LOCATION_TYPE_OPTIONS } from '@/utils/constants'
 
 const props = defineProps({
     title: {
         type: String,
-        default: 'Ajouter un lieu'
+        default: 'Add location'
     },
     submitButtonText: {
         type: String,
-        default: 'Créer'
+        default: 'Create'
     },
     isEdit: {
         type: Boolean,
@@ -223,7 +247,7 @@ watch(() => props.initialData, (newData) => {
             lieuParent: newData.lieuParent || props.parentId
         }
         const type = newData.typeLieu || ''
-        typeLieuSelection.value = TYPE_LIEU_OPTIONS.includes(type) ? type : (type ? 'Autre' : '')
+        typeLieuSelection.value = Object.keys(LOCATION_TYPE_LABELS).includes(type) ? type : (type ? 'Autre' : '')
     }
 }, { immediate: true, deep: true })
 
@@ -307,14 +331,14 @@ const save = async () => {
         if (props.isEdit) {
             // Mode édition
             const response = await api.patch(`lieux/${props.initialData.id}/`, payload)
-            console.log('Lieu modifié avec succès:', response)
+            console.log('Location updated successfully:', response)
             
-            successMessage.value = 'Lieu modifié avec succès'
+            successMessage.value = 'Location updated successfully'
             emit('updated', response)
         } else {
             // Mode création
             const response = await api.post('lieux/', payload)
-            console.log('Lieu créé avec succès:', response)
+            console.log('Location created successfully:', response)
             
             const newLieu = {
                 id: response.id,
@@ -324,7 +348,7 @@ const save = async () => {
                 lieuParent: response.lieuParent
             }
             
-            successMessage.value = 'Lieu créé avec succès'
+            successMessage.value = 'Location created successfully'
             emit('created', newLieu)
         }
         
@@ -332,8 +356,8 @@ const save = async () => {
             emit('close')
         }, 1500)
     } catch (error) {
-        console.error('Erreur lors de l\'enregistrement du lieu:', error)
-        errorMessage.value = error.message || 'Une erreur est survenue lors de l\'enregistrement du lieu'
+        console.error('Error saving the location:', error)
+        errorMessage.value = error.message || 'An error occurred while saving the location'
     } finally {
         loading.value = false
     }

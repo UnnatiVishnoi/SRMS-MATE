@@ -1,29 +1,31 @@
 <template>
-	<v-app>
-		<v-main>
-			<v-container>
-				<v-alert v-if="loadingData" type="info" variant="tonal" class="mb-4">
-					<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-					Chargement des données...
-				</v-alert>
+  <v-container fluid class="sh-page pa-0">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Maintenance</div>
+        <h1 class="sh-title">Create Work Order</h1>
+        <p class="sh-subtitle">Schedule an intervention, assign technicians and record required consumables.</p>
+      </div>
+      <v-btn variant="outlined" prepend-icon="mdi-arrow-left" @click="handleClose">Back</v-btn>
+    </div>
 
-				<InterventionForm
-					v-if="!loadingData"
-					title="Créer un bon de travail"
-					submit-button-text="Créer"
-					submit-button-color="success"
-					:equipments="equipments"
-					:users="users"
-					:consommables="consommables"
-					:type-documents="typeDocuments"
-					:connected-user-id="connectedUser?.id"
-					:initial-data="initialData"
-					@created="handleCreated"
-					@close="handleClose"
-				/>
-			</v-container>
-		</v-main>
-	</v-app>
+    <div v-if="loadingData" class="sh-skeleton" style="height: 320px" aria-label="Loading form data" />
+
+    <InterventionForm
+      v-else
+      title=""
+      submit-button-text="Create"
+      submit-button-color="primary"
+      :equipments="equipments"
+      :users="users"
+      :consommables="consommables"
+      :type-documents="typeDocuments"
+      :connected-user-id="connectedUser?.id"
+      :initial-data="initialData"
+      @created="handleCreated"
+      @close="handleClose"
+    />
+  </v-container>
 </template>
 
 <script setup>
@@ -60,15 +62,15 @@ const fetchData = async () => {
 			fetchAllPages(api, 'consommables/'),
 			api.get('types-documents/')
 		]);
-		
+
 		users.value = usersResponse;
 		equipments.value = equipmentsResponse;
 		consommables.value = consommablesResponse;
 		typeDocuments.value = typeDocumentsResponse;
-		
+
 		initialData.value.responsable_id = connectedUser.value?.id ?? null;
 	} catch (error) {
-		console.error('Erreur lors du chargement:', error);
+		console.error('Error loading data:', error);
 	} finally {
 		loadingData.value = false;
 	}
@@ -86,4 +88,3 @@ onMounted(() => {
 	fetchData();
 });
 </script>
-

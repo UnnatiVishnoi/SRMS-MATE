@@ -4,7 +4,7 @@
     <!-- CONSULTER STOCKS -->
     <v-expansion-panel>
       <v-expansion-panel-title>
-        Consulter les stocks
+        Viewing Inventory
       </v-expansion-panel-title>
 
       <v-expansion-panel-text>
@@ -15,7 +15,7 @@
     <!-- DETAIL CONSOMMABLE -->
     <v-expansion-panel>
       <v-expansion-panel-title>
-        Détail d'un consommable
+        Consumable Details
       </v-expansion-panel-title>
 
       <v-expansion-panel-text>

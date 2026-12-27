@@ -1,0 +1,20 @@
+name: Scheduled maintenance tasks
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-scheduled-tasks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend scheduled jobs
+        env:
+          BACKEND_URL: ${{ secrets.SRMS_BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.SRMS_CRON_SECRET }}
+        run: |
+          curl --fail --silent --show-error --max-time 180 \
+            -X POST "${BACKEND_URL%/}/api/tasks/run-scheduled/" \
+            -H "X-Cron-Secret: ${CRON_SECRET}"

@@ -1,14 +1,22 @@
 <template>
-  <v-container>
+  <div class="sh-page sh-form-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Reference data</div>
+        <h1 class="sh-title">Create Location</h1>
+        <p class="sh-subtitle">Add a new location to the hospital hierarchy.</p>
+      </div>
+    </div>
+
     <v-alert v-if="loadingData" type="info" variant="tonal" class="mb-4">
       <v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-      Chargement des données...
+      Loading data...
     </v-alert>
 
     <LieuForm
       v-if="!loadingData"
-      title="Créer un nouveau lieu"
-      submit-button-text="Créer le lieu"
+      title="Create New Location"
+      submit-button-text="Create Location"
       :useTreeView="false"
       :locations="locationOptions"
       :parent-id="parentIdFromRoute"
@@ -16,8 +24,12 @@
       @created="handleCreated"
       @close="handleClose"
     />
-  </v-container>
+  </div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 880px; }
+</style>
 
 <script setup>
 import { onMounted, ref } from 'vue'
@@ -44,10 +56,10 @@ const fetchAvailableLocations = async () => {
     const parentIdParam = route.query.parentId
     if (parentIdParam && parentIdParam !== 'root') {
       parentIdFromRoute.value = parseInt(parentIdParam, 10)
-      console.log("Parent ID défini depuis la route:", parentIdFromRoute.value)
+      console.log('Parent ID set from route:', parentIdFromRoute.value)
     }
   } catch (error) {
-    console.error("Erreur lors de la récupération des lieux :", error)
+    console.error('Error fetching locations:', error)
   } finally {
     loadingData.value = false
   }

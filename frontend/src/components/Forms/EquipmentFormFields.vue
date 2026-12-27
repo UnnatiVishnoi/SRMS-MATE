@@ -4,50 +4,50 @@
             <!-- Informations générales -->
             <v-col cols="12">
                 <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Informations générales
+                    General Information
                 </v-card-subtitle>
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormField v-model="modelValue.numSerie" field-name="numSerie" :step="step" label="Numéro de série"
-                    placeholder="Saisir le numéro de série" counter="100" />
+                <FormField v-model="modelValue.numSerie" field-name="numSerie" :step="step" label="Serial number"
+                    placeholder="Enter the serial number" counter="100" />
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormField v-model="modelValue.reference" field-name="reference" :step="step" label="Code GMAO"
-                    placeholder="Saisir le code GMAO" counter="100" />
+                <FormField v-model="modelValue.reference" field-name="reference" :step="step" label="CMMS code"
+                    placeholder="Enter the CMMS code" counter="100" />
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormField v-model="modelValue.designation" field-name="designation" :step="step" label="Désignation"
-                    placeholder="Saisir la désignation" counter="100" />
+                <FormField v-model="modelValue.designation" field-name="designation" :step="step" label="Name"
+                    placeholder="Enter the name" counter="100" />
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormSelect v-model="modelValue.type" field-name="type" :step="step" label="Type d'équipement"
-                    placeholder="Sélectionner un type" :items="EQUIPMENT_TYPES" item-title="title" item-value="value"
+                <FormSelect v-model="modelValue.type" field-name="type" :step="step" label="Equipment type"
+                    placeholder="Select a type" :items="EQUIPMENT_TYPES" item-title="title" item-value="value"
                     clearable />
             </v-col>
 
             <v-col cols="12" md="6">
                 <FormField v-model="modelValue.dateMiseEnService" field-name="dateMiseEnService" :step="step"
-                    label="Date de mise en service" type="date" />
+                    label="Commissioning date" type="date" />
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormField v-model="modelValue.prixAchat" field-name="prixAchat" :step="step" label="Prix d'achat"
+                <FormField v-model="modelValue.prixAchat" field-name="prixAchat" :step="step" label="Purchase price"
                     placeholder="0.00" suffix="€" />
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormFileInput label="Image de l'équipement" placeholder="Sélectionner une image" accept="image/*"
+                <FormFileInput label="Equipment image" placeholder="Select an image" accept="image/*"
                     prepend-inner-icon="mdi-camera" @update:model-value="handleFileUpload"
                     :defaultPreviewImage="lienImageEquipement" />
             </v-col>
 
 
             <v-col cols="12" md="6" v-if="showStatus" class="mt-2">
-                <FormSelect v-model="modelValue.statut" field-name="statut" :step="step" label="Statut"
+                <FormSelect v-model="modelValue.statut" field-name="statut" :step="step" label="Status"
                     :items="equipmentStatuses" item-title="label" item-value="value" />
             </v-col>
         </template>
@@ -56,13 +56,13 @@
             <v-col cols="12">
                 <v-divider class="my-4"></v-divider>
                 <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Modèle et références
+                    Model and References
                 </v-card-subtitle>
             </v-col>
 
             <v-col cols="12" md="6">
                 <FormSelect v-model="modelValue.modeleEquipement" field-name="modeleEquipement" :step="step"
-                    label="Modèle" :items="equipmentModels" item-title="nom" item-value="id" clearable no-filter
+                    label="Model" :items="equipmentModels" item-title="nom" item-value="id" clearable no-filter
                     :loading="equipmentModelsLoading" @update:search="$emit('search-equipment-models', $event)">
                     <template #append-item>
                         <v-divider class="mt-2" />
@@ -70,14 +70,14 @@
                             <template #prepend>
                                 <v-icon color="primary">mdi-plus</v-icon>
                             </template>
-                            <v-list-item-title>Créer un nouveau modèle</v-list-item-title>
+                            <v-list-item-title>Create new model</v-list-item-title>
                         </v-list-item>
                     </template>
                 </FormSelect>
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormSelect v-model="modelValue.fournisseur" field-name="fournisseur" :step="step" label="Fournisseur"
+                <FormSelect v-model="modelValue.fournisseur" field-name="fournisseur" :step="step" label="Supplier"
                     :items="fournisseurs" item-title="nom" item-value="id" clearable no-filter
                     :loading="fournisseursLoading" @update:search="$emit('search-fournisseurs', $event)">
                     <template #append-item>
@@ -86,14 +86,14 @@
                             <template #prepend>
                                 <v-icon color="primary">mdi-plus</v-icon>
                             </template>
-                            <v-list-item-title>Créer un nouveau fournisseur</v-list-item-title>
+                            <v-list-item-title>Create new supplier</v-list-item-title>
                         </v-list-item>
                     </template>
                 </FormSelect>
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormSelect v-model="modelValue.fabricant" field-name="fabricant" :step="step" label="Fabricant"
+                <FormSelect v-model="modelValue.fabricant" field-name="fabricant" :step="step" label="Manufacturer"
                     :items="fabricants" item-title="nom" item-value="id" clearable no-filter
                     :loading="fabricantsLoading" @update:search="$emit('search-fabricants', $event)">
                     <template #append-item>
@@ -102,14 +102,14 @@
                             <template #prepend>
                                 <v-icon color="primary">mdi-plus</v-icon>
                             </template>
-                            <v-list-item-title>Créer un nouveau fabricant</v-list-item-title>
+                            <v-list-item-title>Create new manufacturer</v-list-item-title>
                         </v-list-item>
                     </template>
                 </FormSelect>
             </v-col>
 
             <v-col cols="12" md="6">
-                <FormSelect v-model="modelValue.famille" field-name="famille" :step="step" label="Famille"
+                <FormSelect v-model="modelValue.famille" field-name="famille" :step="step" label="Family"
                     :items="familles" item-title="nom" item-value="id" clearable>
                     <template #append-item>
                         <v-divider class="mt-2" />
@@ -117,7 +117,7 @@
                             <template #prepend>
                                 <v-icon color="primary">mdi-plus</v-icon>
                             </template>
-                            <v-list-item-title>Créer une nouvelle famille</v-list-item-title>
+                            <v-list-item-title>Create new family</v-list-item-title>
                         </v-list-item>
                     </template>
                 </FormSelect>
@@ -129,7 +129,7 @@
             <v-col cols="12">
                 <v-divider class="my-4"></v-divider>
                 <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Localisation et statut
+                    Location and Status
                 </v-card-subtitle>
             </v-col>
 
@@ -144,12 +144,12 @@
             <v-col cols="12">
                 <v-divider class="my-4"></v-divider>
                 <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Consommables associés
+                    Associated Consumables
                 </v-card-subtitle>
             </v-col>
 
             <v-col cols="12">
-                <FormSelect v-model="modelValue.consommables" label="Consommables" :items="consumables"
+                <FormSelect v-model="modelValue.consommables" label="Consumables" :items="consumables"
                     item-title="designation" item-value="id" multiple chips clearable no-filter
                     :loading="consumablesLoading" @update:search="$emit('search-consumables', $event)">
                     <template #append-item>
@@ -158,7 +158,7 @@
                             <template #prepend>
                                 <v-icon color="primary">mdi-plus</v-icon>
                             </template>
-                            <v-list-item-title>Ajouter un consommable</v-list-item-title>
+                            <v-list-item-title>Add consumable</v-list-item-title>
                         </v-list-item>
                     </template>
                 </FormSelect>
@@ -170,7 +170,7 @@
             <v-col cols="12">
                 <v-divider class="my-4"></v-divider>
                 <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                    Compteurs
+                    Counters
                 </v-card-subtitle>
             </v-col>
 
@@ -188,14 +188,14 @@
                     </template>
                     <template #item.options="{ item }">
                         <div>
-                            {{ item.estPrincipal ? ' Principal' : ' Aucune' }}
+                            {{ item.estPrincipal ? ' Main' : ' None' }}
                         </div>
                     </template>
                     <template #item.planMaintenance="{ item }">
                         <div class="d-flex align-center">
                             <v-icon size="small" class="mr-1">mdi-wrench</v-icon>
                             <span class="text-truncate" style="max-width: 200px;">
-                                {{ item.planMaintenance?.nom || 'Aucun plan associé' }}
+                                {{ item.planMaintenance?.nom || 'No plan associated' }}
                             </span>
                         </div>
                     </template>

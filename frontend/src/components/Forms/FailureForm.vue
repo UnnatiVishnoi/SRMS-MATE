@@ -1,47 +1,55 @@
 <template>
     <BaseForm v-model="formData" :title="title" :validation-schema="validationSchema" :loading="loading"
         :error-message="errorMessage" :success-message="successMessage" :handleSubmit="save"
-        :custom-cancel-action="close" :submit-button-text="submitButtonText" elevation="0">
-        <v-row dense>
-            <v-col cols="12">
-                <v-text-field
-                    :model-value="numeroDI"
-                    label="Numéro de Demande d'intervention"
-                    variant="outlined"
-                    density="comfortable"
-                    readonly
-                    :loading="loadingNumeroDI"
-                    prepend-inner-icon="mdi-identifier"
-                />
-            </v-col>
+        :custom-cancel-action="close" :submit-button-text="submitButtonText"
+        container-class="pa-0" content-class="pa-6" elevation="0">
+        <div class="sh-form-group">
+            <div class="sh-group-head">
+                <span class="sh-section-title">Request Details</span>
+                <span class="sh-group-caption">Identify the equipment and its reported condition</span>
+            </div>
+            <v-row dense>
+                <v-col cols="12" md="6">
+                    <v-text-field
+                        :model-value="numeroDI"
+                        label="Intervention Request Number"
+                        variant="outlined"
+                        density="comfortable"
+                        readonly
+                        :loading="loadingNumeroDI"
+                        prepend-inner-icon="mdi-identifier"
+                        hide-details
+                    />
+                </v-col>
+                <v-col cols="12" md="6">
+                    <FormSelect v-model="formData.statut_suppose" field-name="statut_suppose"
+                        label="Assumed equipment status" :items="statutOptions" item-title="title" item-value="value"
+                        placeholder="Select the assumed equipment status" />
+                </v-col>
+                <v-col cols="12">
+                    <FormSelect v-model="formData.equipement_id" field-name="equipement_id" label="Equipment"
+                        :items="equipments" item-title="designation" item-value="id"
+                        placeholder="Select equipment" :disabled="isEdit" />
+                </v-col>
+            </v-row>
+        </div>
 
-            <v-col cols="12">
-                <FormSelect v-model="formData.equipement_id" field-name="equipement_id" label="Équipement"
-                    :items="equipments" item-title="designation" item-value="id"
-                    placeholder="Sélectionner un équipement" :disabled="isEdit" />
-            </v-col>
+        <div class="sh-form-group">
+            <div class="sh-group-head">
+                <span class="sh-section-title">Description</span>
+                <span class="sh-group-caption">Describe the observed failure</span>
+            </div>
+            <FormTextarea v-model="formData.commentaire" field-name="commentaire" label="Comments"
+                placeholder="Add details or a description..." rows="5" counter="300" />
+        </div>
 
-            <v-col cols="12">
-                <FormSelect v-model="formData.statut_suppose" field-name="statut_suppose"
-                    label="Statut supposé de l'équipement" :items="statutOptions" item-title="title" item-value="value"
-                    placeholder="Sélectionner le statut supposé de l'équipement" />
-            </v-col>
-
-            <v-col cols="12">
-                <FormTextarea v-model="formData.commentaire" field-name="commentaire" label="Commentaires"
-                    placeholder="Ajouter des détails ou une description..." rows="5" counter="300" />
-            </v-col>
-
-            <!-- Documents -->
-            <v-col cols="12">
-                <v-divider class="my-4"></v-divider>
-                <div class="pb-2" style="font-size: 20px;">
-                    Documents (optionnels)
-                </div>
-
-                <DocumentForm v-model="formData.documents" :type-documents="typesDocuments" />
-            </v-col>
-        </v-row>
+        <div class="sh-form-group sh-form-group--last">
+            <div class="sh-group-head">
+                <span class="sh-section-title">Documents</span>
+                <span class="sh-badge sh-badge--neutral">Optional</span>
+            </div>
+            <DocumentForm v-model="formData.documents" :type-documents="typesDocuments" />
+        </div>
     </BaseForm>
 </template>
 
@@ -60,11 +68,11 @@ const statutOptions = Object.entries(EQUIPMENT_STATUS).map(([key, value]) => ({
 const props = defineProps({
     title: {
         type: String,
-        default: 'Ajouter une demande d\'intervention'
+        default: 'Add intervention request'
     },
     submitButtonText: {
         type: String,
-        default: 'Créer'
+        default: 'Create'
     },
     isEdit: {
         type: Boolean,
@@ -261,14 +269,14 @@ const save = async () => {
 
             const documentsChanged = haveDocumentsChanged(formData.value)
             if (Object.keys(patch).length === 0 && !documentsChanged) {
-                successMessage.value = 'Aucune modification à enregistrer'
+                successMessage.value = 'No changes to save'
                 loading.value = false
                 return
             }
 
             const docValidationErrors = validateDocumentsBeforeSubmit(formData.value.documents, originalFormData.value?.documents)
             if (docValidationErrors.length) {
-                errorMessage.value = `Documents invalides: ${docValidationErrors.join(', ')}`
+                errorMessage.value = `Invalid documents: ${docValidationErrors.join(', ')}`
                 loading.value = false
                 return
             }
@@ -286,19 +294,19 @@ const save = async () => {
 
             const response = await api.patch(`demandes-intervention/${props.initialData.id}/`, form)
 
-            successMessage.value = 'Demande d\'intervention modifiée avec succès'
+            successMessage.value = 'Intervention request updated successfully'
             emit('updated', response)
         } else {
             // Mode création
             if (!props.connectedUserId) {
-                errorMessage.value = "Erreur: Utilisateur non connecté"
+                errorMessage.value = "Error: User not logged in"
                 loading.value = false
                 return
             }
 
             const docValidationErrors = validateDocumentsBeforeSubmit(formData.value.documents)
             if (docValidationErrors.length) {
-                errorMessage.value = `Documents invalides: ${docValidationErrors.join(', ')}`
+                errorMessage.value = `Invalid documents: ${docValidationErrors.join(', ')}`
                 loading.value = false
                 return
             }
@@ -318,7 +326,7 @@ const save = async () => {
 
             const response = await api.post('demandes-intervention/', form)
 
-            successMessage.value = 'Demande d\'intervention créée avec succès'
+            successMessage.value = 'Intervention request created successfully'
             emit('created', response)
         }
 
@@ -326,10 +334,38 @@ const save = async () => {
             emit('close')
         }, 1500)
     } catch (error) {
-        console.error('Erreur lors de l\'enregistrement:', error)
-        errorMessage.value = error.message || 'Une erreur est survenue lors de l\'enregistrement de la demande d\'intervention'
+        console.error('Error during save:', error)
+        errorMessage.value = error.message || 'An error occurred while saving the intervention request'
     } finally {
         loading.value = false
     }
 }
 </script>
+
+<style scoped>
+.sh-form-group {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--sh-border);
+}
+
+.sh-form-group--last {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.sh-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sh-group-caption {
+    font-size: 0.78rem;
+    color: var(--sh-text-muted);
+}
+</style>

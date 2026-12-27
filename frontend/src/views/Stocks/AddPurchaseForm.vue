@@ -2,13 +2,13 @@
   <v-dialog v-model="dialog" max-width="800px">
     <BaseForm
       v-model="purchase"
-      title="Ajouter un achat"
+      title="Add Purchase"
       :show-actions="false"
       :custom-cancel-action="close"
       :validation-schema="validationSchema"
     >
         <template #default="{ validation }">
-            <v-stepper v-model="step" :items="['Informations', 'Distribution']"  class="elevation-0" :hide-actions="true">
+            <v-stepper v-model="step" :items="['Information', 'Distribution']"  class="elevation-0" :hide-actions="true">
             <template v-slot:item.1>
                 <v-card flat>
                 <v-container>
@@ -36,7 +36,7 @@
                             <v-col cols="12" sm="6">
                       <FormField
                                 v-model.number="purchase.quantite"
-                                label="Quantité Achetée"
+                                label="Quantity Purchased"
                                 type="number"
                                 min="1"
                       field-name="quantite"
@@ -48,7 +48,7 @@
                             <v-col cols="12" sm="6">
                       <FormField
                                 v-model.number="purchase.prix_unitaire"
-                                label="Prix Unitaire (€)"
+                                label="Unit Price (€)"
                                 type="number"
                                 min="0"
                                 step="0.01"
@@ -64,7 +64,7 @@
                                 :items="suppliers"
                                 item-title="nom"
                                 item-value="id"
-                                label="Fournisseur *"
+                                label="Supplier *"
                       field-name="fournisseur"
                       :step="1"
                                 :loading="loadingSuppliers"
@@ -78,7 +78,7 @@
                                 :items="manufacturers"
                                 item-title="nom"
                                 item-value="id"
-                                label="Fabricant *"
+                                label="Manufacturer *"
                       field-name="fabricant"
                       :step="1"
                                 :loading="loadingManufacturers"
@@ -92,28 +92,28 @@
             <template v-slot:item.2>
                 <v-card flat>
                     <v-card-text>
-                        <div class="d-flex justify-space-between mb-4">
-                            <strong>Total Acheté: {{ purchase.quantite }}</strong>
-                            <strong>Distribué: {{ totalDistributed }}</strong>
-                            <strong :class="remainingToDistribute === 0 ? 'text-success' : 'text-error'">
-                                Reste: {{ remainingToDistribute }}
-                            </strong>
+                        <div class="d-flex flex-wrap ga-2 mb-4">
+                            <span class="sh-badge sh-badge--neutral">Total purchased: {{ purchase.quantite }}</span>
+                            <span class="sh-badge sh-badge--info">Distributed: {{ totalDistributed }}</span>
+                            <span
+                                class="sh-badge"
+                                :class="remainingToDistribute === 0 ? 'sh-badge--success' : 'sh-badge--danger'"
+                            >
+                                Remaining: {{ remainingToDistribute }}
+                            </span>
                         </div>
                     
-                        <v-alert
-                          v-if="distributionList.length === 0"
-                          type="info"
-                          density="compact"
-                          class="mt-4"
-                        >
-                          Aucun magasin disponible. Ajoutez un magasin pour finaliser la distribution.
-                        </v-alert>
+                        <div v-if="distributionList.length === 0" class="sh-empty">
+                          <div class="sh-empty-icon"><v-icon icon="mdi-warehouse" size="24" /></div>
+                          <div class="sh-section-title">No warehouses available</div>
+                          <p class="sh-subtitle">Add a warehouse to complete the distribution.</p>
+                        </div>
 
                         <v-table v-else density="compact">
                           <thead>
                             <tr>
-                              <th>Magasin</th>
-                              <th class="text-right" style="width: 180px;">Quantité</th>
+                              <th>Warehouse</th>
+                              <th class="text-right" style="width: 180px;">Quantity</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -133,12 +133,12 @@
                           </tbody>
                         </v-table>
                         <v-alert v-if="distributionList.length > 0 && remainingToDistribute !== 0" type="warning" density="compact" class="mt-4">
-                            Vous devez distribuer exactement la quantité achetée.
+                            You must distribute exactly the purchased quantity.
                         </v-alert>
 
                         <div class="d-flex justify-end mt-3">
-                          <v-btn color="primary" variant="outlined" size="small" @click="openMagasinForm">
-                            Ajouter un magasin
+                          <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-plus" @click="openMagasinForm">
+                            Add Warehouse
                           </v-btn>
                         </div>
                     </v-card-text>
@@ -147,16 +147,16 @@
             </v-stepper>
             
             <div class="d-flex justify-end pa-4">
-                <v-btn v-if="step > 1" variant="text" @click="step--">Précédent</v-btn>
+                <v-btn v-if="step > 1" variant="text" prepend-icon="mdi-arrow-left" @click="step--">Previous</v-btn>
                 <v-spacer></v-spacer>
-                <v-btn color="blue-darken-1" variant="text" @click="close">Annuler</v-btn>
+                <v-btn variant="outlined" @click="close">Cancel</v-btn>
                 <v-btn 
                     v-if="step < 2" 
                     color="primary" 
                     @click="nextStep(validation)" 
                     class="ml-2"
                 >
-                    Suivant
+                    Next
                 </v-btn>
                 <v-btn 
                     v-else 
@@ -166,7 +166,7 @@
                     :loading="loading"
                     class="ml-2"
                 >
-                Confirmer Achat
+                Confirm Purchase
                 </v-btn>
             </div>
         </template>
@@ -295,7 +295,7 @@ const nextStep = (validation) => {
   if (step.value !== 1) return;
 
   if (!purchase.value.fournisseur || !purchase.value.fabricant) {
-    stepOneError.value = 'Le fournisseur et le fabricant sont obligatoires.';
+    stepOneError.value = 'Supplier and manufacturer are required.';
     return;
   }
 
@@ -305,7 +305,7 @@ const nextStep = (validation) => {
     return;
   }
 
-  stepOneError.value = 'Veuillez corriger les champs obligatoires avant de continuer.';
+  stepOneError.value = 'Please correct the required fields before continuing.';
 };
 
 const openMagasinForm = () => {

@@ -41,7 +41,7 @@
           </v-row>
         </template>
       </v-img>
-      <v-card-subtitle class="text-caption">Aperçu de l'image</v-card-subtitle>
+      <v-card-subtitle class="text-caption">Image preview</v-card-subtitle>
     </v-card>
   </div>
 </template>
@@ -68,7 +68,7 @@ const props = defineProps({
   },
   placeholder: {
     type: String,
-    default: 'Sélectionner un fichier'
+    default: 'Select a file'
   },
   accept: {
     type: String,

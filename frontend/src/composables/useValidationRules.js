@@ -7,7 +7,7 @@ export function useValidationRules() {
   /**
    * Règle : Champ requis
    */
-  const required = (message = 'Ce champ est requis') => {
+  const required = (message = 'This field is required') => {
     return (value) => {
       // Pour les tableaux (comme v-select multiple)
       if (Array.isArray(value)) {
@@ -21,7 +21,7 @@ export function useValidationRules() {
   /**
    * Règle : Email valide
    */
-  const email = (message = 'Email invalide') => {
+  const email = (message = 'Invalid email') => {
     return (value) => {
       if (!value) return true; // Permet les champs vides (utiliser required séparément)
 	  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -35,7 +35,7 @@ export function useValidationRules() {
   const minLength = (min, message = null) => {
     return (value) => {
       if (!value) return true;
-      const msg = message || `Minimum ${min} caractères`;
+      const msg = message || `Minimum ${min} characters`;
       return value.length >= min || msg;
     };
   };
@@ -46,7 +46,7 @@ export function useValidationRules() {
   const maxLength = (max, message = null) => {
     return (value) => {
       if (!value) return true;
-      const msg = message || `Maximum ${max} caractères`;
+      const msg = message || `Maximum ${max} characters`;
       return value.length <= max || msg;
     };
   };
@@ -54,7 +54,7 @@ export function useValidationRules() {
   /**
    * Règle : Nombre valide
    */
-  const numeric = (message = 'Doit être un nombre') => {
+  const numeric = (message = 'Must be a number') => {
     return (value) => {
       if (value === null || value === undefined || value === '') return true;
       const stringValue = String(value).trim();
@@ -68,7 +68,7 @@ export function useValidationRules() {
   /**
    * Règle : Nombre positif
    */
-  const positive = (message = 'Doit être positif') => {
+  const positive = (message = 'Must be positive') => {
     return (value) => {
       // Accepter uniquement si vide (sera géré par required si nécessaire)
       if (value === null || value === undefined || value === '') return true;
@@ -85,7 +85,7 @@ export function useValidationRules() {
   const min = (minValue, message = null) => {
     return (value) => {
       if (!value && value !== 0) return true;
-      const msg = message || `Doit être au moins ${minValue}`;
+      const msg = message || `Must be at least ${minValue}`;
       return parseFloat(value) >= minValue || msg;
     };
   };
@@ -96,7 +96,7 @@ export function useValidationRules() {
   const max = (maxValue, message = null) => {
     return (value) => {
       if (!value && value !== 0) return true;
-      const msg = message || `Doit être au maximum ${maxValue}`;
+      const msg = message || `Must be at most ${maxValue}`;
       return parseFloat(value) <= maxValue || msg;
     };
   };
@@ -104,7 +104,7 @@ export function useValidationRules() {
   /**
    * Règle : Téléphone français
    */
-  const phone = (message = 'Numéro de téléphone invalide') => {
+  const phone = (message = 'Invalid phone number') => {
     return (value) => {
       if (!value) return true;
       const pattern = /^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/;
@@ -115,7 +115,7 @@ export function useValidationRules() {
   /**
    * Règle : URL valide
    */
-  const url = (message = 'URL invalide') => {
+  const url = (message = 'Invalid URL') => {
     return (value) => {
       if (!value) return true;
       try {
@@ -130,7 +130,7 @@ export function useValidationRules() {
   /**
    * Règle : Date valide
    */
-  const date = (message = 'Date invalide') => {
+  const date = (message = 'Invalid date') => {
     return (value) => {
       if (!value) return true;
       const d = new Date(value);
@@ -141,7 +141,7 @@ export function useValidationRules() {
   /**
    * Règle : Date dans le futur
    */
-  const futureDate = (message = 'La date doit être dans le futur') => {
+  const futureDate = (message = 'The date must be in the future') => {
     return (value) => {
       if (!value) return true;
       const d = new Date(value);
@@ -152,7 +152,7 @@ export function useValidationRules() {
   /**
    * Règle : Date dans le passé
    */
-  const pastDate = (message = 'La date doit être dans le passé') => {
+  const pastDate = (message = 'The date must be in the past') => {
     return (value) => {
       if (!value) return true;
       const d = new Date(value);
@@ -163,7 +163,7 @@ export function useValidationRules() {
   /**
    * Règle : Correspondance avec une regex personnalisée
    */
-  const pattern = (regex, message = 'Format invalide') => {
+  const pattern = (regex, message = 'Invalid format') => {
     return (value) => {
       if (!value) return true;
       return regex.test(value) || message;
@@ -176,7 +176,7 @@ export function useValidationRules() {
   const fileSize = (maxSizeMB, message = null) => {
     return (file) => {
       if (!file) return true;
-      const msg = message || `Taille maximum : ${maxSizeMB}Mo`;
+      const msg = message || `Maximum size: ${maxSizeMB} MB`;
       if (file instanceof File) {
         const sizeMB = file.size / 1024 / 1024;
         return sizeMB <= maxSizeMB || msg;
@@ -191,7 +191,7 @@ export function useValidationRules() {
   const fileType = (allowedTypes, message = null) => {
     return (file) => {
       if (!file) return true;
-      const msg = message || `Types autorisés : ${allowedTypes.join(', ')}`;
+      const msg = message || `Allowed types: ${allowedTypes.join(', ')}`;
       if (file instanceof File) {
         return allowedTypes.some(type => file.type.includes(type)) || msg;
       }
@@ -202,9 +202,9 @@ export function useValidationRules() {
   /**
    * Règle : Correspondance entre deux champs (ex: confirmation mot de passe)
    */
-  const match = (otherValue, fieldName = 'champ', message = null) => {
+  const match = (otherValue, fieldName = 'field', message = null) => {
     return (value) => {
-      const msg = message || `Doit correspondre au ${fieldName}`;
+      const msg = message || `Must match ${fieldName}`;
       return value === otherValue || msg;
     };
   };
@@ -212,7 +212,7 @@ export function useValidationRules() {
   /**
    * Règle : Valeur unique dans une liste
    */
-  const unique = (list, message = 'Cette valeur existe déjà') => {
+  const unique = (list, message = 'This value already exists') => {
     return (value) => {
       if (!value) return true;
       return !list.includes(value) || message;

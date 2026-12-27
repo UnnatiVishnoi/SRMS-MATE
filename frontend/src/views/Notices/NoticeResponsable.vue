@@ -2,19 +2,19 @@
   <div class="py-2">
     <!-- Intro -->
     <div class="text-body-2 mb-4">
-      En tant que responsable GMAO, vous avez un accès complet à l'application : gestion des demandes d'intervention, planification des bons de travail, supervision des équipements et des stocks, administration des utilisateurs et autres paramètres.
+      As a GMAO Manager, you have full access to the application: managing intervention requests, scheduling work orders, overseeing equipment and inventory, administering users, and configuring other settings.
     </div>
 
     <!-- Onglets -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
-      <v-tab value="connexion">Connexion</v-tab>
-      <v-tab value="dashboard">Tableau de bord</v-tab>
-      <v-tab value="di">Demandes d'intervention</v-tab>
-      <v-tab value="bt">Bons de travail</v-tab>
-      <v-tab value="equipements">Équipements</v-tab>
-      <v-tab value="stock">Stocks</v-tab>
-      <v-tab value="roles">Gestion des rôles</v-tab>
-      <v-tab value="donnees">Données secondaires</v-tab>
+      <v-tab value="connexion">Sign In</v-tab>
+      <v-tab value="dashboard">Dashboard</v-tab>
+      <v-tab value="di">Intervention Requests</v-tab>
+      <v-tab value="bt">Work Orders</v-tab>
+      <v-tab value="equipements">Equipment</v-tab>
+      <v-tab value="stock">Inventory</v-tab>
+      <v-tab value="roles">Role Management</v-tab>
+      <v-tab value="donnees">Secondary Data</v-tab>
     </v-tabs>
 
     <v-window v-model="tab">

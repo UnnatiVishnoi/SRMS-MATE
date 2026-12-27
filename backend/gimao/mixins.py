@@ -9,7 +9,7 @@ class ArchivableMixin(models.Model):
     Mixin générique pour rendre un modèle archivable.
     Ajoute automatiquement un champ 'archive' (BooleanField) en BDD.
     """
-    archive = models.BooleanField(default=False, help_text="Indique si l'élément est archivé")
+    archive = models.BooleanField(default=False, help_text="Indicates whether the item is archived")
 
     class Meta:
         abstract = True
@@ -37,7 +37,7 @@ class ArchivableViewSetMixin:
 
         if archive_value is None:
             return Response(
-                {"error": "Le champ 'archive' est requis."},
+                {"error": "The 'archive' field is required."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 

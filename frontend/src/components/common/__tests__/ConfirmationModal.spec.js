@@ -26,7 +26,7 @@ describe('ConfirmationModal.vue', () => {
     renderComponent({ modelValue: false })
     
     // Le texte de la modale ne doit pas être présent sur l'écran
-    expect(screen.queryByText('Confirmation requise')).toBeNull()
+    expect(screen.queryByText('Confirmation required')).toBeNull()
   })
 
   it('affiche le titre et le message quand la modale s\'ouvre', async () => {
@@ -49,7 +49,7 @@ describe('ConfirmationModal.vue', () => {
     const user = userEvent.setup()
 
     // Le bouton a le texte "Confirmer" par défaut
-    const confirmButton = await screen.findByRole('button', { name: /Confirmer/i })
+    const confirmButton = await screen.findByRole('button', { name: /Confirm/i })
     await user.click(confirmButton)
 
     expect(emitted().confirm).toBeTruthy()
@@ -61,7 +61,7 @@ describe('ConfirmationModal.vue', () => {
     const user = userEvent.setup()
 
     // Le bouton a le texte "Annuler" par défaut
-    const cancelButton = await screen.findByRole('button', { name: /Annuler/i })
+    const cancelButton = await screen.findByRole('button', { name: /Cancel/i })
     await user.click(cancelButton)
 
     // Vérifie qu'il envoie l'événement d'annulation standard

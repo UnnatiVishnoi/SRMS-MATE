@@ -1,59 +1,59 @@
 <template>
   <div class="doc-page">
     <div class="text-body-1 font-weight-bold mb-2">
-      Tableau de bord
+      Dashboard
     </div>
 
     <div class="text-body-2 mb-4">
-      Après la connexion, votre tableau de bord s'affiche automatiquement.
-      Il centralise les informations essentielles liées à votre activité.
+      After signing in, your dashboard is displayed automatically.
+      It centralizes the essential information related to your activity.
       <br /><br />
 
       <template v-if="role === 'Opérateur prod'">
-        En haut de l'écran, vous trouverez plusieurs indicateurs :
+        At the top of the screen, you will find several indicators:
         <br /><br />
 
-        - <strong>Vos DI</strong> : nombre total de Demandes d'Intervention que vous avez créées.<br />
-        - <strong>Vos DI en attente</strong> : demandes qui n'ont pas encore été traitées par le Responsable GMAO.<br />
-        - <strong>Vos DI acceptées</strong> : demandes validées et en attente d'un diagnostic ou d'une prise en charge.<br /><br />
+        - <strong>Your DIs</strong>: the total number of Intervention Requests you have created.<br />
+        - <strong>Your Pending DIs</strong>: requests that have not yet been processed by the GMAO Manager.<br />
+        - <strong>Your Accepted DIs</strong>: approved requests awaiting a diagnostic or assignment.<br /><br />
 
-        Le tableau de bord donne également accès aux principales fonctionnalités directement sous forme de sections :
+        The dashboard also provides access to the main features directly as sections:
         <br /><br />
 
-        - Un panneau dédié à vos Demandes d'Intervention, détaillé dans l'onglet
-        <em>Demande d'Intervention &gt; Consulter vos DI</em>.<br />
+        - A panel dedicated to your Intervention Requests, described in the
+        <em>Intervention Request &gt; Viewing Your DIs</em> tab.<br />
 
-        - Une liste des équipements de l'entreprise, décrite dans l'onglet
-        <em>Équipements &gt; Liste des équipements</em>.<br /><br />
+        - A list of the company's equipment, described in the
+        <em>Equipment &gt; Equipment List</em> tab.<br /><br />
       </template>
 
       <template v-else>
-        En haut de l'écran, vous trouverez vos statistiques :
+        At the top of the screen, you will find your statistics:
         <br /><br />
 
-        - <strong>Vos BT</strong> : bons de travail qui vous sont assignés.<br />
-        - <strong>Vos BT en cours</strong> : bons de travail que vous avez démarrés.<br />
-        - <strong>Vos BT terminés</strong> : interventions achevées.<br /><br />
+        - <strong>Your Work Orders</strong>: work orders assigned to you.<br />
+        - <strong>Your Work Orders In Progress</strong>: work orders you have started.<br />
+        - <strong>Your Completed Work Orders</strong>: finished interventions.<br /><br />
 
-        Le tableau de bord donne également accès à vos outils de travail via un menu latéral :
+        The dashboard also gives access to your work tools through a side menu:
         <br /><br />
         
-        - <strong>Tableau de bord</strong> : retour à l'accueil.<br />
-        - <strong>Équipements</strong> : accès à tous les équipements.<br />
-        - <strong>Demandes d'interventions (DI)</strong> : accès à toutes les demandes d'interventions.<br />
-        - <strong>Bons de travail (BT)</strong> : accès à tous les bons de travail.<br />
-        - <strong>Stocks</strong> : accès à la gestion/consultation des pièces.<br /><br />
+        - <strong>Dashboard</strong>: return to the home page.<br />
+        - <strong>Equipment</strong>: access to all equipment.<br />
+        - <strong>Intervention Requests (DI)</strong>: access to all intervention requests.<br />
+        - <strong>Work Orders (BT)</strong>: access to all work orders.<br />
+        - <strong>Inventory</strong>: access to viewing and managing parts.<br /><br />
 
-        Sur la page principale se trouve la liste de <strong>Vos BT</strong> qui vous sont assignés, ainsi que la liste des équipements.<br /><br />
+        The main page displays the list of <strong>Your Work Orders</strong> assigned to you, as well as the equipment list.<br /><br />
       </template>
 
-      Le contenu affiché dépend des droits attribués à votre compte.
+      The content displayed depends on the permissions granted to your account.
     </div>
 
-    <ZoomImage :src="require('@/assets/images/notices/Dashboard/operateur.png')" alt="Tableau de bord" v-if="role === 'Opérateur prod'"/>
-    <ZoomImage :src="require('@/assets/images/notices/Dashboard/technicien-prod.png')" alt="Tableau de bord" v-if="role === 'Technicien prod'"/>
-    <ZoomImage :src="require('@/assets/images/notices/Dashboard/technicien-maintenance.png')" alt="Tableau de bord" v-if="role === 'Technicien maintenance'"/>
-    <ZoomImage :src="require('@/assets/images/notices/Dashboard/responsable.png')" alt="Tableau de bord" v-if="role === 'Responsable GMAO'"/>
+    <ZoomImage :src="require('@/assets/images/notices/Dashboard/operateur.png')" alt="Dashboard" v-if="role === 'Opérateur prod'"/>
+    <ZoomImage :src="require('@/assets/images/notices/Dashboard/technicien-prod.png')" alt="Dashboard" v-if="role === 'Technicien prod'"/>
+    <ZoomImage :src="require('@/assets/images/notices/Dashboard/technicien-maintenance.png')" alt="Dashboard" v-if="role === 'Technicien maintenance'"/>
+    <ZoomImage :src="require('@/assets/images/notices/Dashboard/responsable.png')" alt="Dashboard" v-if="role === 'Responsable GMAO'"/>
   </div>
 </template>
 

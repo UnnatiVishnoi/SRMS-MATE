@@ -2,12 +2,12 @@ from django.core.management.base import BaseCommand
 from tasks.updateBtStatus import update_bt_status
 
 class Command(BaseCommand):
-    help = 'Lance la mise à jour des compteurs (Cron manuel)'
+    help = 'Run work order status updates (manual cron)'
 
     def handle(self, *args, **options):
-        self.stdout.write("Lancement du cron update_bt_status...")
+        self.stdout.write("Running update_bt_status cron...")
         try:
             update_bt_status()
-            self.stdout.write(self.style.SUCCESS("Cron terminé avec succès."))
+            self.stdout.write(self.style.SUCCESS("Cron completed successfully."))
         except Exception as e:
-            self.stdout.write(self.style.ERROR(f"Erreur lors de l'exécution du cron : {str(e)}"))
+            self.stdout.write(self.style.ERROR(f"Error running cron: {str(e)}"))

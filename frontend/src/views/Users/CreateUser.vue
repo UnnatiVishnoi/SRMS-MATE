@@ -1,25 +1,26 @@
 <template>
-	<v-app>
-		<v-main>
-			<v-container>
-				<v-alert v-if="loadingData" type="info" variant="tonal" class="mb-4">
-					<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
-					Chargement des données...
-				</v-alert>
+	<div class="sh-page sh-form-page">
+		<div class="sh-eyebrow mb-4">Access control</div>
+		<v-alert v-if="loadingData" type="info" variant="tonal" class="mb-4">
+			<v-progress-circular indeterminate size="20" class="mr-2"></v-progress-circular>
+			Loading data...
+		</v-alert>
 
-				<UserForm
-					v-if="!loadingData"
-					title="Créer un utilisateur"
-					submit-button-text="Créer l'utilisateur"
-					submit-button-color="success"
-					:roles="roles"
-					@created="handleCreated"
-					@close="handleClose"
-				/>
-			</v-container>
-		</v-main>
-	</v-app>
+		<UserForm
+			v-if="!loadingData"
+			title="Create User"
+			submit-button-text="Create User"
+			submit-button-color="success"
+			:roles="roles"
+			@created="handleCreated"
+			@close="handleClose"
+		/>
+	</div>
 </template>
+
+<style scoped>
+.sh-form-page { max-width: 960px; }
+</style>
 
 <script setup>
 import { onMounted, ref } from 'vue';
@@ -40,7 +41,7 @@ const fetchData = async () => {
 		const rolesResponse = await api.get('roles/');
 		roles.value = Array.isArray(rolesResponse) ? rolesResponse : [];
 	} catch (error) {
-		console.error('Erreur lors du chargement des rôles:', error);
+		console.error('Error loading roles:', error);
 	} finally {
 		loadingData.value = false;
 	}

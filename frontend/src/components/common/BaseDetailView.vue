@@ -194,7 +194,7 @@ const props = defineProps({
   },
   backButtonText: {
     type: String,
-    default: 'Retour'
+    default: 'Back'
   },
   backButtonColor: {
     type: String,
@@ -216,7 +216,7 @@ const props = defineProps({
   },
   editButtonText: {
     type: String,
-    default: 'Modifier'
+    default: 'Edit'
   },
   editButtonColor: {
     type: String,
@@ -234,7 +234,7 @@ const props = defineProps({
   },
   deleteButtonText: {
     type: String,
-    default: 'Supprimer'
+    default: 'Delete'
   },
   deleteButtonColor: {
     type: String,
@@ -252,7 +252,7 @@ const props = defineProps({
   },
   loadingMessage: {
     type: String,
-    default: 'Chargement...'
+    default: 'Loading...'
   },
   errorMessage: {
     type: String,
@@ -342,7 +342,7 @@ const formatLabel = (key) => {
 
 const formatValue = (value) => {
   if (value === null || value === undefined) return '-';
-  if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   if (typeof value === 'object') return JSON.stringify(value);
   if (value === '') return '-';
   return value;

@@ -1,81 +1,84 @@
 <template>
-  <BaseListView
-    :title="title"
-    :headers="headers"
-    :items="displayedUsers"
-    :loading="loading"
-    :error-message="resolvedErrorMessage"
-    :show-search="true"
-    :show-create-button="false"
-    :search-value="searchQuery"
-    :items-per-page="-1"
-    :hide-default-footer="true"
-    no-data-icon="mdi-account-off"
-    :internal-search="false"
-    @clear-error="errorMessage = ''"
-    @row-click="goToAfficherUser($event.id)"
-    @search="handleSearch"
-  >
-    <template #before-table>
-      <v-card elevation="1" class="rounded-lg pa-3 mb-4 role-filter-card">
-        <div class="d-flex align-center justify-space-between flex-wrap gap-2">
-          <div class="text-subtitle-1 font-weight-bold text-primary">Filtrer par rôle</div>
-          <v-chip-group
-            v-model="selectedRole"
-            mandatory
-            selected-class="text-primary"
-            class="role-chip-group"
-          >
-            <v-chip
-              v-for="role in roles"
-              :key="role.id ?? 'all'"
-              :value="role.id"
-              variant="outlined"
-              size="small"
+  <div class="sh-page">
+    <div class="sh-eyebrow mb-4">Access control</div>
+
+    <BaseListView
+      :title="title"
+      :headers="headers"
+      :items="displayedUsers"
+      :loading="loading"
+      :error-message="resolvedErrorMessage"
+      :show-search="true"
+      :show-create-button="false"
+      title-class="sh-title"
+      subtitle-class="sh-subtitle"
+      card-class="rounded-lg"
+      fluid
+      :search-value="searchQuery"
+      :items-per-page="-1"
+      :hide-default-footer="true"
+      no-data-icon="mdi-account-off"
+      :internal-search="false"
+      @clear-error="errorMessage = ''"
+      @row-click="goToAfficherUser($event.id)"
+      @search="handleSearch"
+    >
+      <template #before-table>
+        <v-card class="pa-4 mb-4 role-filter-card">
+          <div class="d-flex align-center justify-space-between flex-wrap ga-3">
+            <div class="sh-section-title">Filter by Role</div>
+            <v-chip-group
+              v-model="selectedRole"
+              mandatory
+              selected-class="text-primary"
+              class="role-chip-group"
             >
-              {{ role.label }}
-            </v-chip>
-          </v-chip-group>
-        </div>
-      </v-card>
-    </template>
+              <v-chip
+                v-for="role in roles"
+                :key="role.id ?? 'all'"
+                :value="role.id"
+                variant="outlined"
+                size="small"
+              >
+                {{ role.label }}
+              </v-chip>
+            </v-chip-group>
+          </div>
+        </v-card>
+      </template>
 
-    <template #item.role="{ item }">
-      <v-chip variant="outlined" size="small" color="primary">
-        {{ item.role || '-' }}
-      </v-chip>
-    </template>
+      <template #item.role="{ item }">
+        <span class="sh-badge sh-badge--info">{{ item.role || '-' }}</span>
+      </template>
 
-    <template #item.actif="{ item }">
-      <v-chip
-        variant="outlined"
-        size="small"
-        :color="item.actif ? 'success' : 'grey'"
-      >
-        {{ item.actif ? 'Oui' : 'Non' }}
-      </v-chip>
-    </template>
+      <template #item.actif="{ item }">
+        <span class="sh-badge" :class="item.actif ? 'sh-badge--success' : 'sh-badge--neutral'">
+          <span class="sh-dot" style="background: currentColor;" />
+          {{ item.actif ? 'Yes' : 'No' }}
+        </span>
+      </template>
 
-    <template #after-table>
-      <ServerPaginationControls
-        :page="currentPage"
-        :page-size="pageSize"
-        :page-count="totalPages"
-        :total-items="totalItems"
-        item-label-singular="utilisateur"
-        item-label-plural="utilisateurs"
-        :reserve-fab-space="store.getters.hasPermission('user:create')"
-        @update:page="currentPage = $event"
-        @update:page-size="pageSize = $event"
-      />
-    </template>
-  </BaseListView>
+      <template #after-table>
+        <ServerPaginationControls
+          :page="currentPage"
+          :page-size="pageSize"
+          :page-count="totalPages"
+          :total-items="totalItems"
+          item-label-singular="user"
+          item-label-plural="users"
+          :reserve-fab-space="store.getters.hasPermission('user:create')"
+          @update:page="currentPage = $event"
+          @update:page-size="pageSize = $event"
+        />
+      </template>
+    </BaseListView>
 
-  <FloatingCreateButton
-    :visible="store.getters.hasPermission('user:create')"
-    :tooltip="createButtonText"
-    @click="goToCreerUser"
-  />
+    <FloatingCreateButton
+      :visible="store.getters.hasPermission('user:create')"
+      :tooltip="createButtonText"
+      @click="goToCreerUser"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -90,8 +93,8 @@ import { useApi } from '@/composables/useApi';
 import { usePaginatedList } from '@/composables/usePaginatedList';
 import { API_BASE_URL } from '@/utils/constants';
 
-const title = 'Gestion des comptes';
-const createButtonText = 'Créer un nouvel utilisateur';
+const title = 'Account Management';
+const createButtonText = 'Create New User';
 
 const router = useRouter();
 const store = useStore();
@@ -101,14 +104,14 @@ const api = useApi(API_BASE_URL);
 const rolesApi = useApi(API_BASE_URL);
 
 const errorMessage = ref('');
-const roles = ref([{ id: null, label: 'Tous' }]);
+const roles = ref([{ id: null, label: 'All' }]);
 const selectedRole = ref(null);
 
 const baseHeaders = [
-  { title: "Nom d'utilisateur", value: 'nomUtilisateur', sortable: true, align: 'start' },
-  { title: 'Nom', value: 'nom', sortable: true, align: 'start' },
-  { title: 'Rôle', value: 'role', sortable: true, align: 'center' },
-  { title: 'Actif', value: 'actif', sortable: true, align: 'end' },
+  { title: 'Username', value: 'nomUtilisateur', sortable: true, align: 'start' },
+  { title: 'Name', value: 'nom', sortable: true, align: 'start' },
+  { title: 'Role', value: 'role', sortable: true, align: 'center' },
+  { title: 'Active', value: 'actif', sortable: true, align: 'end' },
 ];
 
 const headers = computed(() => {
@@ -163,10 +166,10 @@ const loadRoles = async () => {
         .filter((role) => role.label)
       : [];
 
-    roles.value = [{ id: null, label: 'Tous' }, ...roleItems];
+    roles.value = [{ id: null, label: 'All' }, ...roleItems];
   } catch (error) {
-    roles.value = [{ id: null, label: 'Tous' }];
-    errorMessage.value = 'Erreur lors du chargement des rôles.';
+    roles.value = [{ id: null, label: 'All' }];
+    errorMessage.value = 'Error loading roles.';
   }
 };
 
@@ -187,13 +190,5 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.role-filter-card {
-  background-color: var(--card-bg-color);
-  transition: background-color 0.2s ease;
-}
-
-.role-chip-group {
-  max-width: 100%;
-}
-
+.role-chip-group { max-width: 100%; }
 </style>

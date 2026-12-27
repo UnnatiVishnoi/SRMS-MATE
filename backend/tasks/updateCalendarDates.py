@@ -16,7 +16,7 @@ def update_calendar_counters():
     compteurs_calendaires = Compteur.objects.filter(type='Calendaire', equipement__archive=False)
     
     if not compteurs_calendaires.exists():
-        print("Aucun compteur calendaire trouvé.")
+        print("No calendar counters found.")
         return
     
     # Calculer le nombre de jours depuis 1/1/1 jusqu'à aujourd'hui
@@ -24,10 +24,10 @@ def update_calendar_counters():
     aujourd_hui = datetime.datetime.now()
     jours_ecoules = (aujourd_hui - base_date).days
     
-    print(f"Date de base: {base_date}")
-    print(f"Aujourd'hui: {aujourd_hui}")
-    print(f"Nombre de jours écoulés: {jours_ecoules}")
-    print(f"Nombre de compteurs à mettre à jour: {compteurs_calendaires.count()}")
+    print(f"Base date: {base_date}")
+    print(f"Today: {aujourd_hui}")
+    print(f"Days elapsed: {jours_ecoules}")
+    print(f"Number of counters to update: {compteurs_calendaires.count()}")
     print("-" * 60)
     
     # Mettre à jour chaque compteur
@@ -37,15 +37,15 @@ def update_calendar_counters():
         compteur.valeurCourante = jours_ecoules
         compteurs_updates.append(compteur)
         
-        print(f"Compteur {compteur.id} ({compteur.nomCompteur}) - {compteur.equipement.designation}")
-        print(f"  Ancienne valeur: {ancien_val}")
-        print(f"  Nouvelle valeur: {jours_ecoules}")
+        print(f"Counter {compteur.id} ({compteur.nomCompteur}) - {compteur.equipement.designation}")
+        print(f"  Old value: {ancien_val}")
+        print(f"  New value: {jours_ecoules}")
     
     # Sauvegarder tous les compteurs
     Compteur.objects.bulk_update(compteurs_updates, ['valeurCourante'], batch_size=100)
     
     print("-" * 60)
-    print(f"✓ {len(compteurs_updates)} compteur(s) calendaire(s) mis à jour avec succès!")
+    print(f"✓ {len(compteurs_updates)} calendar counter(s) updated successfully!")
     print("-" * 60)
 
 

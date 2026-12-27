@@ -23,7 +23,7 @@ export function getStatusColor(code) {
  * @returns  {string} Le libellé du statut
  */
 export function getStatusLabel(code) {
-  return EQUIPMENT_STATUS[code] || "Inconnu";
+  return EQUIPMENT_STATUS[code] || "Unknown";
 }
 
 
@@ -55,9 +55,9 @@ export function getInterventionStatusColor(statusCode) {
  * @returns {string} La date formatée
  */
 export function formatDate(dateString) {
-  if (!dateString) return "Non spécifié";
+  if (!dateString) return "Not specified";
   const date = new Date(dateString);
-  return date.toLocaleDateString("fr-FR", {
+  return date.toLocaleDateString("en-US", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -70,9 +70,9 @@ export function formatDate(dateString) {
  * @returns {string} La date et l'heure formatées
  */
 export function formatDateTime(dateString) {
-  if (!dateString) return "Non spécifié";
+  if (!dateString) return "Not specified";
   const date = new Date(dateString);
-  return date.toLocaleString("fr-FR", {
+  return date.toLocaleString("en-US", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -89,7 +89,7 @@ export function formatDateTime(dateString) {
  * @returns {string} La durée formatée
  */
 export function formatDuration(duration) {
-  if (!duration) return "Non spécifié";
+  if (!duration) return "Not specified";
 
   const rawValue = String(duration).trim();
   const match = rawValue.match(/^(?:(\d+)\s+)?(\d+):([0-5]\d)(?::([0-5]\d)(?:\.\d+)?)?$/);
@@ -158,5 +158,5 @@ export const formatCalendarDate = (value) => {
 
   if (isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("fr-FR", { timeZone: 'UTC' });
+  return date.toLocaleDateString("en-US", { timeZone: 'UTC' });
 };

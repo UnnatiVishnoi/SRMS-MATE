@@ -39,7 +39,7 @@ describe('BaseDetailView.vue', () => {
         
         expect(wrapper.text()).toContain('Détails du test');
         const backBtn = wrapper.find('button');
-        expect(backBtn.text()).toContain('Retour');
+        expect(backBtn.text()).toContain('Back');
         
         await backBtn.trigger('click');
         expect(mockRouter.go).toHaveBeenCalledWith(-1);

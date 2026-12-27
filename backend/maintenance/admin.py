@@ -79,7 +79,7 @@ class DemandeInterventionAdmin(ArchivableAdminMixin, admin.ModelAdmin):
         ('Identification', {
             'fields': ('nom', 'commentaire')
         }),
-        ('Statut', {
+        ('Status', {
             'fields': ('statut', 'statut_suppose')
         }),
         ('Relations', {
@@ -112,16 +112,16 @@ class BonTravailAdmin(ArchivableAdminMixin, admin.ModelAdmin):
         ('Identification', {
             'fields': ('nom', 'type', 'diagnostic', 'commentaire')
         }),
-        ('Statut', {
+        ('Status', {
             'fields': ('statut', 'commentaire_refus_cloture')
         }),
-        ('Planification', {
+        ('Scheduling', {
             'fields': ('date_prevue', 'duree_previsionnelle', 'date_debut', 'date_fin')
         }),
         ('Relations', {
             'fields': ('demande_intervention', 'responsable', 'utilisateur_assigne')
         }),
-        ('Pièces & clôture', {
+        ('Parts & closure', {
             'fields': ('pieces_recuperees', 'date_recuperation', 'date_cloture', 'date_assignation'),
             'classes': ('collapse',)
         }),

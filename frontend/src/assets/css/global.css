@@ -1,22 +1,22 @@
 :root {
-  --primary-color: #5d5fef;
+  --primary-color: #0d9488;
   --active-text-color: #ffffff;
-  --text-color: #151d48;
-  --hover-color: #f5f5f5;
+  --text-color: #0f172a;
+  --hover-color: #f1f5f9;
   --card-bg-color: #ffffff;
-  --button-bg-color: #f1f5ff;
-  --text-primary-color: #05004e;
-  --text-dark-color: #3c3c3c;
+  --button-bg-color: #e6f7f5;
+  --text-primary-color: #0f172a;
+  --text-dark-color: #334155;
 }
 
 [data-theme='dark'] {
-  --primary-color: #5d5fef;
+  --primary-color: #2dd4bf;
   --active-text-color: #ffffff;
   --text-color: #e5e7eb;
-  --hover-color: #2a3448;
+  --hover-color: #1e293b;
   --card-bg-color: #1b2435;
-  --button-bg-color: #2b3650;
-  --text-primary-color: #c7d2fe;
+  --button-bg-color: #164e48;
+  --text-primary-color: #99f6e4;
   --text-dark-color: #d1d5db;
 }
 

@@ -1,29 +1,32 @@
 <template>
-  <BaseListView :title="title" :items="modelEquipments" :loading="loading" :error-message="errorMessage"
-    :headers="TABLE_HEADERS.MODEL_EQUIPMENTS" @row-click="goToModelEquipmentDetail($event.id)"
-    @create-button-click="goToModelEquipmentCreation" :show-create-button="false">
+  <div class="sh-page">
+    <div class="sh-eyebrow mb-4">Reference data</div>
+    <BaseListView :title="title" :items="modelEquipments" :loading="loading" :error-message="errorMessage"
+      :headers="TABLE_HEADERS.MODEL_EQUIPMENTS" title-class="sh-title" subtitle-class="sh-subtitle"
+      card-class="rounded-lg" fluid @row-click="goToModelEquipmentDetail($event.id)"
+      @create-button-click="goToModelEquipmentCreation" :show-create-button="false">
 
-    <template #item.fabricant="{ item }">
-      {{ item.fabricant?.nom }}
-    </template>
+      <template #item.fabricant="{ item }">
+        <span class="sh-badge sh-badge--neutral">{{ item.fabricant?.nom || '-' }}</span>
+      </template>
 
+      <template #item.action="{ item }" v-if="store.getters.hasPermission('eqmod:viewDetail')">
+        <v-btn icon size="small" variant="text" @click.stop="goToModelEquipmentDetail(item.id)">
+          <v-icon>mdi-eye</v-icon>
+        </v-btn>
+      </template>
 
-    <template #item.action="{ item }" v-if="store.getters.hasPermission('eqmod:viewDetail')">
-      <v-btn icon size="small" @click.stop="goToModelEquipmentDetail(item.id)">
-        <v-icon>mdi-eye</v-icon>
-      </v-btn>
-    </template>
+    </BaseListView>
 
-  </BaseListView>
-
-  <!-- Bouton flottant en bas à droite -->
-  <v-btn color="primary" size="large" icon class="floating-add-button" elevation="4" v-if="store.getters.hasPermission('eqmod:create')"
-    @click="goToModelEquipmentCreation">
-    <v-icon size="large">mdi-plus</v-icon>
-    <v-tooltip activator="parent" location="left">
-      {{ createButtonText }}
-    </v-tooltip>
-  </v-btn>
+    <!-- Floating create action -->
+    <v-btn color="primary" size="large" icon class="floating-add-button" elevation="4" v-if="store.getters.hasPermission('eqmod:create')"
+      @click="goToModelEquipmentCreation">
+      <v-icon size="large">mdi-plus</v-icon>
+      <v-tooltip activator="parent" location="left">
+        {{ createButtonText }}
+      </v-tooltip>
+    </v-btn>
+  </div>
 </template>
 
 <script setup>
@@ -35,13 +38,13 @@ import { API_BASE_URL, TABLE_HEADERS } from '@/utils/constants';
 import { useRouter } from 'vue-router';
 
 // Données
-const title = 'Liste des modèles d\'équipements';
+const title = 'Equipment Model List';
 const api = useApi(API_BASE_URL);
 const modelEquipments = ref([]);
 const loading = ref(true);
 const errorMessage = ref('');
 const router = useRouter();
-const createButtonText = 'Créer un nouveau modèle d\'équipement';
+const createButtonText = 'Create New Equipment Model';
 const store = useStore();
 
 
@@ -57,7 +60,7 @@ const loadModelEquipments = async () => {
     modelEquipments.value = await api.get('modele-equipements/');
     loading.value = false;
   } catch (error) {
-    errorMessage.value = 'Erreur lors du chargement des modèles d\'équipements.';
+    errorMessage.value = 'Error loading equipment models.';
   } finally {
     loading.value = false;
   }

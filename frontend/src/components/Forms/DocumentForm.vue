@@ -1,75 +1,81 @@
 <template>
-	<div>
-		<v-row
+	<div class="sh-documents">
+		<div v-if="documents.length === 0" class="sh-empty sh-doc-empty">
+			<div class="sh-empty-icon"><v-icon icon="mdi-file-document-outline" size="24" /></div>
+			<div class="sh-section-title">No documents attached</div>
+			<p class="sh-subtitle">Add a document to associate files with this record.</p>
+		</div>
+
+		<div
 			v-for="(doc, index) in documents"
 			:key="index"
-			dense
-			class="mb-2"
+			class="sh-doc-row mb-3"
 		>
-			<v-col cols="12" md="3">
-				<FormField
-					:model-value="doc.nomDocument"
-					@update:modelValue="(value) => updateDocument(index, { nomDocument: value })"
-					:field-name="`document_nom_${index}`"
-					label="Nom"
-					placeholder="Nom du document"
-					clearable
-				/>
-			</v-col>
-			
-			<v-col cols="12" md="3">
-				<FormSelect
-					:model-value="doc.typeDocument_id"
-					@update:modelValue="(value) => updateDocument(index, { typeDocument_id: value })"
-					:field-name="`document_type_${index}`"
-					label="Type"
-					:items="typeDocuments"
-					item-title="nomTypeDocument"
-					item-value="id"
-					placeholder="Sélectionner un type"
-					:rules="[v => !!v || 'Le type est requis']"
-				/>
-			</v-col>
-
-			<v-col cols="12" md="5">
-				<FormFileInput
-					:model-value="doc.file"
-					@update:modelValue="(value) => updateDocument(index, { file: value })"
-					:name="`document_file_${index}`"
-					label="Fichier"
-				/>
-				<div v-if="doc.existingFileName" class="mt-1 text-caption text-grey">
-					Fichier actuel: {{ doc.existingFileName }}
-				</div>
-			</v-col>
-
-			<v-col cols="12" md="1" class="d-flex align-center justify-center">
+			<div class="d-flex align-center justify-space-between mb-3">
+				<span class="sh-section-title">Document {{ index + 1 }}</span>
 				<v-btn
-					icon="mdi-delete"
+					icon="mdi-delete-outline"
 					size="small"
+					variant="text"
 					color="error"
 					@click="openDeleteModal(index)"
 				/>
-			</v-col>
-		</v-row>
+			</div>
 
-		<v-row dense>
-			<v-col cols="12">
-				<v-btn variant="outlined" color="primary" size="small" @click="addDocument">
-					<v-icon left>mdi-plus</v-icon>
-					Ajouter un document
-				</v-btn>
-			</v-col>
-		</v-row>
+			<v-row dense>
+				<v-col cols="12" md="4">
+					<FormField
+						:model-value="doc.nomDocument"
+						@update:modelValue="(value) => updateDocument(index, { nomDocument: value })"
+						:field-name="`document_nom_${index}`"
+						label="Name"
+						placeholder="Document name"
+						clearable
+					/>
+				</v-col>
+				
+				<v-col cols="12" md="4">
+					<FormSelect
+						:model-value="doc.typeDocument_id"
+						@update:modelValue="(value) => updateDocument(index, { typeDocument_id: value })"
+						:field-name="`document_type_${index}`"
+						label="Type"
+						:items="typeDocuments"
+						item-title="nomTypeDocument"
+						item-value="id"
+						placeholder="Select a type"
+						:rules="[v => !!v || 'Type is required']"
+					/>
+				</v-col>
 
-		<!-- Modale de confirmation de suppression -->
+				<v-col cols="12" md="4">
+					<FormFileInput
+						:model-value="doc.file"
+						@update:modelValue="(value) => updateDocument(index, { file: value })"
+						:name="`document_file_${index}`"
+						label="File"
+					/>
+					<div v-if="doc.existingFileName" class="mt-2">
+						<span class="sh-badge sh-badge--neutral">Current: {{ doc.existingFileName }}</span>
+					</div>
+				</v-col>
+			</v-row>
+		</div>
+
+		<div class="d-flex justify-start">
+			<v-btn variant="tonal" color="primary" size="small" prepend-icon="mdi-plus" @click="addDocument">
+				Add document
+			</v-btn>
+		</div>
+
+		<!-- Delete confirmation dialog -->
 		<ConfirmationModal
 			v-model="showDeleteModal"
 			type="error"
-			title="Supprimer le document"
-			message="Êtes-vous sûr de vouloir supprimer ce document ?\n\nCette action est irréversible."
-			confirm-text="Supprimer"
-			cancel-text="Annuler"
+			title="Delete document"
+			message="Are you sure you want to delete this document?\n\nThis action is irreversible."
+			confirm-text="Delete"
+			cancel-text="Cancel"
 			confirm-icon="mdi-delete"
 			:loading="deletingDoc"
 			@confirm="confirmDelete"
@@ -77,6 +83,27 @@
 		/>
 	</div>
 </template>
+
+<style scoped>
+.sh-doc-row {
+  padding: 16px 18px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+.sh-doc-empty {
+  border: 1px dashed var(--sh-border-strong);
+  border-radius: var(--sh-radius-sm);
+  margin-bottom: 16px;
+}
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { computed, provide, ref } from 'vue';
@@ -186,7 +213,7 @@ const confirmDelete = async () => {
 			const api = useApi(API_BASE_URL);
 			await api.remove(`documents/${doc.document_id}/`);
 		} catch (error) {
-			console.error('Erreur lors de la suppression du document:', error);
+			console.error('Error deleting the document:', error);
 		} finally {
 			deletingDoc.value = false;
 		}

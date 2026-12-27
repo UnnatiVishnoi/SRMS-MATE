@@ -1,6 +1,6 @@
 <template>
   <BaseForm
-    title="Modifier le compteur"
+    title="Edit Counter"
     :loading="loading"
     @submit="handleSubmit"
     @cancel="handleCancel"
@@ -10,7 +10,7 @@
         <v-col cols="12">
           <v-text-field
             v-model="form.nomCompteur"
-            label="Nom"
+            label="Name"
             variant="outlined"
             density="compact"
             :rules="[rules.required]"
@@ -22,7 +22,7 @@
         <v-col cols="12" md="6">
           <v-text-field
             v-model="form.unite"
-            label="Unité"
+            label="Unit"
             variant="outlined"
             density="compact"
             :rules="[rules.required]"
@@ -31,7 +31,7 @@
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="form.valeurCourante"
-            label="Valeur courante"
+            label="Current Value"
             variant="outlined"
             density="compact"
             type="number"
@@ -43,7 +43,7 @@
         <v-col cols="12" md="4">
           <v-switch
             v-model="form.estPrincipal"
-            label="Compteur principal"
+            label="Main Counter"
             color="primary"
             hide-details
           />
@@ -86,7 +86,7 @@ const form = ref({
 });
 
 const rules = {
-  required: (v) => !!v || "Ce champ est requis",
+  required: (v) => !!v || "This field is required",
 };
 
 onMounted(() => {
@@ -108,21 +108,21 @@ const handleSubmit = async () => {
 
     try {
       api.put(`compteurs/${props.counter.id}/`, changes);
-      sucessMessage = "Compteur mis à jour avec succès.";
+      sucessMessage = "Counter updated successfully.";
 
         emit("submit", { ...form.value });
     } catch (error) {
-      console.error("Erreur lors de la détection des changements :", error);
+      console.error("Error detecting changes:", error);
     } 
   } else {
 
     try {
       await api.post("compteurs/", { ...form.value });
-      sucessMessage = "Compteur créé avec succès.";
+      sucessMessage = "Counter created successfully.";
 
       emit("submit", { ...form.value });
     } catch (error) {
-      console.error("Erreur lors de la création du compteur :", error);
+      console.error("Error creating counter:", error);
     } 
     
     emit("submit", { ...form.value });

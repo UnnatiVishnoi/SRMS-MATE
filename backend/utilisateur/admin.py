@@ -32,25 +32,25 @@ class UtilisateurAdmin(admin.ModelAdmin):
     list_per_page = 25
     
     fieldsets = (
-        ('Informations de connexion', {
+        ('Login Information', {
             'fields': ('nomUtilisateur', 'email', 'role')
         }),
-        ('Informations personnelles', {
+        ('Personal Information', {
             'fields': ('prenom', 'nomFamille')
         }),
-        ('Statut du compte', {
+        ('Account Status', {
             'fields': ('actif', 'a_mot_de_passe', 'derniereConnexion', 'dateCreation')
         }),
     )
     
     add_fieldsets = (
-        ('Informations de connexion', {
+        ('Login Information', {
             'fields': ('nomUtilisateur', 'email', 'role')
         }),
-        ('Informations personnelles', {
+        ('Personal Information', {
             'fields': ('prenom', 'nomFamille')
         }),
-        ('Statut du compte', {
+        ('Account Status', {
             'fields': ('actif',)
         }),
     )
@@ -59,7 +59,7 @@ class UtilisateurAdmin(admin.ModelAdmin):
         """Indique si l'utilisateur a défini un mot de passe"""
         return obj.has_usable_password()
     a_mot_de_passe.boolean = True
-    a_mot_de_passe.short_description = 'Mot de passe défini'
+    a_mot_de_passe.short_description = 'Password set'
     
     def save_model(self, request, obj, form, change):
         """
@@ -76,8 +76,8 @@ class UtilisateurAdmin(admin.ModelAdmin):
             # Message d'information
             messages.success(
                 request,
-                f"Utilisateur '{obj.nomUtilisateur}' créé avec succès ! "
-                f"L'utilisateur devra définir son mot de passe lors de sa première connexion."
+                f"User '{obj.nomUtilisateur}' created successfully! "
+                f"The user will need to set their password on first login."
             )
         else:
             # Si c'est une modification, sauvegarde normalement
@@ -131,99 +131,99 @@ class PermissionAdmin(admin.ModelAdmin):
 
     def get_label(self, obj):
         FULL_LABELS = {
-            'di:viewList': 'Voir la liste des DI',
-            'di:viewDetail': "Voir le détail d'une DI",
-            'di:create': 'Créer une DI',
-            'di:editCreated': 'Modifier ses propres DI',
-            'di:editAll': 'Modifier toutes les DI',
-            'di:delete': 'Supprimer une DI',
-            'di:accept': 'Accepter une DI',
-            'di:refuse': 'Refuser une DI',
-            'di:transform': 'Transformer une DI en BT',
-            'bt:viewList': 'Voir la liste des BT',
-            'bt:viewDetail': "Voir le détail d'un BT",
-            'bt:create': 'Créer un BT',
-            'bt:editAll': 'Modifier tous les BT',
-            'bt:editAssigned': 'Modifier ses BT assignés',
-            'bt:delete': 'Supprimer un BT',
-            'bt:start': 'Démarrer un BT',
-            'bt:end': "Clôturer un BT",
-            'bt:refuse': 'Refuser un BT',
-            'bt:refuseClosure': "Refuser la clôture d'un BT",
-            'bt:acceptClosure': "Accepter la clôture d'un BT",
-            'bt:acceptConsumableRequest': 'Valider une demande de consommable',
-            'eq:viewList': 'Voir la liste des équipements',
-            'eq:viewDetail': "Voir le détail d'un équipement",
-            'eq:create': 'Créer un équipement',
-            'eq:edit': 'Modifier un équipement',
-            'eq:delete': 'Supprimer un équipement',
-            'cp:viewList': 'Voir la liste des compteurs',
-            'cp:viewDetail': "Voir le détail d'un compteur",
-            'cp:create': 'Créer un compteur',
-            'cp:edit': 'Modifier un compteur',
-            'cp:delete': 'Supprimer un compteur',
-            'mp:viewList': 'Voir la liste des maintenances préventives',
-            'mp:viewDetail': "Voir le détail d'une maintenance préventive",
-            'mp:create': 'Créer une maintenance préventive',
-            'mp:edit': 'Modifier une maintenance préventive',
-            'mp:delete': 'Supprimer une maintenance préventive',
-            'stock:view': 'Voir les stocks',
-            'cons:viewDetail': "Voir le détail d'un consommable",
-            'cons:create': 'Créer un consommable',
-            'cons:edit': 'Modifier un consommable',
-            'cons:delete': 'Supprimer un consommable',
-            'mag:viewList': 'Voir la liste des magasins',
-            'mag:viewDetail': "Voir le détail d'un magasin",
-            'mag:create': 'Créer un magasin',
-            'mag:edit': 'Modifier un magasin',
-            'mag:delete': 'Supprimer un magasin',
-            'user:viewList': 'Voir la liste des utilisateurs',
-            'user:viewDetail': "Voir le détail d'un utilisateur",
-            'user:create': 'Créer un utilisateur',
-            'user:edit': 'Modifier un utilisateur',
-            'user:disable': 'Désactiver un utilisateur',
-            'user:enable': 'Activer un utilisateur',
-            'user:delete': 'Supprimer un utilisateur',
-            'role:viewList': 'Voir la liste des rôles',
-            'role:viewDetail': "Voir le détail d'un rôle",
-            'role:create': 'Créer un rôle',
-            'role:edit': 'Modifier un rôle',
-            'role:delete': 'Supprimer un rôle',
-            'loc:viewList': 'Voir la liste des lieux',
-            'loc:viewDetail': "Voir le détail d'un lieu",
-            'loc:create': 'Créer un lieu',
-            'loc:edit': 'Modifier un lieu',
-            'loc:delete': 'Supprimer un lieu',
-            'sup:viewList': 'Voir la liste des fournisseurs',
-            'sup:viewDetail': "Voir le détail d'un fournisseur",
-            'sup:create': 'Créer un fournisseur',
-            'sup:edit': 'Modifier un fournisseur',
-            'sup:delete': 'Supprimer un fournisseur',
-            'man:viewList': 'Voir la liste des fabricants',
-            'man:viewDetail': "Voir le détail d'un fabricant",
-            'man:create': 'Créer un fabricant',
-            'man:edit': 'Modifier un fabricant',
-            'man:delete': 'Supprimer un fabricant',
-            'eqmod:viewList': "Voir la liste des modèles d'équipement",
-            'eqmod:viewDetail': "Voir le détail d'un modèle d'équipement",
-            'eqmod:create': "Créer un modèle d'équipement",
-            'eqmod:edit': "Modifier un modèle d'équipement",
-            'eqmod:delete': "Supprimer un modèle d'équipement",
-            'menu:view': 'Accéder au menu de navigation',
-            'menu:dataManagement': 'Accéder au menu Gestion des données',
-            'dash:display.bt': 'Afficher les BT sur le dashboard',
-            'dash:display.btAssigned': 'Afficher ses BT assignés sur le dashboard',
-            'dash:display.di': 'Afficher les DI sur le dashboard',
-            'dash:display.diCreated': 'Afficher ses DI créées sur le dashboard',
-            'dash:display.eq': 'Afficher les équipements sur le dashboard',
-            'dash:display.mag': 'Afficher les magasins sur le dashboard',
-            'dash:display.vertical': 'Afficher le dashboard en mode vertical',
-            'dash:stats.bt': 'Voir les statistiques de ses BT',
-            'dash:stats.di': 'Voir les statistiques de ses DI',
-            'dash:stats.full': 'Voir toutes les statistiques',
+            'di:viewList': 'View intervention requests',
+            'di:viewDetail': 'View intervention request details',
+            'di:create': 'Create an intervention request',
+            'di:editCreated': 'Edit own intervention requests',
+            'di:editAll': 'Edit all intervention requests',
+            'di:delete': 'Delete an intervention request',
+            'di:accept': 'Accept an intervention request',
+            'di:refuse': 'Reject an intervention request',
+            'di:transform': 'Convert an intervention request into a work order',
+            'bt:viewList': 'View work orders',
+            'bt:viewDetail': 'View work order details',
+            'bt:create': 'Create a work order',
+            'bt:editAll': 'Edit all work orders',
+            'bt:editAssigned': 'Edit assigned work orders',
+            'bt:delete': 'Delete a work order',
+            'bt:start': 'Start a work order',
+            'bt:end': 'Close a work order',
+            'bt:refuse': 'Reject a work order',
+            'bt:refuseClosure': 'Reject work order closure',
+            'bt:acceptClosure': 'Accept work order closure',
+            'bt:acceptConsumableRequest': 'Approve a consumable request',
+            'eq:viewList': 'View equipment',
+            'eq:viewDetail': 'View equipment details',
+            'eq:create': 'Create equipment',
+            'eq:edit': 'Edit equipment',
+            'eq:delete': 'Delete equipment',
+            'cp:viewList': 'View counters',
+            'cp:viewDetail': 'View counter details',
+            'cp:create': 'Create a counter',
+            'cp:edit': 'Edit a counter',
+            'cp:delete': 'Delete a counter',
+            'mp:viewList': 'View preventive maintenance',
+            'mp:viewDetail': 'View preventive maintenance details',
+            'mp:create': 'Create preventive maintenance',
+            'mp:edit': 'Edit preventive maintenance',
+            'mp:delete': 'Delete preventive maintenance',
+            'stock:view': 'View stock',
+            'cons:viewDetail': 'View consumable details',
+            'cons:create': 'Create a consumable',
+            'cons:edit': 'Edit a consumable',
+            'cons:delete': 'Delete a consumable',
+            'mag:viewList': 'View warehouses',
+            'mag:viewDetail': 'View warehouse details',
+            'mag:create': 'Create a warehouse',
+            'mag:edit': 'Edit a warehouse',
+            'mag:delete': 'Delete a warehouse',
+            'user:viewList': 'View users',
+            'user:viewDetail': 'View user details',
+            'user:create': 'Create a user',
+            'user:edit': 'Edit a user',
+            'user:disable': 'Disable a user',
+            'user:enable': 'Enable a user',
+            'user:delete': 'Delete a user',
+            'role:viewList': 'View roles',
+            'role:viewDetail': 'View role details',
+            'role:create': 'Create a role',
+            'role:edit': 'Edit a role',
+            'role:delete': 'Delete a role',
+            'loc:viewList': 'View locations',
+            'loc:viewDetail': 'View location details',
+            'loc:create': 'Create a location',
+            'loc:edit': 'Edit a location',
+            'loc:delete': 'Delete a location',
+            'sup:viewList': 'View suppliers',
+            'sup:viewDetail': 'View supplier details',
+            'sup:create': 'Create a supplier',
+            'sup:edit': 'Edit a supplier',
+            'sup:delete': 'Delete a supplier',
+            'man:viewList': 'View manufacturers',
+            'man:viewDetail': 'View manufacturer details',
+            'man:create': 'Create a manufacturer',
+            'man:edit': 'Edit a manufacturer',
+            'man:delete': 'Delete a manufacturer',
+            'eqmod:viewList': 'View equipment models',
+            'eqmod:viewDetail': 'View equipment model details',
+            'eqmod:create': 'Create an equipment model',
+            'eqmod:edit': 'Edit an equipment model',
+            'eqmod:delete': 'Delete an equipment model',
+            'menu:view': 'Access the navigation menu',
+            'menu:dataManagement': 'Access the Data Management menu',
+            'dash:display.bt': 'Display work orders on the dashboard',
+            'dash:display.btAssigned': 'Display assigned work orders on the dashboard',
+            'dash:display.di': 'Display intervention requests on the dashboard',
+            'dash:display.diCreated': 'Display own intervention requests on the dashboard',
+            'dash:display.eq': 'Display equipment on the dashboard',
+            'dash:display.mag': 'Display warehouses on the dashboard',
+            'dash:display.vertical': 'Display the dashboard in vertical mode',
+            'dash:stats.bt': 'View own work order statistics',
+            'dash:stats.di': 'View own intervention request statistics',
+            'dash:stats.full': 'View all statistics',
         }
         return FULL_LABELS.get(obj.nomPermission, obj.nomPermission)
-    get_label.short_description = 'Label lisible'
+    get_label.short_description = 'Readable label'
 
 class RolePermissionAdmin(admin.ModelAdmin):
     list_display = ('role', 'permission')

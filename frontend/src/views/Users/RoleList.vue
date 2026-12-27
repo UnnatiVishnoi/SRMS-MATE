@@ -1,114 +1,116 @@
 <template>
-  <v-app>
-    <v-main>
-      <v-container>
+  <div class="sh-page">
+    <div class="sh-page-header">
+      <div>
+        <div class="sh-eyebrow">Access control</div>
+        <h1 class="sh-title">Role Management</h1>
+        <p class="sh-subtitle">Define roles and assign permissions across the platform.</p>
+      </div>
+      <v-btn color="primary" prepend-icon="mdi-plus" @click="openCreateDialog">
+        New Role
+      </v-btn>
+    </div>
 
-        <!-- En-tête -->
-        <div class="d-flex align-center justify-space-between mb-4">
-          <h2 class="text-h5 font-weight-bold">Gestion des rôles</h2>
-          <v-btn color="primary" prepend-icon="mdi-plus" @click="openCreateDialog">
-            Nouveau rôle
-          </v-btn>
-        </div>
+    <!-- Loading -->
+    <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
+      <v-progress-circular indeterminate size="20" class="mr-2" />
+      Loading...
+    </v-alert>
 
-        <!-- Chargement -->
-        <v-alert v-if="loading" type="info" variant="tonal" class="mb-4">
-          <v-progress-circular indeterminate size="20" class="mr-2" />
-          Chargement...
-        </v-alert>
+    <!-- Error -->
+    <v-alert v-if="errorMessage" type="error" variant="tonal" class="mb-4" closable
+      @click:close="errorMessage = ''">
+      {{ errorMessage }}
+    </v-alert>
 
-        <!-- Erreur -->
-        <v-alert v-if="errorMessage" type="error" variant="tonal" class="mb-4" closable
-          @click:close="errorMessage = ''">
-          {{ errorMessage }}
-        </v-alert>
+    <!-- Success -->
+    <v-alert v-if="successMessage" type="success" variant="tonal" class="mb-4" closable
+      @click:close="successMessage = ''">
+      {{ successMessage }}
+    </v-alert>
 
-        <!-- Succès -->
-        <v-alert v-if="successMessage" type="success" variant="tonal" class="mb-4" closable
-          @click:close="successMessage = ''">
-          {{ successMessage }}
-        </v-alert>
+    <!-- Role cards -->
+    <v-row v-if="roles.length > 0">
+      <v-col v-for="role in roles" :key="role.id" cols="12" md="6" lg="4">
+        <v-card class="pa-5 d-flex flex-column role-card" style="min-height: 210px;">
+          <div class="d-flex align-center justify-space-between ga-2">
+            <span class="sh-section-title" style="font-size: 1rem;">{{ role.nomRole }}</span>
+            <span v-if="role.estDefaut" class="sh-badge sh-badge--info">Default</span>
+          </div>
 
-        <!-- Liste des rôles -->
-        <v-row>
-          <v-col v-for="role in roles" :key="role.id" cols="12" md="6" lg="6">
-            <v-card elevation="2" rounded height="220">
-              <v-card-title class="pt-3 pb-1">
-                <span class="text-body-1 font-weight-bold">{{ role.nomRole }}</span>
-              </v-card-title>
+          <div class="mt-2">
+            <span class="sh-badge sh-badge--neutral sh-numeric">
+              {{ role.permissions?.length || 0 }} permission(s)
+            </span>
+          </div>
 
-              <v-card-text class="pb-1">
-                <p class="text-body-2 text-medium-emphasis mb-2">
-                  {{ role.permissions?.length || 0 }} permission(s)
-                </p>
-                <div class="d-flex flex-wrap" style="gap: 6px; max-height: 60px; overflow: hidden;">
-                  <v-chip v-for="module in getModules(role.permissions)" :key="module" size="small" variant="outlined"
-                    color="secondary">
-                    {{ module }}
-                  </v-chip>
-                </div>
-                <span v-if="getModules(role.permissions).length > 1" class="text-caption text-primary"
-                  style="cursor: pointer;" @click="openEditDialog(role)">
-                  voir plus
-                </span>
-              </v-card-text>
+          <div class="d-flex flex-wrap ga-2 mt-3 role-modules">
+            <span v-for="module in getModules(role.permissions)" :key="module" class="sh-badge sh-badge--info">
+              {{ module }}
+            </span>
+          </div>
+          <span v-if="getModules(role.permissions).length > 1" class="sh-role-more" @click="openEditDialog(role)">
+            See more
+          </span>
 
-              <v-card-actions class="mt-auto">
-                <v-spacer />
-                <v-btn size="small" variant="text" color="primary" prepend-icon="mdi-pencil"
-                  @click="openEditDialog(role)">
-                  Modifier
-                </v-btn>
-                <v-btn size="small" variant="text" color="secondary" prepend-icon="mdi-content-copy"
-                  @click="dupliquerRole(role)">
-                  Dupliquer
-                </v-btn>
-                <v-btn v-if="!role.estDefaut" size="small" variant="text" color="error"
-                  prepend-icon="mdi-delete" @click="confirmDelete(role)">
-                  Supprimer
-                </v-btn>
-              </v-card-actions>
-            </v-card>
-          </v-col>
-        </v-row>
+          <v-spacer />
+          <div class="d-flex flex-wrap align-center justify-end ga-1 mt-4 pt-3 border-t-sh">
+            <v-btn size="small" variant="text" color="primary" prepend-icon="mdi-pencil"
+              @click="openEditDialog(role)">
+              Edit
+            </v-btn>
+            <v-btn size="small" variant="text" color="secondary" prepend-icon="mdi-content-copy"
+              @click="dupliquerRole(role)">
+              Duplicate
+            </v-btn>
+            <v-btn v-if="!role.estDefaut" size="small" variant="text" color="error"
+              prepend-icon="mdi-delete" @click="confirmDelete(role)">
+              Delete
+            </v-btn>
+          </div>
+        </v-card>
+      </v-col>
+    </v-row>
 
-        <!-- État vide -->
-        <v-sheet v-if="!loading && roles.length === 0" class="pa-8 text-center" elevation="1" rounded>
-          <v-icon size="48" color="grey">mdi-shield-off-outline</v-icon>
-          <p class="text-body-1 text-medium-emphasis mt-2">Aucun rôle trouvé.</p>
-        </v-sheet>
+    <!-- Empty state -->
+    <div v-else-if="!loading" class="sh-empty">
+      <div class="sh-empty-icon"><v-icon icon="mdi-shield-off-outline" size="24" /></div>
+      <div class="sh-section-title">No roles found</div>
+      <p class="sh-subtitle">Create a role to start assigning permissions.</p>
+    </div>
 
-      </v-container>
-    </v-main>
-
-    <!-- ===================== DIALOG CRÉATION / ÉDITION ===================== -->
+    <!-- Create / edit dialog -->
     <v-dialog v-model="dialog" max-width="800" persistent scrollable>
       <v-card class="d-flex flex-column" style="max-height: 90vh;">
-        <v-card-title class="pa-4 pb-2">
-          {{ isEdit ? 'Modifier le rôle' : 'Créer un rôle' }}
+        <v-card-title class="pa-5 pb-3">
+          <div>
+            <div class="sh-eyebrow mb-0">Access control</div>
+            <span class="sh-section-title" style="font-size: 1.1rem;">
+              {{ isEdit ? 'Edit Role' : 'Create Role' }}
+            </span>
+          </div>
         </v-card-title>
 
         <v-divider />
 
-        <v-card-text class="pa-4">
-
-          <!-- Nom et rang -->
-          <v-sheet class="pa-4 mb-4" elevation="1" rounded>
-            <h4 class="mb-3">Informations</h4>
+        <v-card-text class="pa-5">
+          <!-- Name -->
+          <v-sheet class="pa-4 mb-4">
+            <div class="sh-section-title mb-3">Information</div>
             <v-row dense>
               <v-col cols="12" md="8">
-                <v-text-field v-model="form.nomRole" label="Nom du rôle" placeholder="Technicien, Responsable..."
-                  variant="outlined" density="comfortable" :error-messages="formErrors.nomRole" />
+                <v-text-field v-model="form.nomRole" label="Role Name" placeholder="Technician, Supervisor..."
+                  variant="outlined" density="comfortable" color="primary" :error-messages="formErrors.nomRole" />
               </v-col>
             </v-row>
           </v-sheet>
 
           <!-- Permissions -->
-          <v-sheet class="pa-4" elevation="1" rounded>
+          <v-sheet class="pa-4">
             <div class="d-flex align-center justify-space-between mb-3">
-              <h4>Permissions</h4>
-              <span class="text-body-2 text-medium-emphasis">
-                {{ form.permissions_ids.length }} sélectionnée(s)
+              <div class="sh-section-title">Permissions</div>
+              <span class="sh-badge sh-badge--info sh-numeric">
+                {{ form.permissions_ids.length }} selected
               </span>
             </div>
 
@@ -119,46 +121,51 @@
             />
           </v-sheet>
 
-          <!-- Erreur formulaire -->
           <v-alert v-if="dialogError" type="error" variant="tonal" class="mt-3">
             {{ dialogError }}
           </v-alert>
-
         </v-card-text>
 
         <v-divider />
 
-        <v-card-actions class="pa-4 flex-wrap justify-end" style="gap: 8px;">
-          <v-btn variant="text" @click="closeDialog">Annuler</v-btn>
-          <v-btn v-if="isEdit" color="secondary" variant="outlined" :loading="saving"
+        <v-card-actions class="pa-4 flex-wrap justify-end ga-2">
+          <v-btn variant="outlined" @click="closeDialog">Cancel</v-btn>
+          <v-btn v-if="isEdit" variant="outlined" :loading="saving"
             prepend-icon="mdi-content-save-plus" @click="saveAsNewRole">
-            Enregistrer comme nouveau rôle
+            Save as New Role
           </v-btn>
           <v-btn color="primary" :loading="saving" @click="saveRole">
-            {{ isEdit ? 'Enregistrer' : 'Créer' }}
+            {{ isEdit ? 'Save' : 'Create' }}
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
-    <!-- ===================== DIALOG SUPPRESSION ===================== -->
+    <!-- Delete dialog -->
     <v-dialog v-model="deleteDialog" max-width="400">
       <v-card>
-        <v-card-title>Supprimer le rôle</v-card-title>
-        <v-card-text>
-          Voulez-vous vraiment supprimer le rôle <strong>{{ roleToDelete?.nomRole }}</strong> ?
-          Cette action est irréversible.
+        <v-card-title class="pa-5 pb-2"><span class="sh-section-title">Delete Role</span></v-card-title>
+        <v-card-text class="pa-5 pt-2">
+          Are you sure you want to delete the role <strong>{{ roleToDelete?.nomRole }}</strong>?
+          This action cannot be undone.
         </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn variant="text" @click="deleteDialog = false">Annuler</v-btn>
-          <v-btn color="error" :loading="deleting" @click="deleteRole">Supprimer</v-btn>
+        <v-card-actions class="pa-4 pt-0 justify-end ga-2">
+          <v-btn variant="outlined" @click="deleteDialog = false">Cancel</v-btn>
+          <v-btn color="error" :loading="deleting" @click="deleteRole">Delete</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-
-  </v-app>
+  </div>
 </template>
+
+<style scoped>
+.role-card { transition: border-color 150ms ease, box-shadow 150ms ease; }
+.role-card:hover { border-color: var(--sh-border-strong) !important; box-shadow: var(--sh-shadow-md) !important; }
+.role-modules { max-height: 62px; overflow: hidden; }
+.sh-role-more { font-size: 0.75rem; font-weight: 600; color: var(--sh-primary); cursor: pointer; margin-top: 8px; }
+.sh-role-more:hover { text-decoration: underline; }
+.border-t-sh { border-top: 1px solid var(--sh-border); }
+</style>
 
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -208,7 +215,7 @@ const fetchData = async () => {
     roles.value = Array.isArray(rolesRes) ? rolesRes : []
     allPermissions.value = Array.isArray(permsRes) ? permsRes : []
   } catch (e) {
-    errorMessage.value = 'Erreur lors du chargement des données.'
+    errorMessage.value = 'Error loading data.'
   } finally {
     loading.value = false
   }
@@ -263,7 +270,7 @@ const validateForm = () => {
   formErrors.value = { nomRole: '' }
 
   if (!form.value.nomRole.trim()) {
-    formErrors.value.nomRole = 'Le nom du rôle est requis.'
+    formErrors.value.nomRole = 'Role name is required.'
     valid = false
   }
   return valid
@@ -284,12 +291,12 @@ const saveRole = async () => {
 
     if (isEdit.value) {
       await api.put(`roles/${editingRoleId.value}/`, payload)
-      successMessage.value = 'Rôle modifié avec succès.'
+      successMessage.value = 'Role updated successfully.'
       setTimeout(() => { successMessage.value = '' }, 4000)
 
     } else {
       await api.post('roles/', payload)
-      successMessage.value = 'Rôle créé avec succès.'
+      successMessage.value = 'Role created successfully.'
       setTimeout(() => { successMessage.value = '' }, 4000)
 
     }
@@ -298,8 +305,8 @@ const saveRole = async () => {
     await fetchData()
   } catch (e) {
     dialogError.value = isEdit.value
-      ? 'Erreur lors de la modification du rôle.'
-      : 'Erreur lors de la création du rôle.'
+      ? 'Error updating role.'
+      : 'Error creating role.'
   } finally {
     saving.value = false
   }
@@ -311,7 +318,7 @@ const saveAsNewRole = async () => {
   saving.value = true
   dialogError.value = ''
   try {
-    const nouveauNom = prompt('Nom du nouveau rôle :', `Copie de ${form.value.nomRole}`)
+    const nouveauNom = prompt('Name of the new role:', `Copy of ${form.value.nomRole}`)
     if (!nouveauNom || !nouveauNom.trim()) {
       saving.value = false
       return
@@ -321,12 +328,12 @@ const saveAsNewRole = async () => {
       permissions_ids: form.value.permissions_ids
     }
     await api.post('roles/', payload)
-    successMessage.value = `Rôle "${nouveauNom}" créé avec succès.`
+    successMessage.value = `Role "${nouveauNom}" created successfully.`
     setTimeout(() => { successMessage.value = '' }, 4000)
     closeDialog()
     await fetchData()
   } catch (e) {
-    dialogError.value = 'Erreur lors de la création du nouveau rôle.'
+    dialogError.value = 'Error creating new role.'
   } finally {
     saving.value = false
   }
@@ -344,12 +351,12 @@ const deleteRole = async () => {
   deleting.value = true
   try {
     await api.remove(`roles/${roleToDelete.value.id}/`)
-    successMessage.value = `Rôle "${roleToDelete.value.nomRole}" supprimé.`
+    successMessage.value = `Role "${roleToDelete.value.nomRole}" deleted.`
     setTimeout(() => { successMessage.value = '' }, 4000)
     deleteDialog.value = false
     await fetchData()
   } catch (e) {
-    errorMessage.value = 'Erreur lors de la suppression. Le rôle est peut-être utilisé par des utilisateurs.'
+    errorMessage.value = 'Error deleting role. It may still be assigned to users.'
     deleteDialog.value = false
   } finally {
     deleting.value = false
@@ -359,13 +366,13 @@ const deleteRole = async () => {
 const dupliquerRole = async (role) => {
   try {
     const nouveau = await api.post(`roles/${role.id}/dupliquer/`, {
-      nomRole: `Copie de ${role.nomRole}`
+      nomRole: `Copy of ${role.nomRole}`
     })
-    successMessage.value = `Rôle "${nouveau.nomRole}" créé avec succès.`
+    successMessage.value = `Role "${nouveau.nomRole}" created successfully.`
     setTimeout(() => { successMessage.value = '' }, 4000)
     await fetchData()
   } catch (e) {
-    errorMessage.value = 'Erreur lors de la duplication du rôle.'
+    errorMessage.value = 'Error duplicating role.'
   }
 }
 

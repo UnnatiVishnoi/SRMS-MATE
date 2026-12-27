@@ -4,43 +4,43 @@
         <!-- CONNEXION -->
         <v-expansion-panel>
             <v-expansion-panel-title>
-                Connexion à l'application
+                Signing In to the Application
             </v-expansion-panel-title>
 
             <v-expansion-panel-text>
                 <div class="text-body-2 mb-4">
-                    <strong>Accéder à l'application :</strong><br /><br />
+                    <strong>Accessing the application:</strong><br /><br />
 
-                    Sur la page de connexion :<br />
-                    - Entrez votre nom d'utilisateur fourni par le responsable GMAO<br />
-                    - Cliquez sur <strong>Se connecter</strong>
+                    On the sign-in page:<br />
+                    - Enter the username provided by the GMAO Manager<br />
+                    - Click <strong>Sign In</strong>
                 </div>
 
-                <ZoomImage v-if="loginImg1" :src="loginImg1" alt="Page de connexion" />
+                <ZoomImage v-if="loginImg1" :src="loginImg1" alt="Sign-in page" />
 
                 <div class="text-body-2 mb-4">
-                    <strong>Première connexion :</strong><br /><br />
-                    Lors de votre première connexion, vous devrez définir un mot de passe afin de sécuriser votre
-                    compte.
+                    <strong>First sign-in:</strong><br /><br />
+                    On your first sign-in, you will need to set a password to secure your
+                    account.
                 </div>
 
-                <ZoomImage v-if="loginImg3" :src="loginImg3" alt="Définition du mot de passe" />
+                <ZoomImage v-if="loginImg3" :src="loginImg3" alt="Setting your password" />
 
                 <v-divider class="my-4" />
 
                 <div class="text-body-2 mb-4">
-                    <strong>Connexion classique :</strong><br /><br />
-                    Si un mot de passe est déjà défini :<br />
-                    - Un champ mot de passe apparaît après avoir cliqué sur <strong>Se
-                        connecter</strong><br />
-                    - Saisissez votre mot de passe<br />
-                    - Cliquez à nouveau sur <strong>Se connecter</strong>
+                    <strong>Standard sign-in:</strong><br /><br />
+                    If a password is already set:<br />
+                    - A password field appears after clicking <strong>Sign
+                        In</strong><br />
+                    - Enter your password<br />
+                    - Click <strong>Sign In</strong> again
                 </div>
 
-                <ZoomImage v-if="loginImg2" :src="loginImg2" alt="Connexion classique" />
+                <ZoomImage v-if="loginImg2" :src="loginImg2" alt="Standard sign-in" />
 
                 <div class="text-body-2">
-                    Une fois connecté, vous accédez à votre <strong>tableau de bord</strong>, adapté à votre rôle.
+                    Once signed in, you are taken to your <strong>dashboard</strong>, tailored to your role.
                 </div>
             </v-expansion-panel-text>
         </v-expansion-panel>
@@ -48,21 +48,21 @@
         <!-- DÉCONNEXION -->
         <v-expansion-panel>
             <v-expansion-panel-title>
-                Déconnexion
+                Signing Out
             </v-expansion-panel-title>
 
             <v-expansion-panel-text>
                 <div class="text-body-2">
-                    Si vous souhaitez vous déconnecter :
+                    To sign out:
                     <br /><br />
-                    - Revenez au tableau de bord via le fil d'Ariane en haut de l'écran<br />
-                    - Cliquez sur <strong>Tableau de bord</strong><br />
-                    - En bas à gauche, cliquez sur le bouton <strong>Déconnexion</strong><br /><br />
+                    - Return to the dashboard using the breadcrumb at the top of the screen<br />
+                    - Click <strong>Dashboard</strong><br />
+                    - At the bottom left, click the <strong>Sign Out</strong> button<br /><br />
 
-                    Vous serez alors automatiquement déconnecté de l'application.
+                    You will then be automatically signed out of the application.
                 </div>
 
-                <ZoomImage v-if="logoutImg" :src="logoutImg" alt="Bouton déconnexion" />
+                <ZoomImage v-if="logoutImg" :src="logoutImg" alt="Sign Out button" />
             </v-expansion-panel-text>
         </v-expansion-panel>
 

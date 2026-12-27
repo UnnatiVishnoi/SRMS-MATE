@@ -17,7 +17,7 @@
 				</v-avatar>
 
 				<div style="min-width: 0;">
-					<div class="text-body-1 font-weight-medium">Photo de profil</div>
+					<div class="text-body-1 font-weight-medium">Profile photo</div>
 					<div class="caption" :class="photoError ? 'error--text' : 'grey--text'">
 						{{ photoError || photoFileLabel }}
 					</div>
@@ -26,20 +26,20 @@
 
 			<div class="d-flex align-center profil-pic-actions">
 				<template v-if="hasPhoto">
-					<v-btn icon size="small" title="Supprimer la photo" @click.stop="deletePhoto">
+					<v-btn icon size="small" title="Delete photo" @click.stop="deletePhoto">
 						<v-icon>mdi-delete</v-icon>
 					</v-btn>
 
-					<v-btn icon size="small" title="Télécharger la photo" @click.stop="downloadPhoto">
+					<v-btn icon size="small" title="Download photo" @click.stop="downloadPhoto">
 						<v-icon>mdi-download</v-icon>
 					</v-btn>
 
-					<v-btn icon size="small" title="Modifier la photo" @click.stop="triggerPhotoPicker">
+					<v-btn icon size="small" title="Edit photo" @click.stop="triggerPhotoPicker">
 						<v-icon>mdi-pencil</v-icon>
 					</v-btn>
 				</template>
 
-				<v-btn v-else icon size="small" title="Téléverser une photo" @click.stop="triggerPhotoPicker">
+				<v-btn v-else icon size="small" title="Upload photo" @click.stop="triggerPhotoPicker">
 					<v-icon>mdi-upload</v-icon>
 				</v-btn>
 			</div>
@@ -98,7 +98,7 @@ const photoFileLabel = computed(() => {
 	if (props.existingPhotoPath && !removeExistingPhoto.value) {
 		return props.existingPhotoPath.split('/').pop();
 	}
-	return 'Aucun fichier';
+	return 'No file';
 });
 
 // Y a-t-il une photo affichée ?
@@ -126,7 +126,7 @@ const setPhotoFile = (file) => {
 	}
 
 	if (!file.type || !file.type.startsWith('image/')) {
-		photoError.value = 'Le fichier doit être une image.';
+		photoError.value = 'The file must be an image.';
 		return;
 	}
 
@@ -151,7 +151,7 @@ const downloadPhoto = () => {
 		? props.modelValue.name
 		: props.existingPhotoPath
 			? props.existingPhotoPath.split('/').pop()
-			: 'photo-profil';
+			: 'profile-photo';
 	
 	const link = document.createElement('a');
 	link.href = url;

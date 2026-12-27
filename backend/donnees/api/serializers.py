@@ -145,10 +145,10 @@ class DocumentSerializer(serializers.ModelSerializer):
             try:
                 attrs['typeDocument'] = TypeDocument.objects.get(id=int(attrs['typeDocument_id']))
             except Exception:
-                raise serializers.ValidationError({'typeDocument_id': 'TypeDocument invalide.'})
+                raise serializers.ValidationError({'typeDocument_id': 'Invalid TypeDocument.'})
 
         if attrs.get('typeDocument') is None:
-            raise serializers.ValidationError({'typeDocument': 'Le champ typeDocument (ou typeDocument_id) est requis.'})
+            raise serializers.ValidationError({'typeDocument': 'The typeDocument (or typeDocument_id) field is required.'})
 
         return attrs
 

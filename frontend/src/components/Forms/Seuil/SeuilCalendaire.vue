@@ -5,7 +5,7 @@
         v-model="derniereIntervention"
         field-name="derniereIntervention"
         type="date"
-        label="Dernière intervention"
+        label="Last intervention"
         @update:model-value="onInputChange"
       />
     </v-col>
@@ -17,7 +17,7 @@
             v-model="ecart"
             field-name="ecartInterventions"
             type="number"
-            label="Écart"
+            label="Interval"
             placeholder="0"
             min="0"
             @update:model-value="onInputChange"
@@ -27,7 +27,7 @@
           <FormSelect
             v-model="unite"
             field-name="uniteIntervalle"
-            label="Unité"
+            label="Unit"
             :items="UNITES"
             item-title="label"
             item-value="value"
@@ -39,7 +39,7 @@
 
     <v-col cols="12" md="4">
       <div>
-        <label class="field-label">Prochaine maintenance</label>
+        <label class="field-label">Next maintenance</label>
         <v-text-field
           :key="prochaine"
           :model-value="prochaine"
@@ -59,11 +59,11 @@ import { ref, computed, watch } from "vue";
 import { FormField, FormSelect } from "@/components/common";
 
 const UNITES = [
-  { label: "Heures",   value: "hours"  },
-  { label: "Jours",    value: "days"   },
-  { label: "Semaines", value: "weeks"  },
-  { label: "Mois",     value: "months" },
-  { label: "Années",   value: "years"  },
+  { label: "Hours",   value: "hours"  },
+  { label: "Days",    value: "days"   },
+  { label: "Weeks",   value: "weeks"  },
+  { label: "Months",  value: "months" },
+  { label: "Years",   value: "years"  },
 ];
 
 const props = defineProps({

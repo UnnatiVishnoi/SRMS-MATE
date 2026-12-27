@@ -15,6 +15,7 @@ from .serializers import (
     UtilisateurSerializer,
     UtilisateurCreateSerializer,
     UtilisateurDetailSerializer,
+    RegisterSerializer,
     UtilisateurSimpleSerializer,
     LogSerializer,
     LoginSerializer,
@@ -45,7 +46,7 @@ class RoleViewSet(GimaoModelViewSet):
         role = self.get_object()
         if role.estDefaut:
             return Response(
-                {"detail": f"Le rôle « {role.nomRole} » est un rôle par défaut et ne peut pas être supprimé."},
+                {"detail": f"The role '{role.nomRole}' is a default role and cannot be deleted."},
                 status=status.HTTP_403_FORBIDDEN
             )
         return super().destroy(request, *args, **kwargs)
@@ -54,12 +55,12 @@ class RoleViewSet(GimaoModelViewSet):
     def dupliquer(self, request, pk=None):
         """Crée une copie du rôle avec toutes ses permissions. Body optionnel : { "nomRole": "Nouveau nom" }"""
         role = self.get_object()
-        nouveau_nom = request.data.get('nomRole', f'Copie de {role.nomRole}')
+        nouveau_nom = request.data.get('nomRole', f'Copy of {role.nomRole}')
         
         # Vérifier que le nom n'existe pas déjà
         if Role.objects.filter(nomRole=nouveau_nom).exists():
             return Response(
-                {"detail": f"Un rôle avec le nom '{nouveau_nom}' existe déjà."},
+                {"detail": f"A role named '{nouveau_nom}' already exists."},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -166,6 +167,20 @@ class UtilisateurViewSet(GimaoModelViewSet):
             return UtilisateurDetailSerializer
         return UtilisateurSerializer
 
+    # ---------- PUBLIC REGISTRATION ----------
+    @action(detail=False, methods=['post'])
+    def register(self, request):
+        """Self-registration for new accounts; assigns the least-privileged default role."""
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        token = create_token(user)
+        return Response({
+            "message": "Account created successfully",
+            "utilisateur": UtilisateurSerializer(user).data,
+            "token": token,
+        }, status=status.HTTP_201_CREATED)
+
     # ---------- LOGIN ----------
     @action(detail=False, methods=['post'])
     def exists(self, request):
@@ -175,14 +190,14 @@ class UtilisateurViewSet(GimaoModelViewSet):
         nomUtilisateur = request.data.get('nomUtilisateur')
         message = ""
         if not nomUtilisateur:
-            return Response({"detail": "nomUtilisateur est requis"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "nomUtilisateur is required"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             user = Utilisateur.objects.get(nomUtilisateur=nomUtilisateur, actif=True)
             exists = user.has_usable_password()
         except Utilisateur.DoesNotExist:
             exists = False
-            message = "Utilisateur inconnu ou inactif"
+            message = "Unknown or inactive user"
 
         return Response({"existe": exists, "message": message}, status=status.HTTP_200_OK)
 
@@ -202,20 +217,20 @@ class UtilisateurViewSet(GimaoModelViewSet):
         try:
             user = Utilisateur.objects.get(nomUtilisateur=nomUtilisateur, actif=True)
         except Utilisateur.DoesNotExist:
-            return Response({"detail": "Utilisateur inconnu ou inactif"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"detail": "Unknown or inactive user"}, status=status.HTTP_401_UNAUTHORIZED)
 
         if not user.has_usable_password() and user.premiere_connexion():
             return Response({
                 "besoinDefinirMotDePasse": True,
                 "nomUtilisateur": user.nomUtilisateur,
-                "message": "Première connexion : veuillez définir votre mot de passe"
+                "message": "First login: please set your password"
             }, status=status.HTTP_200_OK)
 
         if not motDePasse or motDePasse.strip() == '':
-            return Response({"detail": "Mot de passe requis", "error": True}, status=status.HTTP_403_FORBIDDEN)
+            return Response({"detail": "Password required", "error": True}, status=status.HTTP_403_FORBIDDEN)
 
         if not user.check_password(motDePasse):
-            return Response({"detail": "Mot de passe incorrect", "error": True}, status=status.HTTP_403_FORBIDDEN)
+            return Response({"detail": "Incorrect password", "error": True}, status=status.HTTP_403_FORBIDDEN)
 
         from django.utils import timezone
         user.derniereConnexion = timezone.now()
@@ -224,7 +239,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         token = create_token(user)
 
         return Response({
-            "message": "Connexion réussie",
+            "message": "Login successful",
             "besoinDefinirMotDePasse": False,
             "utilisateur": UtilisateurSerializer(user).data,
             "token": token,
@@ -246,17 +261,17 @@ class UtilisateurViewSet(GimaoModelViewSet):
         try:
             user = Utilisateur.objects.get(nomUtilisateur=nomUtilisateur, actif=True)
         except Utilisateur.DoesNotExist:
-            return Response({"detail": "Utilisateur inconnu ou inactif"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "Unknown or inactive user"}, status=status.HTTP_404_NOT_FOUND)
 
         if user.has_usable_password():
             return Response(
-                {"detail": "Cet utilisateur a déjà un mot de passe. Utilisez l'endpoint de changement de mot de passe."},
+                {"detail": "This user already has a password. Use the password change endpoint."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         if not user.premiere_connexion():
             return Response(
-                {"detail": "Cet utilisateur s'est déjà connecté. Utilisez l'endpoint de changement de mot de passe."},
+                {"detail": "This user has already logged in. Use the password change endpoint."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -268,7 +283,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         token = create_token(user)
 
         return Response({
-            "message": "Mot de passe défini avec succès. Vous pouvez maintenant vous connecter.",
+            "message": "Password set successfully. You can now log in.",
             "utilisateur": UtilisateurSerializer(user).data,
             "token": token
         }, status=status.HTTP_200_OK)
@@ -306,18 +321,18 @@ class UtilisateurViewSet(GimaoModelViewSet):
             if perms_perso or perms_role:
                 user.set_password(nouveau)
                 user.save()
-                return Response({"message": "Mot de passe mis à jour avec succès"}, status=status.HTTP_200_OK)
+                return Response({"message": "Password updated successfully"}, status=status.HTTP_200_OK)
 
         if not user.has_usable_password():
             return Response(
-                {"detail": "Cet utilisateur n'a pas encore de mot de passe."},
+                {"detail": "This user does not have a password yet."},
                 status=status.HTTP_400_BAD_REQUEST
             )
         if not user.check_password(ancien):
-            return Response({"detail": "Ancien mot de passe incorrect"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "Incorrect current password"}, status=status.HTTP_400_BAD_REQUEST)
         user.set_password(nouveau)
         user.save()
-        return Response({"message": "Mot de passe mis à jour avec succès"}, status=status.HTTP_200_OK)
+        return Response({"message": "Password updated successfully"}, status=status.HTTP_200_OK)
         
     # ---------- PERMISSIONS PERSONNALISÉES (SCRUM-159) ----------
 
@@ -359,7 +374,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
 
         if not isinstance(permissions_ids, list):
             return Response(
-                {"detail": "permissions_ids doit être une liste"},
+                {"detail": "permissions_ids must be a list"},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -367,7 +382,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         permissions = Permission.objects.filter(id__in=permissions_ids)
         if len(permissions) != len(permissions_ids):
             return Response(
-                {"detail": "Une ou plusieurs permissions sont introuvables"},
+                {"detail": "One or more permissions were not found"},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -377,7 +392,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
             UtilisateurPermission.objects.create(utilisateur=user, permission=perm)
 
         return Response({
-            "message": f"{len(permissions)} permissions personnalisées définies pour {user.nomUtilisateur}",
+            "message": f"{len(permissions)} custom permissions set for {user.nomUtilisateur}",
             "permissions": PermissionSerializer(permissions, many=True).data
         }, status=status.HTTP_200_OK)
 
@@ -393,7 +408,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         count = UtilisateurPermission.objects.filter(utilisateur=user).delete()[0]
 
         return Response({
-            "message": f"Permissions personnalisées supprimées. {user.nomUtilisateur} utilise maintenant les permissions du rôle '{user.role.nomRole}'.",
+            "message": f"Custom permissions removed. {user.nomUtilisateur} now uses the permissions of the '{user.role.nomRole}' role.",
             "permissions": PermissionSerializer(user.role.permissions.all(), many=True).data
         }, status=status.HTTP_200_OK)
 
@@ -404,7 +419,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         auth = request.headers.get("Authorization")
 
         if not auth or not auth.startswith("Bearer "):
-            return Response({"detail": "Token manquant"}, status=401)
+            return Response({"detail": "Missing token"}, status=401)
 
         token = auth.split(" ")[1]
         token_hash = hashlib.sha256(token.encode()).hexdigest()
@@ -418,7 +433,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         except ApiToken.DoesNotExist:
             pass  # On ne révèle rien pour la sécurité
 
-        return Response({"detail": "Déconnexion réussie"}, status=status.HTTP_200_OK)
+        return Response({"detail": "Logout successful"}, status=status.HTTP_200_OK)
     
     @action(detail=False, methods=['get'])
     def techniciens(self, request):
@@ -428,7 +443,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         """
         technicien_roles = Role.objects.filter(nomRole__istartswith='Technicien')
         if not technicien_roles.exists():
-            return Response({"detail": "Aucun rôle 'Technicien' trouvé"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "No 'Technicien' role found"}, status=status.HTTP_404_NOT_FOUND)
 
         techniciens = Utilisateur.objects.filter(role__in=technicien_roles, actif=True).order_by('nomUtilisateur')
         serializer = UtilisateurSimpleSerializer(techniciens, many=True)

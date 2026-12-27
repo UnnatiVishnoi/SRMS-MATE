@@ -1,0 +1,50 @@
+# Render Web Service (free 512 MB) — Django REST + WhiteNoise static assets.
+# Local Docker Compose continues to use Dockerfile.dev / Dockerfile.prod.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8000 \
+    MEDIA_ROOT=/app/media
+
+WORKDIR /app
+
+# default-libmysqlclient-dev is kept because requirements.txt still includes
+# mysqlclient for local MySQL/MariaDB development.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    default-libmysqlclient-dev \
+    build-essential \
+    pkg-config \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+RUN mkdir -p "${MEDIA_ROOT}/cron_logs" && touch "${MEDIA_ROOT}/cron_logs/cron.log"
+
+EXPOSE 8000
+
+# No hardcoded local MySQL hostname, no makemigrations at deploy, no cron daemon in web dyno.
+# Migrations + initial roles/permissions run automatically on every deploy.
+# Superuser is created only when DJANGO_SUPERUSER_USERNAME/PASSWORD are supplied.
+# 2 workers x 2 threads keeps memory within Render's 512 MB free instance.
+CMD ["sh", "-c", "\
+mkdir -p \"${MEDIA_ROOT}/cron_logs\" && touch \"${MEDIA_ROOT}/cron_logs/cron.log\" && \
+python manage.py migrate --noinput && \
+python manage.py init_data && \
+python manage.py collectstatic --noinput && \
+if [ -n \"$DJANGO_SUPERUSER_USERNAME\" ] && [ -n \"$DJANGO_SUPERUSER_PASSWORD\" ]; then \
+  python manage.py createsuperuser --no-input || true; \
+fi && \
+exec gunicorn gimao.wsgi:application \
+  --bind 0.0.0.0:${PORT:-8000} \
+  --workers ${GUNICORN_WORKERS:-2} \
+  --threads 2 \
+  --max-requests 500 \
+  --max-requests-jitter 50 \
+  --timeout 120 \
+  --access-logfile -"]

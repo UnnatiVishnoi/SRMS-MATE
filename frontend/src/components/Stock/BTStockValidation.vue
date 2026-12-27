@@ -1,15 +1,18 @@
 <template>
-  <v-card class="rounded-lg pa-4" elevation="1">
+  <v-card class="pa-5">
     <div class="mb-4">
-      <h1 class="text-h4 text-primary">BT en attente de mise de côté</h1>
-      <p class="text-subtitle-1 stock-summary mb-0">
-        {{ pendingCount }} BT en attente, {{ reservedCount }} BT mis de côté, {{ recoveredCount }} BT récupérés
-      </p>
+      <div class="sh-eyebrow">Parts reservation</div>
+      <h2 class="sh-section-title" style="font-size: 1.1rem;">Work Orders Awaiting Parts Reservation</h2>
+      <div class="d-flex align-center flex-wrap ga-2 mt-2">
+        <span class="sh-badge sh-badge--warning">{{ pendingCount }} pending</span>
+        <span class="sh-badge sh-badge--info">{{ reservedCount }} reserved</span>
+        <span class="sh-badge sh-badge--success">{{ recoveredCount }} recovered</span>
+      </div>
     </div>
 
     <v-text-field
       v-model="searchInput"
-      placeholder="Rechercher un bon ou un consommable..."
+      placeholder="Search a work order or consumable..."
       prepend-inner-icon="mdi-magnify"
       variant="outlined"
       density="compact"
@@ -21,15 +24,18 @@
 
     <v-card-text class="pt-0 px-0 pb-0">
       <!-- Loading -->
-      <div v-if="loading" class="text-center py-4">
+      <div v-if="loading" class="text-center py-6">
         <v-progress-circular indeterminate color="primary" size="32" />
       </div>
 
-      <!-- Liste vide -->
-      <v-alert v-else-if="pendingCount === 0 && reservedCount === 0 && recoveredCount === 0"
-        type="success" variant="tonal" icon="mdi-check-circle">
-        Aucun bon de travail en attente de mise de côté
-      </v-alert>
+      <!-- Empty list -->
+      <div v-else-if="pendingCount === 0 && reservedCount === 0 && recoveredCount === 0" class="sh-empty">
+        <div class="sh-empty-icon">
+          <v-icon icon="mdi-check-circle-outline" size="24" />
+        </div>
+        <div class="sh-section-title">All caught up</div>
+        <p class="sh-subtitle">No work orders awaiting parts reservation</p>
+      </div>
 
       <v-alert v-if="stockError" type="warning" variant="tonal" icon="mdi-alert-circle" class="mb-3">
         {{ stockError }}
@@ -40,10 +46,8 @@
         <div v-if="pendingBons.length > 0" class="bt-section">
           <button type="button" class="section-toggle" @click="toggleSection('pending')">
             <div class="section-toggle-content">
-              <div class="section-title mb-0">En attente</div>
-              <v-chip size="small" color="primary" variant="tonal">
-                {{ pendingBons.length }} BT
-              </v-chip>
+              <div class="sh-section-title section-title">Pending</div>
+              <span class="sh-badge sh-badge--warning">{{ pendingBons.length }} WO</span>
             </div>
             <v-icon size="20" class="section-toggle-icon">
               {{ isSectionCollapsed('pending') ? 'mdi-chevron-down' : 'mdi-chevron-up' }}
@@ -60,14 +64,14 @@
                         <v-icon color="primary" size="20" class="mr-3">mdi-wrench</v-icon>
                         <div class="bt-info">
                           <span class="bt-name">{{ bt.nom }}</span>
-                          <span class="bt-date">Date : {{ formatDate(bt.date_assignation) }}</span>
+                          <span class="bt-date">Date: {{ formatDate(bt.date_assignation) }}</span>
                         </div>
                       </v-col>
                       <v-col cols="4" class="text-right">
                         <div class="bt-title-metrics">
-                          <v-chip size="small" color="primary" variant="tonal">
-                            {{ getReservedCount(bt) }}/{{ getTotalCount(bt) }} préparé(s)
-                          </v-chip>
+                          <span class="sh-badge sh-badge--info">
+                            {{ getReservedCount(bt) }}/{{ getTotalCount(bt) }} reserved
+                          </span>
                         </div>
                       </v-col>
                     </v-row>
@@ -93,7 +97,7 @@
                               class="consommable-status consommable-status--reserved"
                             >
                               <v-icon size="14">mdi-check-circle</v-icon>
-                              Mis de côté
+                              Reserved
                             </span>
                             <v-tooltip v-else location="top">
                               <template #activator="{ props: tooltipProps }">
@@ -104,11 +108,11 @@
                                   <v-icon size="14">mdi-clock-outline</v-icon>
                                 </span>
                               </template>
-                              À préparer
+                              To be reserved
                             </v-tooltip>
                           </div>
                           <v-list-item-subtitle class="text-caption consommable-meta">
-                          Quantité demandée : {{ cons.quantite }}
+                          Requested quantity: {{ cons.quantite }}
                         </v-list-item-subtitle>
                           <div v-if="isReserved(cons) && getReservationEntries(cons).length > 0" class="reservation-list">
                             <v-chip
@@ -136,7 +140,7 @@
                                   @click="requestDistribute(bt, cons)"
                                 >
                                   <v-icon size="18" class="mr-1">mdi-package-variant-closed</v-icon>
-                                Mettre de côté
+                                Set aside
                                   </v-btn>
                               </span>
                             </template>
@@ -156,7 +160,7 @@
                                 <v-icon size="18">mdi-pencil</v-icon>
                               </v-btn>
                             </template>
-                            Modifier la mise de côté
+                            Edit reservation
                           </v-tooltip>
                         </template>
                       </v-list-item>
@@ -166,7 +170,7 @@
                       <v-btn color="primary" variant="flat" size="small" :loading="distributingAll === bt.id"
                         @click="requestReserveAll(bt)">
                         <v-icon size="18" class="mr-1">mdi-check-all</v-icon>
-                        Tout mettre de côté
+                        Reserve all
                       </v-btn>
                     </div>
                   </v-expansion-panel-text>
@@ -179,10 +183,8 @@
         <div v-if="reservedBons.length > 0" class="bt-section">
           <button type="button" class="section-toggle" @click="toggleSection('reserved')">
             <div class="section-toggle-content">
-              <div class="section-title mb-0">Mis de côté</div>
-              <v-chip size="small" color="success" variant="tonal">
-                {{ reservedBons.length }} BT
-              </v-chip>
+              <div class="sh-section-title section-title">Reserved</div>
+              <span class="sh-badge sh-badge--success">{{ reservedBons.length }} WO</span>
             </div>
             <v-icon size="20" class="section-toggle-icon">
               {{ isSectionCollapsed('reserved') ? 'mdi-chevron-down' : 'mdi-chevron-up' }}
@@ -199,13 +201,11 @@
                         <v-icon color="success" size="20" class="mr-3">mdi-check-circle</v-icon>
                         <div class="bt-info">
                           <span class="bt-name">{{ bt.nom }}</span>
-                          <span class="bt-date">Date : {{ formatDate(bt.date_assignation) }}</span>
+                          <span class="bt-date">Date: {{ formatDate(bt.date_assignation) }}</span>
                         </div>
                       </v-col>
                       <v-col cols="4" class="text-right">
-                        <v-chip size="small" color="success" variant="tonal">
-                          Mis de côté
-                        </v-chip>
+                        <span class="sh-badge sh-badge--success">Reserved</span>
                       </v-col>
                     </v-row>
                   </v-expansion-panel-title>
@@ -224,11 +224,11 @@
                             </v-list-item-title>
                             <span class="consommable-status consommable-status--reserved">
                               <v-icon size="14">mdi-check-circle</v-icon>
-                              Mis de côté
+                              Reserved
                             </span>
                           </div>
                           <v-list-item-subtitle class="text-caption consommable-meta">
-                          Quantité demandée : {{ cons.quantite }}
+                          Requested quantity: {{ cons.quantite }}
                         </v-list-item-subtitle>
                         <div v-if="getReservationEntries(cons).length > 0" class="reservation-list">
                           <v-chip
@@ -257,7 +257,7 @@
                                 <v-icon size="18">mdi-pencil</v-icon>
                               </v-btn>
                             </template>
-                            Modifier la mise de côté
+                            Edit reservation
                           </v-tooltip>
                         </template>
                       </v-list-item>
@@ -265,11 +265,11 @@
                     <div class="d-flex justify-end mt-3 pt-3 border-t ga-2">
                       <v-btn color="error" variant="outlined" size="small" @click="requestCancelReserve(bt)">
                         <v-icon size="18" class="mr-1">mdi-close</v-icon>
-                        Annuler
+                        Cancel
                       </v-btn>
                       <v-btn color="success" variant="flat" size="small" @click="requestSetRecupere(bt)">
                         <v-icon size="18" class="mr-1">mdi-check</v-icon>
-                        Valider le retrait
+                        Confirm pickup
                       </v-btn>
                     </div>
                   </v-expansion-panel-text>
@@ -282,10 +282,8 @@
         <div v-if="recoveredBons.length > 0" class="bt-section">
           <button type="button" class="section-toggle" @click="toggleSection('recovered')">
             <div class="section-toggle-content">
-              <div class="section-title mb-0">Récupérés</div>
-              <v-chip size="small" color="success" variant="tonal">
-                {{ recoveredBons.length }} BT
-              </v-chip>
+              <div class="sh-section-title section-title">Recovered</div>
+              <span class="sh-badge sh-badge--info">{{ recoveredBons.length }} WO</span>
             </div>
             <v-icon size="20" class="section-toggle-icon">
               {{ isSectionCollapsed('recovered') ? 'mdi-chevron-down' : 'mdi-chevron-up' }}
@@ -302,13 +300,11 @@
                         <v-icon color="success" size="20" class="mr-3">mdi-check-circle</v-icon>
                         <div class="bt-info">
                           <span class="bt-name">{{ bt.nom }}</span>
-                          <span class="bt-date">Date : {{ formatDate(bt.date_assignation) }}</span>
+                          <span class="bt-date">Date: {{ formatDate(bt.date_assignation) }}</span>
                         </div>
                       </v-col>
                       <v-col cols="4" class="text-right">
-                        <v-chip size="small" color="success" variant="tonal">
-                          Pièces récupérées
-                        </v-chip>
+                        <span class="sh-badge sh-badge--success">Parts recovered</span>
                       </v-col>
                     </v-row>
                   </v-expansion-panel-title>
@@ -325,7 +321,7 @@
                           {{ cons.designation }}
                         </v-list-item-title>
                         <v-list-item-subtitle class="text-caption">
-                          Quantité demandée : {{ cons.quantite }}
+                          Requested quantity: {{ cons.quantite }}
                         </v-list-item-subtitle>
                         <div v-if="getReservationEntries(cons).length > 0" class="reservation-list">
                           <v-chip
@@ -353,7 +349,7 @@
                                 <v-icon size="18">mdi-pencil</v-icon>
                               </v-btn>
                             </template>
-                            Modifier la mise de côté
+                            Edit reservation
                           </v-tooltip>
                         </template>
                       </v-list-item>
@@ -370,8 +366,8 @@
           :page-size="pageSize"
           :page-count="totalPages"
           :total-items="totalItems"
-          item-label-singular="BT"
-          item-label-plural="BT"
+          item-label-singular="work order"
+          item-label-plural="work orders"
           @update:page="currentPage = $event"
           @update:page-size="pageSize = $event"
         />
@@ -379,27 +375,27 @@
     </v-card-text>
   </v-card>
 
-  <ConfirmationModal v-model="confirmDialog" type="info" title="Confirmer la mise de côté"
-    message="Êtes-vous sûr de vouloir mettre ce consommable de côté ?" confirm-text="Mettre de côté"
+  <ConfirmationModal v-model="confirmDialog" type="info" title="Confirm reservation"
+    message="Are you sure you want to set aside this consumable?" confirm-text="Set aside"
     confirm-icon="mdi-check" :loading="confirmLoading" @confirm="confirmDistribute" @cancel="cancelDistributeConfirmation" />
 
-  <ConfirmationModal v-model="confirmCancelDialog" type="error" title="Confirmer l'annulation"
-    message="Êtes-vous sûr de vouloir annuler la mise de côté pour ce BT ?" confirm-text="Annuler"
+  <ConfirmationModal v-model="confirmCancelDialog" type="error" title="Confirm cancellation"
+    message="Are you sure you want to cancel the reservation for this work order?" confirm-text="Cancel"
     confirm-icon="mdi-close" :loading="confirmCancelLoading" @confirm="confirmCancelReserve"
     @cancel="confirmCancelDialog = false" />
 
-  <ConfirmationModal v-model="confirmRecupereDialog" type="success" title="Confirmer la récupération"
-    message="Êtes-vous sûr de vouloir valider la récupération de ce BT ?" confirm-text="Valider"
+  <ConfirmationModal v-model="confirmRecupereDialog" type="success" title="Confirm pickup"
+    message="Are you sure you want to confirm pickup for this work order?" confirm-text="Confirm"
     confirm-icon="mdi-check" :loading="confirmRecupereLoading" @confirm="confirmSetRecupere"
     @cancel="confirmRecupereDialog = false" />
 
   <v-dialog v-model="bulkReserveDialog" max-width="720">
     <v-card class="rounded-xl stock-dialog-card">
       <v-card-title class="pa-4 pb-2 stock-dialog-title">
-        Choisir un magasin pour chaque pièce
+        Choose a warehouse for each part
       </v-card-title>
       <v-card-subtitle class="px-4 pb-0 text-caption stock-subtitle">
-        Le premier magasin disponible est présélectionné. Vous pouvez le modifier avant de confirmer.
+        The first available warehouse is preselected. You can change it before confirming.
       </v-card-subtitle>
       <v-card-text class="pa-4 stock-dialog-body">
         <div class="bulk-reserve-list">
@@ -411,7 +407,7 @@
             <div class="bulk-reserve-item__header">
               <span class="bulk-reserve-item__title">{{ item.designation }}</span>
               <v-chip size="x-small" color="info" variant="tonal">
-                Quantité demandée : {{ item.quantite }}
+                Requested quantity: {{ item.quantite }}
               </v-chip>
             </div>
 
@@ -420,7 +416,7 @@
               :items="item.magasins"
               item-title="label"
               item-value="id"
-              label="Magasin"
+              label="Warehouse"
               variant="outlined"
               density="compact"
               hide-details
@@ -430,7 +426,7 @@
       </v-card-text>
       <v-card-actions class="pa-4 pt-0 d-flex justify-end ga-2 stock-dialog-actions">
         <v-btn variant="outlined" @click="cancelBulkReserve">
-          Annuler
+          Cancel
         </v-btn>
         <v-btn
           color="primary"
@@ -438,7 +434,7 @@
           :loading="bulkReserveLoading"
           @click="confirmBulkReserve"
         >
-          Tout mettre de côté
+          Reserve all
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -447,21 +443,21 @@
   <v-dialog v-model="magasinDialog" max-width="760">
     <v-card class="rounded-xl magasin-dialog-card stock-dialog-card">
       <v-card-title class="pa-5 pb-2 stock-dialog-title">
-        Ajuster la mise de côté
+        Adjust reservation
       </v-card-title>
       <v-card-subtitle v-if="magasinPendingAction.cons" class="px-5 pb-0 text-body-2 magasin-dialog-subtitle">
-        {{ magasinPendingAction.cons.designation }} - Quantité demandée : {{ magasinPendingAction.cons.quantite }}
+        {{ magasinPendingAction.cons.designation }} - Requested quantity: {{ magasinPendingAction.cons.quantite }}
       </v-card-subtitle>
       <v-card-text class="pa-5 pt-4 stock-dialog-body">
         <div class="magasin-summary mb-5">
           <v-chip size="small" color="info" variant="tonal">
-            Demande : {{ magasinNeededQuantity }}
+            Requested: {{ magasinNeededQuantity }}
           </v-chip>
           <v-chip size="small" color="primary" variant="tonal">
-            Selectionne : {{ magasinAllocatedQuantity }}
+            Selected: {{ magasinAllocatedQuantity }}
           </v-chip>
           <v-chip size="small" :color="magasinRemainingQuantity === 0 ? 'success' : 'warning'" variant="tonal">
-            Reste : {{ magasinRemainingQuantity }}
+            Remaining: {{ magasinRemainingQuantity }}
           </v-chip>
         </div>
 
@@ -474,7 +470,7 @@
             <div class="magasin-allocation-item__header">
               <span class="magasin-allocation-item__title">{{ magasin.nom }}</span>
               <v-chip size="x-small" class="stock-neutral-chip" variant="tonal">
-                Disponible : {{ magasin.quantite }}
+                Available: {{ magasin.quantite }}
               </v-chip>
             </div>
 
@@ -483,7 +479,7 @@
               type="number"
               min="0"
               :max="magasin.quantite"
-              label="Quantite a prendre"
+              label="Quantity to take"
               variant="outlined"
               density="compact"
               hide-details
@@ -500,11 +496,11 @@
           :loading="distributingId === `${magasinPendingAction.bt?.id}-${magasinPendingAction.cons?.consommable}`"
           @click="cancelSingleReserveFromModal"
         >
-          Annuler cette mise de cote
+          Cancel this reservation
         </v-btn>
-        <v-btn variant="text" @click="resetMagasinSelectionState">Fermer</v-btn>
+        <v-btn variant="text" @click="resetMagasinSelectionState">Close</v-btn>
         <v-btn color="primary" size="large" :disabled="!canSubmitMagasinSelection" @click="confirmMagasinSelection">
-          Confirmer
+          Confirm
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -514,10 +510,10 @@
     <v-card class="rounded-xl stock-dialog-card">
       <v-card-title class="pa-4 pb-2 d-flex align-center stock-dialog-title">
         <v-icon color="warning" size="22" class="mr-2">mdi-alert-circle</v-icon>
-        Stock insuffisant
+        Insufficient stock
       </v-card-title>
       <v-card-subtitle class="px-4 pb-2 text-caption stock-subtitle">
-        {{ stockIssueMessage || 'Impossible de mettre de côté les pièces suivantes' }}
+        {{ stockIssueMessage || 'Unable to set aside the following parts' }}
       </v-card-subtitle>
       <v-card-text class="pa-4 pt-2 stock-dialog-body">
         <v-list density="compact" class="py-0 stock-issue-list">
@@ -526,24 +522,24 @@
             class="px-0 stock-issue-item">
             <v-list-item-title class="text-body-2 d-flex align-center">
               <v-icon size="18" class="mr-2 stock-muted-icon">mdi-package-variant</v-icon>
-              {{ item.designation || ('Consommable #' + item.consommable_id) }}
+              {{ item.designation || ('Consumable #' + item.consommable_id) }}
             </v-list-item-title>
             <v-list-item-subtitle class="text-caption d-flex align-center ga-2">
               <v-chip size="x-small" color="error" variant="tonal">
-                Besoin : {{ item.needed }}
+                Needed: {{ item.needed }}
               </v-chip>
               <v-chip size="x-small" color="warning" variant="tonal">
-                Disponible : {{ item.available }}
+                Available: {{ item.available }}
               </v-chip>
               <v-chip v-if="item.magasin_nom" size="x-small" class="stock-neutral-chip" variant="tonal">
-                Magasin : {{ item.magasin_nom }}
+                Warehouse: {{ item.magasin_nom }}
               </v-chip>
             </v-list-item-subtitle>
           </v-list-item>
         </v-list>
       </v-card-text>
       <v-card-actions class="pa-4 pt-0 d-flex justify-end stock-dialog-actions">
-        <v-btn variant="outlined" @click="stockIssueDialog = false">Fermer</v-btn>
+        <v-btn variant="outlined" @click="stockIssueDialog = false">Close</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -716,7 +712,7 @@ const getReservationEntries = (cons) => {
 
     return [{
       magasin_id: Number(cons.magasin_reserve),
-      magasin_nom: stock?.magasin_nom ?? `Magasin #${cons.magasin_reserve}`,
+      magasin_nom: stock?.magasin_nom ?? `Warehouse #${cons.magasin_reserve}`,
       quantite: Number(cons.quantite ?? 0)
     }];
   }
@@ -823,14 +819,14 @@ const getConsommableStockTooltip = (consommable) => {
   const needed = Number(consommable?.quantite ?? 0);
 
   if (totalStock <= 0) {
-    return 'Aucun stock disponible.';
+    return 'No stock available.';
   }
 
   if (needed > 0 && totalStock >= needed && maxStock < needed) {
-    return `Stock total disponible : ${totalStock}. Aucun magasin ne couvre seul la quantité demandée (${needed}).`;
+    return `Total stock available: ${totalStock}. No single warehouse covers the requested quantity (${needed}).`;
   }
 
-  return `Stock total disponible : ${totalStock}`;
+  return `Total stock available: ${totalStock}`;
 };
 
 const openStockIssue = (data, fallback) => {
@@ -923,7 +919,7 @@ const buildBulkReserveItems = (bt) => {
       magasinId: eligibleMagasins[0].id,
       magasins: eligibleMagasins.map((magasin) => ({
         ...magasin,
-        label: `${magasin.nom} (disponible : ${magasin.quantite})`
+        label: `${magasin.nom} (available: ${magasin.quantite})`
       }))
     });
   });
@@ -1017,7 +1013,7 @@ const requestDistribute = (bt, cons) => {
   openStockIssue({
     error: getConsommableStockTooltip(cons),
     insuffisants: [normalizeStockIssueItem({ available: getConsommableTotalStock(cons) }, cons)]
-  }, 'Stock insuffisant pour ce consommable.');
+  }, 'Insufficient stock for this consumable.');
 };
 
 const confirmDistribute = async () => {
@@ -1058,7 +1054,7 @@ const requestReserveAll = (bt) => {
         insuffisants,
         error: buildBulkStockIssueMessage(insuffisants)
       },
-      'Stock insuffisant pour ce BT.'
+      'Insufficient stock for this work order.'
     );
     return;
   }
@@ -1135,8 +1131,8 @@ const handleCancelSingleReserve = async (bt, consommable) => {
     resetMagasinSelectionState();
     emit('stock-updated');
   } catch (error) {
-    stockError.value = error?.response?.data?.error || 'Une erreur est survenue lors de l annulation de cette mise de cote.';
-    console.error('Erreur annulation mise de cote unitaire:', error);
+    stockError.value = error?.response?.data?.error || 'An error occurred while canceling this reservation.';
+    console.error('Error canceling single reservation:', error);
   } finally {
     distributingId.value = null;
   }
@@ -1194,7 +1190,7 @@ const confirmSetRecupere = async () => {
 // Formater la date
 const formatDate = (dateString) => {
   if (!dateString) return '-';
-  return new Date(dateString).toLocaleDateString('fr-FR');
+  return new Date(dateString).toLocaleDateString('en-US');
 };
 
 const normalizeStockIssueItem = (item, consommable) => {
@@ -1213,28 +1209,28 @@ const normalizeStockIssueItem = (item, consommable) => {
 
 const buildBulkStockIssueMessage = (insuffisants) => {
   if (insuffisants.length > 1) {
-    return 'Impossible de mettre de côté les pièces suivantes.';
+    return 'Unable to set aside the following parts.';
   }
   if (insuffisants.length === 1) {
-    return 'Impossible de mettre de côté la pièce suivante.';
+    return 'Unable to set aside the following part.';
   }
-  return 'Impossible de mettre de côté tout le BT.';
+  return 'Unable to reserve all parts for this work order.';
 };
 
 const buildBulkReserveMessage = ({ insuffisants, requiresMagasinSelection }) => {
   if (insuffisants.length > 0 && requiresMagasinSelection) {
-    return 'Certaines pièces sont en stock insuffisant et d’autres nécessitent un choix de magasin.';
+    return 'Some parts have insufficient stock and others require a warehouse selection.';
   }
   if (insuffisants.length > 1) {
-    return 'Impossible de mettre de côté les pièces suivantes.';
+    return 'Unable to set aside the following parts.';
   }
   if (insuffisants.length === 1) {
-    return 'Impossible de mettre de côté la pièce suivante.';
+    return 'Unable to set aside the following part.';
   }
   if (requiresMagasinSelection) {
-    return 'Certains consommables nécessitent un choix de magasin. Utilisez la mise de côté individuelle.';
+    return 'Some consumables require a warehouse selection. Use individual reservation.';
   }
-  return 'Impossible de mettre de côté tout le BT.';
+  return 'Unable to reserve all parts for this work order.';
 };
 
 // Distribuer un consommable
@@ -1286,13 +1282,13 @@ const handleDistribute = async (bt, consommable, { magasinId = null, repartition
       return;
     }
     if (data?.insuffisants) {
-      openStockIssue(data, 'Stock insuffisant pour ce consommable.');
+      openStockIssue(data, 'Insufficient stock for this consumable.');
     } else if (data?.error) {
       stockError.value = data.error;
     } else {
-      stockError.value = 'Une erreur est survenue lors de la mise de côté de ce consommable.';
+      stockError.value = 'An error occurred while setting aside this consumable.';
     }
-    console.error('Erreur distribution:', error);
+    console.error('Error reserving stock:', error);
   } finally {
     distributingId.value = null;
   }
@@ -1330,7 +1326,7 @@ const handleDistributeAll = async (bt, magasinSelections = {}) => {
         const data = error?.response?.data;
 
         if (error?.response?.status === 409 && data?.needs_magasin_selection) {
-          otherErrors.push(`${cons.designation} : choix du magasin requis.`);
+          otherErrors.push(`${cons.designation}: warehouse selection required.`);
           continue;
         }
 
@@ -1340,11 +1336,11 @@ const handleDistributeAll = async (bt, magasinSelections = {}) => {
         }
 
         if (data?.error) {
-          otherErrors.push(`${cons.designation} : ${data.error}`);
+          otherErrors.push(`${cons.designation}: ${data.error}`);
           continue;
         }
 
-        otherErrors.push(`${cons.designation} : impossible de mettre de côté ce consommable.`);
+        otherErrors.push(`${cons.designation}: unable to set aside this consumable.`);
       }
     }
 
@@ -1358,7 +1354,7 @@ const handleDistributeAll = async (bt, magasinSelections = {}) => {
           insuffisants,
           error: buildBulkStockIssueMessage(insuffisants)
         },
-        'Stock insuffisant pour ce BT.'
+        'Insufficient stock for this work order.'
       );
       return;
     }
@@ -1394,8 +1390,8 @@ const handleCancelReserve = async (bt) => {
       }
     }
 
-    stockError.value = error?.response?.data?.error || 'Une erreur est survenue lors de l’annulation de la mise de côté.';
-    console.error('Erreur annulation mise de cote:', error);
+    stockError.value = error?.response?.data?.error || 'An error occurred while canceling the reservation.';
+    console.error('Error canceling reservation:', error);
   }
 };
 
@@ -1417,8 +1413,8 @@ const handleSetRecupere = async (bt) => {
       }
     }
 
-    stockError.value = error?.response?.data?.error || 'Une erreur est survenue lors de la validation du retrait.';
-    console.error('Erreur validation recuperation:', error);
+    stockError.value = error?.response?.data?.error || 'An error occurred while confirming pickup.';
+    console.error('Error confirming pickup:', error);
   }
 };
 onMounted(() => {
@@ -1436,26 +1432,27 @@ onMounted(() => {
 .stock-dialog-actions,
 .bulk-reserve-list,
 .magasin-allocation-list {
-  --stock-border-color: rgba(var(--v-theme-on-surface), 0.12);
-  --stock-divider-color: rgba(var(--v-theme-on-surface), 0.08);
-  --stock-muted-color: rgba(var(--v-theme-on-surface), 0.68);
-  --stock-soft-surface: rgba(var(--v-theme-on-surface), 0.03);
-  --stock-hover-surface: rgba(var(--v-theme-primary), 0.06);
+  --stock-border-color: var(--sh-border);
+  --stock-divider-color: var(--sh-border);
+  --stock-muted-color: var(--sh-text-muted);
+  --stock-soft-surface: var(--sh-surface-subtle);
+  --stock-hover-surface: var(--sh-primary-soft);
 }
 
 .stock-dialog-card {
   border: 1px solid var(--stock-border-color);
-  box-shadow: 0 22px 50px rgba(10, 15, 30, 0.18);
+  box-shadow: var(--sh-shadow-md);
   overflow: hidden;
 }
 
 .stock-dialog-title {
-  color: rgba(var(--v-theme-on-surface), 0.96);
-  font-weight: 600;
+  color: var(--sh-text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .stock-dialog-body {
-  color: rgba(var(--v-theme-on-surface), 0.8);
+  color: var(--sh-text-muted);
 }
 
 .stock-dialog-actions {
@@ -1508,20 +1505,22 @@ onMounted(() => {
 }
 
 .section-title {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   color: var(--stock-muted-color);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .bt-item {
-  border: 1px solid var(--stock-border-color);
-  border-radius: 8px !important;
+  border: 1px solid var(--stock-border-color) !important;
+  border-radius: var(--sh-radius-sm) !important;
+  box-shadow: none !important;
+  background: var(--sh-surface-subtle) !important;
 }
 
 .bt-item:hover {
-  border-color: rgba(var(--v-theme-primary), 0.4);
+  border-color: var(--sh-primary) !important;
 }
 
 .bt-info {
@@ -1532,8 +1531,8 @@ onMounted(() => {
 
 .bt-name {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(var(--v-theme-on-surface), 0.92);
+  font-weight: 600;
+  color: var(--sh-text);
   white-space: normal;
 }
 
@@ -1583,8 +1582,8 @@ onMounted(() => {
 }
 
 .consommable-title {
-  color: rgba(var(--v-theme-on-surface), 0.9);
-  font-weight: 500;
+  color: var(--sh-text);
+  font-weight: 600;
 }
 
 .consommable-meta {
@@ -1641,7 +1640,7 @@ onMounted(() => {
 }
 
 .stock-neutral-chip {
-  background: rgba(var(--v-theme-on-surface), 0.08) !important;
+  background: var(--sh-surface-hover) !important;
   color: var(--stock-muted-color) !important;
 }
 
@@ -1676,9 +1675,9 @@ onMounted(() => {
 }
 
 .bulk-reserve-item__title {
-  color: rgba(var(--v-theme-on-surface), 0.9);
+  color: var(--sh-text);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .magasin-summary {
@@ -1710,9 +1709,9 @@ onMounted(() => {
 }
 
 .magasin-allocation-item__title {
-  color: rgba(var(--v-theme-on-surface), 0.9);
+  color: var(--sh-text);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

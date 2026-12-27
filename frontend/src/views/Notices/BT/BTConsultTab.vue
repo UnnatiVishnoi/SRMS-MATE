@@ -1,39 +1,39 @@
 <template>
   <v-container class="doc-page">
-    <h4>Consulter et suivre les bons de travail</h4>
+    <h4>Viewing and Tracking Work Orders</h4>
 
     <div class="text-body-2 mb-4 mt-2">
-      Vous avez deux façons de consulter vos bons de travail :
+      There are two ways to view your work orders:
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Vos BT assignés :</strong> directement depuis la page d'accueil de votre tableau de bord, vous avez une vue synthétique des interventions qui vous sont confiées.</li>
+        <li><strong>Your Assigned Work Orders:</strong> directly from your dashboard home page, you get a summary view of the interventions assigned to you.</li>
 
-        <ZoomImage v-if="dashboardImg" :src="dashboardImg" alt="Tableau de bord" />
+        <ZoomImage v-if="dashboardImg" :src="dashboardImg" alt="Dashboard" />
 
-        <li><strong>Tous les BT :</strong> via le menu "Bons de travail" correspondant, où vous accédez à l'ensemble des interventions.</li>
+        <li><strong>All Work Orders:</strong> through the corresponding "Work Orders" menu, where you can access all interventions.</li>
       </ul>
 
-      <ZoomImage v-if="listeBtImg" :src="listeBtImg" alt="Liste des Bons de Travail" />
+      <ZoomImage v-if="listeBtImg" :src="listeBtImg" alt="Work Orders List" />
 
-      <strong>Informations visibles dans le tableau des Bons de Travail :</strong>
+      <strong>Information shown in the Work Orders table:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Nom :</strong> le nom de l'intervention.</li>
-        <li><strong>Équipement :</strong> l'équipement associé à l'intervention.</li>
-        <li><strong>Diagnostic :</strong> le diagnostic initial formulé.</li>
-        <li><strong>Dates :</strong> la date d'assignation et la date prévue pour l'intervention.</li>
-        <li><strong>Statut :</strong> l'état actuel de l'intervention (voir liste ci-dessous).</li>
-        <li><strong>Responsable :</strong> le responsable en charge de la supervision du Bon de Travail.</li>
+        <li><strong>Name:</strong> the name of the intervention.</li>
+        <li><strong>Equipment:</strong> the equipment associated with the intervention.</li>
+        <li><strong>Diagnostic:</strong> the initial diagnostic recorded.</li>
+        <li><strong>Dates:</strong> the assignment date and the scheduled date for the intervention.</li>
+        <li><strong>Status:</strong> the current state of the intervention (see the list below).</li>
+        <li><strong>Manager:</strong> the person responsible for supervising the Work Order.</li>
       </ul>
 
-      <strong>Les différents statuts d'un Bon de Travail :</strong>
+      <strong>The different Work Order statuses:</strong>
       <ul class="ml-4 mt-2 mb-4 list-unstyled">
-        <li>- <strong>En attente</strong> : l'intervention est planifiée et assignée, mais le technicien n'a pas encore débuté le travail.</li>
-        <li>- <strong>En cours</strong> : le technicien a signifié le démarrage de l'intervention (date de début enregistrée).</li>
-        <li>- <strong>En retard</strong> : la date d'échéance prévue initialement a été dépassée sans que l'intervention ne soit terminée.</li>
-        <li>- <strong>Terminé</strong> : le technicien a fini son intervention et rempli son compte-rendu.</li>
-        <li>- <strong>Clôturé</strong> : le responsable a vérifié les travaux, mis à jour les stocks si nécessaire et fermé définitivement le BT.</li>
+        <li>- <strong>Pending</strong>: the intervention is planned and assigned, but the technician has not started the work yet.</li>
+        <li>- <strong>In Progress</strong>: the technician has signaled the start of the intervention (start date recorded).</li>
+        <li>- <strong>Overdue</strong>: the originally scheduled due date has passed without the intervention being completed.</li>
+        <li>- <strong>Completed</strong>: the technician has finished the intervention and filled out the report.</li>
+        <li>- <strong>Closed</strong>: the manager has verified the work, updated inventory if needed, and definitively closed the Work Order.</li>
       </ul>
 
-      <em>Note :</em> Un BT préventif est généré de manière automatique lorsqu'un compteur d'équipement (heures, kilomètres, cycles) atteint un seuil défini. Ces BT préventifs vous sont confiés de la même façon que les BT correctifs habituels.
+      <em>Note:</em> A preventive Work Order is generated automatically when an equipment counter (hours, kilometers, cycles) reaches a defined threshold. These preventive Work Orders are assigned to you in the same way as regular corrective Work Orders.
     </div>
   </v-container>
 </template>

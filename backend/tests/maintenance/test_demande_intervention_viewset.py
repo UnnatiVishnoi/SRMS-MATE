@@ -152,7 +152,7 @@ def test_should_return_404_when_delink_document_not_linked(api_factory):
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 404
-    assert "n'est pas lié" in response.data["error"]
+    assert "not linked" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -260,7 +260,7 @@ def test_should_return_400_when_create_document_missing_file(api_factory):
     response = view(request)
 
     assert response.status_code == 400
-    assert "fichier manquant" in str(response.data)
+    assert "missing file" in str(response.data)
 
 
 @pytest.mark.django_db
@@ -399,7 +399,7 @@ def test_should_return_400_when_ajouter_document_with_non_integer_id(api_factory
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "entier" in response.data["error"]
+    assert "integer" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -416,7 +416,7 @@ def test_should_return_400_when_ajouter_document_with_unknown_document(api_facto
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "introuvable" in response.data["error"]
+    assert "Document not found" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -476,7 +476,7 @@ def test_should_return_400_when_partial_update_document_id_is_invalid(api_factor
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "document_id invalide" in str(response.data)
+    assert "invalid document_id" in str(response.data)
 
 
 @pytest.mark.django_db
@@ -495,7 +495,7 @@ def test_should_return_400_when_partial_update_document_id_not_found(api_factory
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "document introuvable" in str(response.data)
+    assert "document not found" in str(response.data)
 
 
 @pytest.mark.django_db
@@ -515,7 +515,7 @@ def test_should_return_400_when_partial_update_new_document_without_type(api_fac
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "typeDocument_id requis" in str(response.data)
+    assert "typeDocument_id required" in str(response.data)
 
 
 @pytest.mark.django_db
@@ -537,4 +537,4 @@ def test_should_return_400_when_partial_update_new_document_without_file(api_fac
     response = view(request, pk=demande.pk)
 
     assert response.status_code == 400
-    assert "fichier manquant" in str(response.data)
+    assert "missing file" in str(response.data)

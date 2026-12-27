@@ -3,52 +3,52 @@
     <v-data-table
       :headers="headers"
       :items="documents"
-      class="elevation-1 document-table"
+      density="compact"
       hide-default-footer
       :items-per-page="-1"
+      class="sh-doc-table"
     >
       <template #item.name="{ item }">
-        <div style="word-wrap: break-word; white-space: normal;">
-          {{ item.titre }}
+        <div class="d-flex align-center gap-2">
+          <span class="sh-doc-icon"><v-icon size="15">mdi-file-document-outline</v-icon></span>
+          <span class="sh-doc-title">{{ item.titre }}</span>
         </div>
       </template>
-      
+
       <template #item.type="{ item }">
-        <div style="word-wrap: break-word; white-space: normal;">
-          {{ item.type_nom }}
-        </div>
+        <span class="sh-badge sh-badge--neutral">{{ item.type_nom || 'Not recorded' }}</span>
       </template>
-      
+
       <template #item.actions="{ item }">
-        <div class="text-no-wrap">
+        <div class="text-no-wrap d-flex align-center justify-end">
           <v-btn
-            icon
+            icon="mdi-download-outline"
             size="small"
+            variant="text"
             color="primary"
             :class="{ 'mr-1': showDelete }"
             @click="handleDownload(item)"
             :disabled="downloadingDoc"
-          >
-            <v-icon>mdi-download</v-icon>
-          </v-btn>
-          
+            title="Download document"
+          />
+
           <v-btn
             v-if="showDelete"
-            icon
+            icon="mdi-delete-outline"
             size="small"
+            variant="text"
             color="error"
             @click="openDeleteModal(item)"
             :disabled="deletingDoc"
-          >
-            <v-icon>mdi-delete</v-icon>
-          </v-btn>
+            title="Delete document"
+          />
         </div>
       </template>
-      
+
       <template #no-data>
-        <div class="text-center pa-4">
-          <v-icon size="48" color="grey-lighten-1">mdi-file-document-outline</v-icon>
-          <p class="text-grey mt-2">Aucun document</p>
+        <div class="sh-empty sh-empty--compact">
+          <div class="sh-empty-icon"><v-icon size="20">mdi-file-document-outline</v-icon></div>
+          <span>No documents recorded</span>
         </div>
       </template>
     </v-data-table>
@@ -57,10 +57,10 @@
     <ConfirmationModal
       v-model="showDeleteModal"
       type="error"
-      title="Supprimer le document"
+      title="Delete document"
       :message="deleteMessage"
-      confirm-text="Supprimer"
-      cancel-text="Annuler"
+      confirm-text="Delete"
+      cancel-text="Cancel"
       confirm-icon="mdi-delete"
       :loading="deletingDoc"
       @confirm="confirmDelete"
@@ -100,8 +100,8 @@ const showDeleteModal = ref(false);
 const docToDelete = ref(null);
 
 const deleteMessage = computed(() => {
-  const name = docToDelete.value?.titre || 'ce document';
-  return `Êtes-vous sûr de vouloir supprimer le document "${name}" ?\n\nCette action est irréversible.`;
+  const name = docToDelete.value?.titre || 'this document';
+  return `Are you sure you want to delete the document "${name}"?\n\nThis action is irreversible.`;
 });
 
 const openDeleteModal = (item) => {
@@ -116,7 +116,7 @@ const cancelDelete = () => {
 
 const confirmDelete = async () => {
   if (!docToDelete.value?.id) {
-    emit('delete-error', 'ID du document introuvable');
+    emit('delete-error', 'Document ID not found');
     showDeleteModal.value = false;
     docToDelete.value = null;
     return;
@@ -129,7 +129,7 @@ const confirmDelete = async () => {
     docToDelete.value = null;
     emit('delete-success');
   } catch (error) {
-    emit('delete-error', 'Erreur lors de la suppression du document');
+    emit('delete-error', 'Error deleting the document');
   } finally {
     deletingDoc.value = false;
   }
@@ -140,17 +140,17 @@ const handleDownload = async (item) => {
   try {
     const raw = item?.path || item?.lienDocumentIntervention || item?.cheminAcces;
     if (!raw) {
-      emit('download-error', 'Chemin du document introuvable');
+      emit('download-error', 'Document path not found');
       return;
     }
 
     const path = String(raw).replace(/^\/+/, '').split('/media/').pop();
     const response = await fetch(`${BASE_URL}${MEDIA_BASE_URL}${path}`);
-    
+
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
+
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -161,10 +161,10 @@ const handleDownload = async (item) => {
     a.click();
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
-    
+
     emit('download-success');
   } catch (error) {
-    emit('download-error', 'Erreur lors du téléchargement du document');
+    emit('download-error', 'Error downloading the document');
   } finally {
     downloadingDoc.value = false;
   }
@@ -175,42 +175,50 @@ const headers = computed(() => {
   const baseHeaders = TABLE_HEADERS.DOCUMENTS.map(h => ({
     title: h.title,
     key: h.value === 'nomDocument' ? 'name' : h.value === 'typeDocument' ? 'type' : h.value === 'action' ? 'actions' : h.value,
-    align: h.align,
+    align: h.align === 'center' && h.value === 'action' ? 'end' : 'start',
     sortable: h.sortable
   }));
-  
+
   if (!props.showType) {
-    // Filtrer la colonne Type si showType est false
     return baseHeaders.filter(h => h.key !== 'type');
   }
-  
+
   return baseHeaders;
 });
 </script>
 
 <style scoped>
-.document-table :deep(table) {
+.sh-doc-table :deep(table) {
   table-layout: fixed;
   width: 100%;
 }
-
-.document-table :deep(.v-data-table__wrapper) {
+.sh-doc-table :deep(.v-data-table__wrapper) {
   overflow-x: hidden !important;
 }
-
-.document-table :deep(td:first-child),
-.document-table :deep(th:first-child) {
-  width: auto !important;
+.sh-doc-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--sh-primary-soft);
+  color: var(--sh-primary);
 }
-
-.document-table :deep(td:nth-child(2)),
-.document-table :deep(th:nth-child(2)) {
-  width: auto !important;
+.sh-doc-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sh-text);
+  word-wrap: break-word;
+  white-space: normal;
 }
-
-.document-table :deep(td:last-child),
-.document-table :deep(th:last-child) {
-  width: 110px !important;
-  text-align: center;
+.sh-empty--compact {
+  padding: 24px 12px;
+  font-size: 0.8rem;
+}
+.sh-empty--compact .sh-empty-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
 }
 </style>

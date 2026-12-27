@@ -31,5 +31,4 @@ CMD sh -c "while ! nc -z db 3306; do sleep 1; done && \
     python manage.py ensure_locust_users && \
     python manage.py createsuperuser --no-input || true && \
     python manage.py crontab add && \
-    (service cron status >/dev/null 2>&1 || service cron start) && \
     python manage.py runserver 0.0.0.0:8000"

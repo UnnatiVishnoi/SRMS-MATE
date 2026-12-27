@@ -1,0 +1,53 @@
+# SRMS-MATE — Render Blueprint (free web service + external Neon PostgreSQL)
+# Frontend is deployed separately on Vercel (VUE_APP_API_URL -> this service).
+# Secrets are supplied in the Render Dashboard — never commit them.
+
+services:
+  - type: web
+    name: srms-mate-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: ./backend
+    healthCheckPath: /health/
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Neon PostgreSQL connection string (sslmode=require)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SETTINGS_MODULE
+        value: gimao.settings
+      - key: ALLOWED_HOSTS
+        sync: false # e.g. srms-mate-backend.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # Vercel frontend origin, e.g. https://srms-mate.vercel.app
+      - key: FRONTEND_URL
+        sync: false # same Vercel origin
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false # same Vercel origin
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CRON_SECRET
+        sync: false # shared secret for /api/tasks/run-scheduled/ (GitHub Actions)
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false # optional admin bootstrap
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false # optional admin bootstrap
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false # optional admin bootstrap
+      - key: MEDIA_ROOT
+        value: /app/media
+      - key: SERVE_FRONTEND
+        value: "false"
+
+# Free-tier limitations:
+# - No persistent disk: uploaded media in /app/media is ephemeral across deploys.
+# - Free web services sleep after inactivity; django-crontab cannot run inside a web dyno.
+# - Free alternative: .github/workflows/scheduled-tasks.yml calls
+#   POST /api/tasks/run-scheduled/ with X-Cron-Secret (GitHub Actions free tier).
+# - Paid alternative if upgraded: Render Cron Job with `python manage.py run_scheduled_tasks`
+#   and a Render persistent disk mounted at /app/media.

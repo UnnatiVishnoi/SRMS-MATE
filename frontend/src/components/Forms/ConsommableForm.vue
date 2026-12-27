@@ -1,7 +1,8 @@
 <template>
     <BaseForm
         v-model="formData"
-        :title="isEdit ? 'Modifier le consommable' : 'Ajouter un consommable'"
+        :title="isEdit ? 'Edit consumable' : 'Add consumable'"
+        title-class="sh-section-title"
         :validation-schema="validationSchema"
         :loading="loading"
         :error-message="errorMessage"
@@ -10,38 +11,59 @@
         :custom-cancel-action="close"
         elevation="0"
     >
-        <v-row dense>
-            <v-col cols="12">
-                <FormField
-                    v-model="formData.designation"
-                    field-name="designation"
-                    label="Désignation"
-                    placeholder="Saisir la désignation du consommable"
-                />
-            </v-col>
+        <div class="sh-form-section">
+            <div class="sh-section-title mb-3">Consumable Details</div>
+            <v-row dense>
+                <v-col cols="12" md="8">
+                    <FormField
+                        v-model="formData.designation"
+                        field-name="designation"
+                        label="Name"
+                        placeholder="Enter the consumable name"
+                    />
+                </v-col>
 
-            <v-col cols="12">
-                <FormField
-                    v-model="formData.seuilStockFaible"
-                    field-name="seuilStockFaible"
-                    label="Seuil de stock faible (optionnel)"
-                    placeholder="0"
-                    type="number"
-                />
-            </v-col>
+                <v-col cols="12" md="4">
+                    <FormField
+                        v-model="formData.seuilStockFaible"
+                        field-name="seuilStockFaible"
+                        label="Low stock threshold (optional)"
+                        placeholder="0"
+                        type="number"
+                    />
+                </v-col>
+            </v-row>
+        </div>
 
-            <v-col cols="12">
-                <FormFileInput
-                    label="Image du consommable (optionnel)"
-                    placeholder="Sélectionner une image"
-                    accept="image/*"
-                    prepend-inner-icon="mdi-camera"
-                    @update:model-value="handleFileUpload"
-                />
-            </v-col>
-        </v-row>
+        <div class="sh-form-section">
+            <div class="sh-section-title mb-3">Image</div>
+            <FormFileInput
+                label="Consumable image (optional)"
+                placeholder="Select an image"
+                accept="image/*"
+                prepend-inner-icon="mdi-camera"
+                @update:model-value="handleFileUpload"
+            />
+        </div>
     </BaseForm>
 </template>
+
+<style scoped>
+.sh-form-section {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { ref, watch, computed, onMounted } from 'vue'
@@ -125,7 +147,7 @@ const save = async () => {
             response = await api.patch(`consommables/${props.initialData.id}/`, formDataToSend, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             })
-            successMessage.value = 'Consommable modifié avec succès'
+            successMessage.value = 'Consumable updated successfully'
             emit('updated', response)
         } else {
             // Pour déboguer FormData, il faut itérer dessus
@@ -135,7 +157,7 @@ const save = async () => {
             
             // Ne PAS définir manuellement 'multipart/form-data', axios le fait automatiquement avec le bon boundary
             response = await api.post('consommables/', formDataToSend)
-            successMessage.value = 'Consommable créé avec succès'
+            successMessage.value = 'Consumable created successfully'
             emit('created', response)
         }
         
@@ -143,8 +165,8 @@ const save = async () => {
             emit('close')
         }, 500)
     } catch (error) {
-        console.error('Erreur lors de la sauvegarde du consommable:', error)
-        errorMessage.value = error.message || 'Une erreur est survenue lors de la sauvegarde du consommable'
+        console.error('Error saving the consumable:', error)
+        errorMessage.value = error.message || 'An error occurred while saving the consumable'
     } finally {
         loading.value = false
     }

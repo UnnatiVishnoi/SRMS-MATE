@@ -2,11 +2,12 @@
   <v-app>
     <v-main>
       <v-container>
-        <BaseForm v-model="formData" title="Créer un Équipement" :loading="loading" :error-message="errorMessage"
-          :success-message="successMessage" :loading-message="loadingData ? 'Chargement des données...' : ''"
-          :validation-schema="validationSchema" submit-button-text="Créer un Équipement" :handleSubmit="handleSubmit"
+        <BaseForm v-model="formData" title="Create Equipment" :loading="loading" :error-message="errorMessage"
+          :success-message="successMessage" :loading-message="loadingData ? 'Loading data...' : ''"
+          :validation-schema="validationSchema" submit-button-text="Create Equipment" :handleSubmit="handleSubmit"
           actions-container-class="d-flex justify-end gap-2 mt-3" submit-button-class="mt-3"
-          cancel-button-class="mt-3 mr-3" :showActions="showFormActions">
+          cancel-button-class="mt-3 mr-3" :showActions="showFormActions"
+          container-class="sh-page px-4" title-class="sh-title">
           <template #default="{ validation }">
             <v-stepper v-model="step" :steps="EQUIPMENT_CREATE_STEPS.length" justify="center" alt-labels>
               <v-stepper-header class="justify-center">
@@ -70,7 +71,7 @@
                 <!-- Navigation -->
                 <v-row justify="space-between" class="mt-6 mb-2 px-4">
                   <v-btn type="button" variant="text" @click="prevStep" :disabled="step === 1">
-                    Précédent
+                    Previous
                   </v-btn>
 
                   <v-btn
@@ -79,7 +80,7 @@
                     color="primary"
                     v-if="step < EQUIPMENT_CREATE_STEPS.length"
                     @click="nextStep" :disabled="!canGoToNextStep(validation)">
-                    Suivant
+                    Next
                   </v-btn>
                 </v-row>
               </v-stepper-window>
@@ -95,7 +96,7 @@
     <v-dialog v-model="showCounterDialog" max-width="1000px" @click:outside="closeCounterDialog" persistent>
       <v-card>
         <v-card-title>
-          {{ isCounterEditMode ? 'Modifier un compteur' : 'Ajouter un compteur' }}
+          {{ isCounterEditMode ? 'Edit Counter' : 'Add Counter' }}
         </v-card-title>
         <v-card-text>
           <CounterInlineForm v-model="currentCounter" :isEditMode="isCounterEditMode"
@@ -107,7 +108,7 @@
     <v-dialog v-model="showPlanDialog" max-width="1000px" @click:outside="closePlanDialog" persistent>
       <v-card>
         <v-card-title>
-          {{ isPlanEditMode ? 'Modifier une opération de maintenance' : 'Ajouter une opération de maintenance' }}
+          {{ isPlanEditMode ? 'Edit Maintenance Operation' : 'Add Maintenance Operation' }}
         </v-card-title>
         <v-card-text>
           <MaintenancePlanInlineForm v-model="currentPlan" :isEditMode="isPlanEditMode"
@@ -362,7 +363,7 @@ const getSeuilInterval = (intervalle) => {
   if (intervalle === null || intervalle === undefined) return "—";
 
     const days = Math.round(intervalle / 1000 / 60 / 60 / 24);
-    if (days === 0) return "0 jour";
+    if (days === 0) return "0 day";
 
     const years = Math.floor(days / 365);
     const remainingAfterYears = days % 365;
@@ -371,9 +372,9 @@ const getSeuilInterval = (intervalle) => {
     const remDays = remainingAfterYears % 30;
 
     const parts = [];
-    if (years) parts.push(`${years} ${years > 1 ? "ans" : "an"}`);
-    if (months) parts.push(`${months} mois`);
-    if (remDays) parts.push(`${remDays} ${remDays > 1 ? "jours" : "jour"}`);
+    if (years) parts.push(`${years} ${years > 1 ? "years" : "year"}`);
+    if (months) parts.push(`${months} month${months > 1 ? "s" : ""}`);
+    if (remDays) parts.push(`${remDays} ${remDays > 1 ? "days" : "day"}`);
 
     return parts.join(" ");
 };
@@ -385,14 +386,14 @@ const getSeuilNextMaintenance = (nextMaintenance) => {
   if (typeof nextMaintenance === "number") {
     const baseDate = new Date(1, 0, 1);
     baseDate.setDate(baseDate.getDate() + nextMaintenance);
-    return baseDate.toLocaleDateString("fr-FR");
+    return baseDate.toLocaleDateString("en-US");
   }
 
   // Cas : string YYYY-MM-DD
   if (typeof nextMaintenance === "string") {
     const date = new Date(nextMaintenance);
     if (isNaN(date.getTime())) return "—";
-    return date.toLocaleDateString("fr-FR");
+    return date.toLocaleDateString("en-US");
   }
 
   return "—";
@@ -440,14 +441,14 @@ const handleSubmit = async () => {
   );
 
   if (invalidCounters.length > 0) {
-    errorMessage.value = 'Tous les compteurs doivent avoir un nom et une unité';
+    errorMessage.value = 'All counters must have a name and a unit';
     step.value = 4;
     return;
   }
 
   // Validation que le statut est défini
   if (!formData.value.statut) {
-    errorMessage.value = 'Le statut de l\'équipement est requis';
+    errorMessage.value = 'Equipment status is required';
     step.value = 1;
     return;
   }
@@ -518,16 +519,16 @@ const handleSubmit = async () => {
     await api.post('equipements/', fd, {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
-    successMessage.value = 'Équipement créé avec succès';
+    successMessage.value = 'Equipment created successfully';
 
     setTimeout(() => router.back(), 1500);
 
   } catch (e) {
-    console.error('Erreur lors de la création:', e);
+    console.error('Error creating equipment:', e);
     const detail = e?.response?.data
       ? JSON.stringify(e.response.data)
       : (e?.message || '');
-    errorMessage.value = `Erreur : ${detail || 'Veuillez vérifier les informations saisies.'}`;
+    errorMessage.value = `Error: ${detail || 'Please check the information entered.'}`;
   } finally {
     loading.value = false;
   }
@@ -553,9 +554,9 @@ const updateCounter = (index) => {
 
 // Fonctions helper pour l'affichage des plans
 const getCounterName = (compteurIndex) => {
-  if (compteurIndex === null || compteurIndex === undefined) return 'Non défini';
+  if (compteurIndex === null || compteurIndex === undefined) return 'Not defined';
   const counter = formData.value.compteurs[compteurIndex];
-  return counter ? counter.nomCompteur : 'Non défini';
+  return counter ? counter.nomCompteur : 'Not defined';
 };
 
 const getCounterType = (compteurIndex) => {
@@ -572,7 +573,7 @@ const getCounterUnit = (compteurIndex) => {
 
 const getPlanTypeName = (plan) => {
   const type = typesPM.value.find(t => t.id === plan.type_id);
-  return type ? type.libelle : 'Non défini';
+  return type ? type.libelle : 'Not defined';
 };
 
 const getPlanTypeColor = (plan) => {
@@ -664,7 +665,7 @@ const handleOpenLieuDialog = (parentId) => {
 };
 
 const handleLieuCreated = async (newLieu) => {
-  console.log('Nouveau lieu créé:', newLieu);
+  console.log('New location created:', newLieu);
   // Rafraîchir la liste des lieux
   await fetchData();
   // Fermer la dialog
@@ -672,7 +673,7 @@ const handleLieuCreated = async (newLieu) => {
 };
 
 const handleConsommableCreated = async (newConsommable) => {
-  console.log('Nouveau consommable créé:', newConsommable);
+  console.log('New consumable created:', newConsommable);
   // Rafraîchir la liste des consommables
   await fetchData();
   // Ajouter le consommable à la sélection
@@ -684,7 +685,7 @@ const handleConsommableCreated = async (newConsommable) => {
 };
 
 const handleMagasinCreated = async (newMagasin) => {
-  console.log('Nouveau magasin créé:', newMagasin);
+  console.log('New warehouse created:', newMagasin);
   // Rafraîchir la liste des magasins
   await fetchMagasins();
 };
@@ -694,7 +695,7 @@ const fetchMagasins = async () => {
     const data = await api.get('magasins/');
     magasins.value = data;
   } catch (error) {
-    console.error('Erreur lors du chargement des magasins:', error);
+    console.error('Error loading warehouses:', error);
   }
 };
 

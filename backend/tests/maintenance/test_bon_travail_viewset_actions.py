@@ -59,7 +59,7 @@ def test_should_return_404_when_consommable_is_not_linked_to_bt(api_factory):
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 404
-    assert "Consommable non trouvé" in response.data["error"]
+    assert "Consumable not found" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -275,7 +275,7 @@ def test_should_return_400_when_repartition_total_does_not_match_needed_quantity
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "totaliser exactement 4" in response.data["error"]
+    assert "total exactly 4" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -307,7 +307,7 @@ def test_should_return_400_when_repartition_contains_duplicate_store(api_factory
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "une seule fois" in response.data["error"]
+    assert "only once" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -336,7 +336,7 @@ def test_should_return_400_when_repartition_quantity_is_not_positive(api_factory
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "strictement positive" in response.data["error"]
+    assert "strictly positive" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -431,7 +431,7 @@ def test_should_return_400_when_refusing_closure_without_comment(api_factory):
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "commentaire de refus" in response.data["error"]
+    assert "closure rejection comment" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -493,7 +493,7 @@ def test_should_return_400_when_trying_to_finish_bt_not_in_progress(api_factory)
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "en cours" in response.data["error"]
+    assert "in progress" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -536,7 +536,7 @@ def test_should_return_400_when_distribution_quantity_is_not_set(api_factory):
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "Quantite non renseignee" in response.data["error"]
+    assert "No quantity specified" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -564,7 +564,7 @@ def test_should_return_404_when_explicit_store_stock_is_missing(api_factory):
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 404
-    assert "Stock introuvable" in response.data["error"]
+    assert "Stock not found" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -593,7 +593,7 @@ def test_should_return_400_when_explicit_store_has_insufficient_stock(api_factor
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "Stock insuffisant" in response.data["error"]
+    assert "Insufficient stock" in response.data["error"]
     insuffisant = response.data["insuffisants"][0]
     assert insuffisant["magasin_id"] == magasin.pk
 
@@ -655,7 +655,7 @@ def test_should_return_400_when_no_single_store_can_cover_and_total_is_insuffici
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert response.data["error"] == "Stock insuffisant"
+    assert response.data["error"] == "Insufficient stock"
 
 
 @pytest.mark.django_db
@@ -682,7 +682,7 @@ def test_should_return_400_when_stock_is_split_across_stores_without_single_matc
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "réparti sur plusieurs magasins" in response.data["error"]
+    assert "spread across multiple stores" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -780,7 +780,7 @@ def test_should_return_400_when_partial_update_modifies_demande_or_equipement(ap
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "interdite" in response.data["error"]
+    assert "not allowed" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -867,7 +867,7 @@ def test_should_return_404_when_delink_document_not_linked(api_factory):
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 404
-    assert "n'est pas lié" in response.data["error"]
+    assert "not linked" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -926,7 +926,7 @@ def test_should_return_400_when_ajouter_document_with_non_integer_id(api_factory
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "entier" in response.data["error"]
+    assert "integer" in response.data["error"]
 
 
 @pytest.mark.django_db
@@ -943,7 +943,7 @@ def test_should_return_400_when_ajouter_document_with_unknown_document(api_facto
     response = view(request, pk=bon.pk)
 
     assert response.status_code == 400
-    assert "introuvable" in response.data["error"]
+    assert "Document not found" in response.data["error"]
 
 
 @pytest.mark.django_db

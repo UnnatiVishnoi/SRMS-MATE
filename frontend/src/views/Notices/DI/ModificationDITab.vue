@@ -1,33 +1,33 @@
 <template>
     <v-container class="doc-page">
         <h4>
-            Modifier une demande d'intervention
+            Editing an Intervention Request
         </h4>
 
         <div class="text-body-2 mb-4" v-if="role === 'Opérateur prod'">
-            Une fois votre Demande d'Intervention créée, elle apparaît sur votre tableau de bord.
-            Si vous souhaitez la modifier, il vous suffit de cliquer dessus afin d'accéder à sa page de détails.
+            Once your Intervention Request has been created, it appears on your dashboard.
+            If you want to edit it, simply click on it to open its details page.
 
-            Depuis cette page, vous pouvez modifier les informations de votre demande à l'aide du bouton « Stylo »,
-            situé en bas à droite de l'écran.
+            From this page, you can edit your request's information using the "Pen" button,
+            located in the bottom right corner of the screen.
         </div>
         <div class="text-body-2 mb-4" v-else>
-            Les Demandes d'Intervention sont consultables dans le menu correspondant.
-            Si vous souhaitez en modifier une pour compléter les informations (statut, priorité, etc.), cliquez sur la ligne
-            souhaitée pour accéder à sa page de détails.
+            Intervention Requests can be viewed from the corresponding menu.
+            If you want to edit one to add information (status, priority, etc.), click on the
+            desired row to open its details page.
 
-            Depuis cette page, vous pouvez modifier les informations de la demande à l'aide du bouton « Stylo »,
-            situé en bas à droite de l'écran.
+            From this page, you can edit the request's information using the "Pen" button,
+            located in the bottom right corner of the screen.
         </div>
 
-        <ZoomImage v-if="detailDiEditImg" :src="detailDiEditImg" alt="Modification DI" />
+        <ZoomImage v-if="detailDiEditImg" :src="detailDiEditImg" alt="Editing a DI" />
 
         <div class="text-body-2 mb-4">
-            Après avoir effectué vos modifications, cliquez sur « Enregistrer les modifications ». Vous serez alors
-            redirigé vers la page de détails mise à jour de votre DI.
+            After making your changes, click "Save Changes". You will then be
+            redirected to the updated details page of your DI.
         </div>
 
-        <ZoomImage v-if="modifDiImg" :src="modifDiImg" alt="Validation modification DI" />
+        <ZoomImage v-if="modifDiImg" :src="modifDiImg" alt="Confirming DI Changes" />
 
     </v-container>
 </template>

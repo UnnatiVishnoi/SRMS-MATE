@@ -203,19 +203,19 @@ class ConsommableViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
         transfers = request.data.get('transfers', []) # list of {to_magasin: id, quantite: int}
 
         if not source_magasin_id or not transfers:
-            return Response({"error": "Données incomplètes"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Incomplete data"}, status=status.HTTP_400_BAD_REQUEST)
 
         # Vérifier stock source
         try:
             source_stock = Stocker.objects.get(consommable=consommable, magasin_id=source_magasin_id)
         except Stocker.DoesNotExist:
-             return Response({"error": "Stock source introuvable"}, status=status.HTTP_404_NOT_FOUND)
+             return Response({"error": "Source stock not found"}, status=status.HTTP_404_NOT_FOUND)
 
         total_transfer = sum(t.get('quantite', 0) for t in transfers)
         
         if source_stock.quantite < total_transfer:
              return Response(
-                 {"error": f"Stock insuffisant (Disponible: {source_stock.quantite}, Demandé: {total_transfer})"},
+                 {"error": f"Insufficient stock (Available: {source_stock.quantite}, Requested: {total_transfer})"},
                  status=status.HTTP_400_BAD_REQUEST
              )
 
@@ -236,7 +236,7 @@ class ConsommableViewSet(ArchivableViewSetMixin, GimaoModelViewSet):
                 dest_stock.quantite += quantite
                 dest_stock.save()
 
-        return Response({"status": "Transfert effectué"}, status=status.HTTP_200_OK)
+        return Response({"status": "Transfer completed"}, status=status.HTTP_200_OK)
 
 
 class PorterSurViewSet(GimaoModelViewSet):
@@ -272,7 +272,7 @@ class PorterSurViewSet(GimaoModelViewSet):
                 # But here we just want to return strict error before proceeding?
                 # Actually, raising exception acts as rollback.
                 raise serializers.ValidationError({
-                    "distribution": f"La quantité distribuée ({total_distributed}) ne correspond pas à la quantité achetée ({purchase.quantite})."
+                    "distribution": f"The distributed quantity ({total_distributed}) does not match the purchased quantity ({purchase.quantite})."
                 })
 
             for item in distribution_data:

@@ -28,7 +28,7 @@ const fetchConsumable = async () => {
         const response = await api.get(`consommables/${route.params.id}/`);
         consumable.value = response;
     } catch (error) {
-        console.error('Erreur chargement consommable', error);
+        console.error('Error loading consumable', error);
         // Redirect or show error?
         // router.push('/stocks/consommables'); 
     }

@@ -37,13 +37,13 @@ const renderForm = (props = {}) => {
 describe('ConsommableForm.vue', () => {
   it('affiche le bon titre en mode création', () => {
     renderForm({ initialData: null })
-    expect(screen.getByText('Ajouter un consommable')).toBeDefined()
+    expect(screen.getByText('Add consumable')).toBeDefined()
   })
 
   it('affiche le bon titre et pré-remplit les valeurs en mode édition', async () => {
     renderForm({ initialData: { id: 2, designation: 'Boulon', seuilStockFaible: 10 } })
     
-    expect(screen.getByText('Modifier le consommable')).toBeDefined()
+    expect(screen.getByText('Edit consumable')).toBeDefined()
     
     await waitFor(() => {
       expect(screen.getByDisplayValue('Boulon')).toBeDefined()
@@ -57,15 +57,15 @@ describe('ConsommableForm.vue', () => {
     const user = userEvent.setup()
 
     // WHEN (Quand) : L'utilisateur saisit "Vis" comme désignation et soumet le formulaire
-    const desInput = screen.getByPlaceholderText('Saisir la désignation du consommable')
+    const desInput = screen.getByPlaceholderText('Enter the consumable name')
     await user.type(desInput, 'Vis')
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     // THEN (Alors) : On attend l'affichage du message de succès et l'émission du signal "created"
     await waitFor(() => {
-      expect(screen.getByText('Consommable créé avec succès')).toBeDefined()
+      expect(screen.getByText('Consumable created successfully')).toBeDefined()
       expect(emitted().created).toBeTruthy()
     })
   })
@@ -78,7 +78,7 @@ describe('ConsommableForm.vue', () => {
     await user.clear(desInput)
     await user.type(desInput, 'Boulon_new')
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
@@ -96,10 +96,10 @@ describe('ConsommableForm.vue', () => {
     renderForm({ initialData: null })
     const user = userEvent.setup()
 
-    const desInput = screen.getByPlaceholderText('Saisir la désignation du consommable')
+    const desInput = screen.getByPlaceholderText('Enter the consumable name')
     await user.type(desInput, 'Rondelle')
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {

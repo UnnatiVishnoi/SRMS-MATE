@@ -24,19 +24,19 @@ from donnees.models import Lieu, Fabricant, Fournisseur, Adresse
 from equipement.models import Equipement, ModeleEquipement, FamilleEquipement, StatutEquipement
 from utilisateur.models import Utilisateur
 
-SHEET_LIEUX = "Lieux"
-SHEET_FABRICANTS = "Fabricants"
-SHEET_FOURNISSEURS = "Fournisseurs"
-SHEET_FAMILLES = "Familles"
-SHEET_MODELES = "Modeles"
-SHEET_EQUIPEMENTS = "Equipements"
+SHEET_LIEUX = "Locations"
+SHEET_FABRICANTS = "Manufacturers"
+SHEET_FOURNISSEURS = "Suppliers"
+SHEET_FAMILLES = "Families"
+SHEET_MODELES = "Models"
+SHEET_EQUIPEMENTS = "Equipment"
 
 TYPE_LIEU_PAR_DEFAUT = "Autre"
 
 # Marqueur utilisé dans la ligne d'exemple du modèle (voir template.py) :
 # toute ligne contenant ce texte est ignorée à l'import, qu'elle ait été
 # supprimée par l'utilisateur ou non.
-EXEMPLE_MARQUEUR = "(EXEMPLE)"
+EXEMPLE_MARQUEUR = "(EXAMPLE)"
 
 
 def _normalize(value):
@@ -231,7 +231,7 @@ class EquipementImporter:
             lien_plan = _normalize(row[3] if len(row) > 3 else None)
 
             if not nom:
-                result.add_error(row_number, "Le nom du lieu est obligatoire.")
+                result.add_error(row_number, "Location name is required.")
                 continue
 
             try:
@@ -293,7 +293,7 @@ class EquipementImporter:
         for row_number, row in self._rows(sheet_name):
             nom = _normalize(row[0] if len(row) > 0 else None)
             if not nom:
-                result.add_error(row_number, "Le nom est obligatoire.")
+                result.add_error(row_number, "Name is required.")
                 continue
 
             try:
@@ -332,7 +332,7 @@ class EquipementImporter:
             parent_nom = _normalize(row[1] if len(row) > 1 else None)
 
             if not nom:
-                result.add_error(row_number, "Le nom de la famille est obligatoire.")
+                result.add_error(row_number, "Family name is required.")
                 continue
 
             try:
@@ -361,10 +361,10 @@ class EquipementImporter:
             fabricant_nom = _normalize(row[1] if len(row) > 1 else None)
 
             if not nom:
-                result.add_error(row_number, "Le nom du modèle est obligatoire.")
+                result.add_error(row_number, "Model name is required.")
                 continue
             if not fabricant_nom:
-                result.add_error(row_number, "Le fabricant est obligatoire pour créer un modèle.")
+                result.add_error(row_number, "A manufacturer is required to create a model.")
                 continue
 
             try:
@@ -416,28 +416,28 @@ class EquipementImporter:
             num_serie = _normalize(cell(11))
 
             if not reference:
-                result.add_error(row_number, "Le Code GMAO est obligatoire.")
+                result.add_error(row_number, "GMAO Code is required.")
                 continue
             if not designation:
-                result.add_error(row_number, "La désignation est obligatoire.")
+                result.add_error(row_number, "Designation is required.")
                 continue
             if not statut_eq:
-                result.add_error(row_number, "Le statut est obligatoire.")
+                result.add_error(row_number, "Status is required.")
                 continue
             if statut_eq.upper() not in statuts_valides:
                 result.add_error(
                     row_number,
-                    f"Statut inconnu : '{statut_eq}'. Valeurs possibles : "
+                    f"Unknown status: '{statut_eq}'. Possible values: "
                     f"{', '.join(sorted(statuts_valides))}.",
                 )
                 continue
             if not lieu_nom:
-                result.add_error(row_number, "Le lieu est obligatoire.")
+                result.add_error(row_number, "Location is required.")
                 continue
             if type_eq and type_eq.upper() not in equipement_types:
                 result.add_error(
                     row_number,
-                    f"Type d'équipement inconnu : '{type_eq}'. Valeurs possibles : "
+                    f"Unknown equipment type: '{type_eq}'. Possible values: "
                     f"{', '.join(sorted(equipement_types))}.",
                 )
                 continue

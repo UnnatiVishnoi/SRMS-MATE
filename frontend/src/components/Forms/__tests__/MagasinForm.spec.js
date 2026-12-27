@@ -48,20 +48,20 @@ describe('MagasinForm.vue', () => {
   it.skip('affiche le formulaire vide en mode ajout', () => {
     renderForm()
     
-    expect(screen.getByText('Ajouter un magasin')).toBeDefined()
-    expect(screen.getByPlaceholderText('Saisir le nom du magasin')).toBeDefined()
+    expect(screen.getByText('Add warehouse')).toBeDefined()
+    expect(screen.getByPlaceholderText('Choose a location or enter a name')).toBeDefined()
   })
 
   it('affiche le formulaire pré-rempli en mode édition', async () => {
     // Dans MagasinForm, la prop s'appelle `magasin` d'après le code vu juste avant
     renderForm({ magasin: { id: 10, nom: 'Magasin Central', estMobile: true } })
     
-    expect(screen.getByText('Modifier le magasin')).toBeDefined()
+    expect(screen.getByText('Edit warehouse')).toBeDefined()
 
     await waitFor(() => {
       expect(screen.getByDisplayValue('Magasin Central')).toBeDefined()
       // Pour une checkbox (vuetify), on peut juste chercher checked
-      const checkbox = screen.getByLabelText(/Magasin mobile/i)
+      const checkbox = screen.getByLabelText(/Mobile warehouse/i)
       expect(checkbox.checked).toBe(true)
     })
   })
@@ -71,15 +71,15 @@ describe('MagasinForm.vue', () => {
     const { emitted } = renderForm()
     const user = userEvent.setup()
 
-    const nameInput = screen.getByPlaceholderText('Saisir le nom du magasin')
+    const nameInput = screen.getByPlaceholderText('Choose a location or enter a name')
     await user.type(nameInput, 'Magasin Nord')
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
       // Message de succès généré : "Magasin créé avec succès"
-      expect(screen.getByText('Magasin créé avec succès')).toBeDefined()
+      expect(screen.getByText('Warehouse created successfully')).toBeDefined()
       expect(emitted().created).toBeTruthy()
       expect(emitted().created[0][0].id).toBe(5) // Le mock renvoie l'ID 5
       expect(emitted().created[0][0].nom).toBe('Magasin Nord')
@@ -90,14 +90,14 @@ describe('MagasinForm.vue', () => {
     const { emitted } = renderForm({ magasin: { id: 22, nom: 'Stock Zone B', estMobile: false } })
     const user = userEvent.setup()
 
-    const checkbox = screen.getByLabelText(/Magasin mobile/i)
+    const checkbox = screen.getByLabelText(/Mobile warehouse/i)
     await user.click(checkbox) // Devient true
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {
-      expect(screen.getByText('Magasin modifié avec succès')).toBeDefined()
+      expect(screen.getByText('Warehouse updated successfully')).toBeDefined()
       expect(emitted().updated).toBeTruthy()
     })
   })
@@ -113,11 +113,11 @@ describe('MagasinForm.vue', () => {
     renderForm()
     const user = userEvent.setup()
 
-    const nameInput = screen.getByPlaceholderText('Saisir le nom du magasin')
+    const nameInput = screen.getByPlaceholderText('Choose a location or enter a name')
     await user.type(nameInput, 'Invalide')
     nameInput.blur(); // focus out pour valider si besoin
 
-    const submitBtn = screen.getByRole('button', { name: /Cr.*er|Enregistrer|Sauvegarder/i })
+    const submitBtn = screen.getByRole('button', { name: /Create|Save/i })
     await user.click(submitBtn)
 
     await waitFor(() => {

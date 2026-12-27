@@ -124,7 +124,7 @@ describe('EquipmentListComponent', () => {
     // Remarque: la `BaseListView` a sûrement un input textuel. S'il n'a pas de nom explicite,
     // on vise souvent la class vuetify ou le label. Adaptes ce sélecteur à ton code.
     // Imaginons que "show-search" affiche un champ avec pour label ou placeholder "Rechercher"
-    const searchInput = screen.getByLabelText('Rechercher') 
+    const searchInput = screen.getByLabelText('Search') 
     await user.type(searchInput, 'Compresseur')
 
     // On déclenche la recherche (le debounce défini dans let searchDebounceId = null prendra le relais)
@@ -151,7 +151,7 @@ describe('EquipmentListComponent', () => {
     // THEN: Le paramètre errorMessage de BaseListView devrait se mettre à jour
     // et la UI devrait intercepter ça
     await waitFor(() => {
-      expect(screen.getByText('Erreur lors du chargement des données')).toBeDefined()
+      expect(screen.getByText('Error loading data')).toBeDefined()
     })
   })
 })

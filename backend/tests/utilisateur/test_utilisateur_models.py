@@ -40,7 +40,7 @@ def test_should_return_human_label_for_known_permission_code():
     permission = Permission.objects.create(nomPermission="bt:viewList")
 
     assert "bt:viewList" in str(permission)
-    assert "Voir la liste des BT" in str(permission)
+    assert "View work orders" in str(permission)
 
 
 @pytest.mark.django_db

@@ -1,76 +1,89 @@
 <template>
-    <BaseForm v-model="formData" :title="title" :validation-schema="validationSchema"
+    <BaseForm v-model="formData" :title="title" title-class="sh-section-title" :validation-schema="validationSchema"
         :handleSubmit="save" :error-message="errorMessage" :success-message="successMessage" :loading="loading"
         :submit-button-text="submitButtonText" :custom-cancel-action="true" @cancel="close" elevation="0">
         <template #default>
-            <!-- Infos fabricant -->
-            <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                Informations du fabricant
-            </v-card-subtitle>
+            <!-- Manufacturer information -->
+            <div class="sh-form-section">
+                <div class="sh-section-title mb-3">Manufacturer Information</div>
+                <v-row dense>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.nom" field-name="nom" label="Manufacturer name"
+                            placeholder="e.g. Siemens, Schneider Electric..." />
+                    </v-col>
 
-            <v-row dense>
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.nom" field-name="nom" label="Nom du fabricant"
-                        placeholder="Ex: Siemens, Schneider Electric..." />
-                </v-col>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.email" field-name="email" label="Email" type="email"
+                            placeholder="contact@manufacturer.com" />
+                    </v-col>
 
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.email" field-name="email" label="Email" type="email"
-                        placeholder="contact@fabricant.com" />
-                </v-col>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.numTelephone" field-name="numTelephone" label="Phone"
+                            placeholder="01 23 45 67 89" />
+                    </v-col>
 
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.numTelephone" field-name="numTelephone" label="Téléphone"
-                        placeholder="01 23 45 67 89" />
-                </v-col>
+                    <v-col cols="12" md="6" class="d-flex align-center">
+                        <FormCheckbox v-model="formData.serviceApresVente" field-name="serviceApresVente"
+                            label="After-sales service" />
+                    </v-col>
+                </v-row>
+            </div>
 
-                <v-col cols="12" md="6">
-                    <FormCheckbox v-model="formData.serviceApresVente" field-name="serviceApresVente"
-                        label="Service après-vente" />
-                </v-col>
-            </v-row>
+            <!-- Address -->
+            <div class="sh-form-section">
+                <div class="sh-section-title mb-3">Address</div>
+                <v-row dense>
+                    <v-col cols="12" md="4">
+                        <FormField v-model="formData.adresse.numero" field-name="adresse.numero" label="No."
+                            placeholder="12" />
+                    </v-col>
 
-            <v-divider class="my-6"></v-divider>
+                    <v-col cols="12" md="8">
+                        <FormField v-model="formData.adresse.rue" field-name="adresse.rue" label="Street"
+                            placeholder="123 Main Street" />
+                    </v-col>
 
-            <!-- Adresse -->
-            <v-card-subtitle class="text-h6 font-weight-bold px-0 pb-2">
-                Adresse
-            </v-card-subtitle>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.adresse.ville" field-name="adresse.ville" label="City"
+                            placeholder="Lyon" />
+                    </v-col>
 
-            <v-row dense>
-                <v-col cols="12" md="4">
-                    <FormField v-model="formData.adresse.numero" field-name="adresse.numero" label="N°"
-                        placeholder="12" />
-                </v-col>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.adresse.code_postal" field-name="adresse.code_postal"
+                            label="Postal code" placeholder="69000" />
+                    </v-col>
 
-                <v-col cols="12" md="8">
-                    <FormField v-model="formData.adresse.rue" field-name="adresse.rue" label="Rue"
-                        placeholder="Avenue des Champs-Élysées" />
-                </v-col>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.adresse.pays" field-name="adresse.pays" label="Country"
+                            placeholder="France" />
+                    </v-col>
 
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.adresse.ville" field-name="adresse.ville" label="Ville"
-                        placeholder="Lyon" />
-                </v-col>
-
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.adresse.code_postal" field-name="adresse.code_postal"
-                        label="Code postal" placeholder="69000" />
-                </v-col>
-
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.adresse.pays" field-name="adresse.pays" label="Pays"
-                        placeholder="France" />
-                </v-col>
-
-                <v-col cols="12" md="6">
-                    <FormField v-model="formData.adresse.complement" field-name="adresse.complement"
-                        label="Complément" placeholder="Bâtiment B, Porte 201" />
-                </v-col>
-            </v-row>
+                    <v-col cols="12" md="6">
+                        <FormField v-model="formData.adresse.complement" field-name="adresse.complement"
+                            label="Additional info" placeholder="Building B, Door 201" />
+                    </v-col>
+                </v-row>
+            </div>
         </template>
     </BaseForm>
 </template>
+
+<style scoped>
+.sh-form-section {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-sm);
+  background: var(--sh-surface-subtle);
+}
+:deep(.field-label) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-muted);
+}
+</style>
 
 <script setup>
 import { ref, watch } from 'vue'
@@ -81,11 +94,11 @@ import { API_BASE_URL } from '@/utils/constants'
 const props = defineProps({
     title: {
         type: String,
-        default: 'Ajouter un fabricant'
+        default: 'Add manufacturer'
     },
     submitButtonText: {
         type: String,
-        default: 'Créer'
+        default: 'Create'
     },
     isEdit: {
         type: Boolean,
@@ -127,7 +140,7 @@ const validationSchema = {
     'adresse.numero': [{ name: 'minLength', params: [1] }],
     'adresse.rue': [{ name: 'minLength', params: [2] }],
     'adresse.ville': [{ name: 'minLength', params: [2] }],
-    'adresse.code_postal': [{ name: 'pattern', params: [/^[0-9]{4,6}$/], message: 'Code postal invalide (4-6 chiffres)' }],
+    'adresse.code_postal': [{ name: 'pattern', params: [/^[0-9]{4,6}$/], message: 'Invalid postal code (4-6 digits)' }],
     'adresse.pays': [{ name: 'minLength', params: [2] }]
 }
 
@@ -211,7 +224,7 @@ const save = async () => {
             const changes = detectChanges()
 
             if (!changes || Object.keys(changes).length === 0) {
-                errorMessage.value = 'Aucun changement détecté'
+                errorMessage.value = 'No changes detected'
                 loading.value = false
                 return
             }
@@ -221,9 +234,9 @@ const save = async () => {
             }
 
             const response = await api.put(`fabricants/${props.initialData.id}/`, changes)
-            console.log('Fabricant modifié avec succès:', response)
+            console.log('Manufacturer updated successfully:', response)
 
-            successMessage.value = 'Fabricant modifié avec succès'
+            successMessage.value = 'Manufacturer updated successfully'
             emit('updated', response)
         } else {
             // Mode création
@@ -234,7 +247,7 @@ const save = async () => {
                 nom: response.nom
             }
 
-            successMessage.value = 'Fabricant créé avec succès'
+            successMessage.value = 'Manufacturer created successfully'
             emit('created', newFabricant)
         }
 
@@ -242,8 +255,8 @@ const save = async () => {
             emit('close')
         }, 1500)
     } catch (error) {
-        console.error('Erreur lors de l\'enregistrement du fabricant:', error)
-        errorMessage.value = 'Erreur lors de l\'enregistrement du fabricant'
+        console.error('Error saving the manufacturer:', error)
+        errorMessage.value = 'Error saving the manufacturer'
     } finally {
         loading.value = false
     }

@@ -40,20 +40,16 @@ frontend/dist/*
 
 # Coverage / Fichiers de log de test
 frontend/coverage/
-
-# macOS
-.DS_Store
-**/.DS_Store
-
-# Coverage and test artifacts
 .coverage
 **/.coverage
 coverage/
 **/coverage/
 
-# Local databases
+# Bases locales et logs d'exécution
 *.sqlite3
 *.db
-
-# Runtime logs
 backend/media/cron_logs/cron.log
+
+# macOS
+.DS_Store
+**/.DS_Store

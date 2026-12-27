@@ -1,26 +1,26 @@
 <template>
   <v-container class="doc-page">
-    <h4>Consulter la liste des stocks</h4>
+    <h4>Viewing the Inventory List</h4>
 
     <div class="text-body-2 mb-4 mt-2">
-      La rubrique <strong>Stocks</strong> offre une vue globale sur l'ensemble des pièces détachées et consommables. Cette liste vous permet d'anticiper vos besoins ou de vérifier les disponibilités.
+      The <strong>Inventory</strong> section provides an overall view of all spare parts and consumables. This list helps you anticipate your needs or check availability.
       <br /><br />
 
-      <strong>Informations disponibles dans la liste :</strong>
+      <strong>Information available in the list:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Statistiques :</strong> des indicateurs visuels du niveau global affichant les consommables hors stock, sous le seuil critique, et ceux avec un stock suffisant.</li>
-        <li><strong>Détails par consommable :</strong> pour chaque élément de la liste, vous retrouvez directement le nom du consommable, le magasin où il est localisé, ainsi que la quantité disponible.</li>
+        <li><strong>Statistics:</strong> visual indicators of the overall stock level, showing consumables that are out of stock, below the critical threshold, and those with sufficient stock.</li>
+        <li><strong>Details per consumable:</strong> for each item in the list, you can directly see the consumable name, the warehouse where it is located, and the available quantity.</li>
       </ul>
 
-      <strong>Droits et permissions :</strong>
+      <strong>Roles and permissions:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Consultation :</strong> vous pouvez à tout moment vérifier la présence d'une pièce et son niveau de stock en lisant simplement cette liste.</li>
-        <li v-if="!roleIsAbove('Magasinier')"><strong>Modification :</strong> en tant que technicien, toute modification manuelle des quantités du stock vous est impossible. L'entrée de nouvelles quantités en stock ou l'ajustement manuel ne peuvent être effectués que par le magasinier ou le responsable. Le technicien n'influence le stock que par l'utilisation de consommables lors d'une intervention.</li>
-        <li v-else><strong>Modification :</strong> en tant que Magasinier ou Responsable, vous avez les permissions nécessaires pour ajouter manuellement des pièces ou ajuster les niveaux d'un produit (entrée, sortie, erreur d'inventaire).</li>
+        <li><strong>Viewing:</strong> you can check whether a part is in stock and its stock level at any time simply by reading this list.</li>
+        <li v-if="!roleIsAbove('Magasinier')"><strong>Editing:</strong> as a technician, you cannot manually modify stock quantities. Entering new stock quantities or making manual adjustments can only be done by the storekeeper or the manager. Technicians affect stock only by using consumables during an intervention.</li>
+        <li v-else><strong>Editing:</strong> as a Storekeeper or Manager, you have the permissions required to manually add parts or adjust product levels (inbound, outbound, inventory correction).</li>
       </ul>
     </div>
 
-    <ZoomImage v-if="listeStockImg" :src="listeStockImg" alt="Liste des stocks" />
+    <ZoomImage v-if="listeStockImg" :src="listeStockImg" alt="Inventory List" />
   </v-container>
 </template>
 

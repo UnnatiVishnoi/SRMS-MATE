@@ -3,32 +3,32 @@
     <v-card class="mb-4">
       <v-card-title class="text-h4 text-primary py-4 rounded-t" :class="isDarkTheme ? 'bg-grey-darken-4' : 'bg-grey-lighten-4'">
         <v-icon size="large" class="mr-2" color="primary">mdi-information</v-icon>
-        Notice Générale
+        General Guide
       </v-card-title>
       <v-card-text class="pt-4">
         <p class="text-body-1">
-          Bienvenue dans <strong>GIMAO</strong> (Gestion Informatique de la Maintenance Assistée par Ordinateur).
-          <br />Cette documentation globale présente les concepts transverses, l'interface utilisateur, ainsi que les bonnes pratiques de l'application.
+          Welcome to <strong>SmartHospital</strong> (Computerized Maintenance Management System).
+          <br />This general documentation covers cross-cutting concepts, the user interface, and best practices for using the application.
         </p>
 
         <v-alert type="info" variant="tonal" class="mt-4 mb-4">
-          GIMAO est structuré autour de 4 rôles distincts, avec des droits spécifiques. Pour consulter le mode d'emploi de votre rôle, accédez à la documentation depuis le menu de gauche.
+          SmartHospital is built around 4 distinct roles, each with specific permissions. To read the guide for your role, open the documentation from the left-hand menu.
         </v-alert>
 
         <v-divider class="my-4"></v-divider>
 
         <v-tabs v-model="tab" color="primary" :bg-color="isDarkTheme ? 'grey-darken-4' : 'grey-lighten-4'" show-arrows="always">
           <v-tab value="roles">
-            <v-icon start>mdi-account-group</v-icon> Les Rôles
+            <v-icon start>mdi-account-group</v-icon> Roles
           </v-tab>
           <v-tab value="connexion">
-            <v-icon start>mdi-login</v-icon> Connexion
+            <v-icon start>mdi-login</v-icon> Sign In
           </v-tab>
           <v-tab value="navigation">
-            <v-icon start>mdi-compass</v-icon> Navigation & Profil
+            <v-icon start>mdi-compass</v-icon> Navigation & Profile
           </v-tab>
           <v-tab value="bonnes_pratiques">
-            <v-icon start>mdi-thumb-up</v-icon> Bonnes Pratiques
+            <v-icon start>mdi-thumb-up</v-icon> Best Practices
           </v-tab>
         </v-tabs>
 
@@ -38,39 +38,39 @@
             <v-expansion-panels multiple variant="accordion" class="doc-page">
               <v-expansion-panel>
                 <v-expansion-panel-title>
-                  Comprendre les niveaux d'accès
+                  Understanding Access Levels
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
                   <p class="mb-3">
-                    Le fonctionnement de GIMAO repose sur des rôles spécifiques. Chaque rôle vous donne accès aux menus et vues qui correspondent à vos tâches.
+                    SmartHospital is organized around specific roles. Each role grants access to the menus and views that match your responsibilities.
                   </p>
                   
                   <v-list lines="two">
                     <v-list-item>
-                      <v-list-item-title class="font-weight-bold">Opérateur</v-list-item-title>
+                      <v-list-item-title class="font-weight-bold">Operator</v-list-item-title>
                       <v-list-item-subtitle>
-                        Le rôle d'entrée. L'utilisateur peut consulter ses propres Demandes d'Intervention (DI) et en créer de nouvelles. Il est limité à un rôle de signalement.
+                        The entry-level role. Users can view their own Intervention Requests (DI) and create new ones. Their access is limited to reporting issues.
                       </v-list-item-subtitle>
                     </v-list-item>
 
                     <v-list-item>
-                      <v-list-item-title class="font-weight-bold">Technicien</v-list-item-title>
+                      <v-list-item-title class="font-weight-bold">Technician</v-list-item-title>
                       <v-list-item-subtitle>
-                        Le moteur de l'activité. Il a les droits de l'opérateur, mais surtout, il reçoit les Bons de Travail (BT) qui lui sont assignés, réalise les tâches de maintenance, et consigne ses heures et rapports d'intervention.
+                        The driving force of operations. Technicians have operator permissions and, in addition, receive the Work Orders (BT) assigned to them, carry out maintenance tasks, and log their hours and intervention reports.
                       </v-list-item-subtitle>
                     </v-list-item>
 
                     <v-list-item>
-                      <v-list-item-title class="font-weight-bold">Magasinier</v-list-item-title>
+                      <v-list-item-title class="font-weight-bold">Storekeeper</v-list-item-title>
                       <v-list-item-subtitle>
-                        Le magasinier est à part, il ne dispose que des droits sur les stocks et les magasins. Il gère les inventaires, pièces, entrées/sorties et réservations liées aux BT.
+                        The storekeeper has a separate role with permissions limited to inventory and warehouses. They manage stock counts, parts, inbound/outbound movements, and reservations linked to Work Orders.
                       </v-list-item-subtitle>
                     </v-list-item>
 
                     <v-list-item>
-                      <v-list-item-title class="font-weight-bold">Responsable GMAO (Administrateur global)</v-list-item-title>
+                      <v-list-item-title class="font-weight-bold">GMAO Manager (Global Administrator)</v-list-item-title>
                       <v-list-item-subtitle>
-                        Le superviseur. Il possède tous les droits de consultation et d'administration, dont la configuration globale, la création des BT, la gestion du stock et la validation des interventions.
+                        The supervisor. They hold all viewing and administration permissions, including global configuration, Work Order creation, inventory management, and intervention approval.
                       </v-list-item-subtitle>
                     </v-list-item>
                   </v-list>
@@ -89,49 +89,49 @@
             <v-expansion-panels multiple variant="accordion" class="doc-page">
               <v-expansion-panel>
                 <v-expansion-panel-title>
-                  Tableau de bord et Menu
+                  Dashboard and Menu
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
-                  <p>Le <strong>Tableau de Bord (Dashboard)</strong> centralise les accès essentiels dès votre connexion :</p>
+                  <p>The <strong>Dashboard</strong> centralizes key shortcuts as soon as you sign in:</p>
                   <ul class="ml-4 mb-4">
-                    <li>Raccourcis vers vos tâches prioritaires (selon votre rôle : DI en attente, BT assignés, Réservations à valider...).</li>
-                    <li>Navigation simplifiée via un système de "tuiles" ou de liste de points clés.</li>
+                    <li>Shortcuts to your priority tasks (depending on your role: pending DIs, assigned Work Orders, reservations awaiting approval, etc.).</li>
+                    <li>Simplified navigation using "tiles" or a list of key entry points.</li>
                   </ul>
-                  <p>Le <strong>Menu latéral</strong>, présent sur la gauche, s'adapte à votre rôle. Il contient la liste exhaustive des vues auxquelles vous avez accès (Demandes, Bons de Travail, Stock, Equipement...).</p>
+                  <p>The <strong>Side Menu</strong>, on the left, adapts to your role. It lists all the views you have access to (Requests, Work Orders, Inventory, Equipment, etc.).</p>
                 </v-expansion-panel-text>
               </v-expansion-panel>
 
               <v-expansion-panel>
                 <v-expansion-panel-title>
-                  Barre supérieure, Profil et Documentation
+                  Top Bar, Profile and Documentation
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
-                  <p>En haut de l'écran, vous retrouvez constamment :</p>
+                  <p>The following are always available at the top of the screen:</p>
                   <ul class="ml-4 mb-4">
-                    <li><strong>Le fil d'Ariane</strong> : situé en haut à gauche, il indique la hiérarchie de l'écran actuel (ex. : "GIMAO / Équipement / Détail").</li>
-                    <li><strong>Bouton Mode Sombre</strong> : icône de soleil/lune pour adapter le thème d'affichage.</li>
-                    <li><strong>Bouton Documentation</strong> : l'icône de point d'interrogation (<v-icon size="small">mdi-help-circle</v-icon>) ouvre directement la notice correspondante.</li>
-                    <li><strong>Menu Profil / Avatar</strong> : situé en haut à droite, il permet d'accéder à la gestion de vos informations.</li>
+                    <li><strong>Breadcrumb</strong>: located at the top left, it shows the hierarchy of the current screen (e.g., "SmartHospital / Equipment / Details").</li>
+                    <li><strong>Dark Mode Button</strong>: sun/moon icon to switch the display theme.</li>
+                    <li><strong>Documentation Button</strong>: the question mark icon (<v-icon size="small">mdi-help-circle</v-icon>) opens the guide for the current section directly.</li>
+                    <li><strong>Profile / Avatar Menu</strong>: located at the top right, it gives access to your account information.</li>
                   </ul>
                   
-                  <h4 class="text-primary mt-4 mb-2">Accès au réglages du Compte</h4>
-                  <p>Depuis votre avatar > <v-icon size="small">mdi-account</v-icon> <strong>Mon Profil</strong>, vous pouvez :</p>
+                  <h4 class="text-primary mt-4 mb-2">Account Settings</h4>
+                  <p>From your avatar > <v-icon size="small">mdi-account</v-icon> <strong>My Profile</strong>, you can:</p>
                   <ul class="ml-4">
-                    <li>Consulter vos informations personnelles.</li>
-                    <li>Changer votre mot de passe pour des questions de sécurité.</li>
+                    <li>View your personal information.</li>
+                    <li>Change your password for security purposes.</li>
                   </ul>
                 </v-expansion-panel-text>
               </v-expansion-panel>
 
               <v-expansion-panel>
                 <v-expansion-panel-title>
-                  Gestion des documents
+                  Document Management
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
-                  <p class="mb-2">GIMAO permet d'attacher des documents à plusieurs entités (Équipements, Demandes d'Intervention, Bons de Travail...).</p>
+                  <p class="mb-2">SmartHospital lets you attach documents to multiple entities (Equipment, Intervention Requests, Work Orders, etc.).</p>
                   <ul class="ml-4">
-                    <li><strong>Consultation</strong> : Vous pouvez visualiser et télécharger les pièces jointes existantes (images, manuels, rapports PDF).</li>
-                    <li><strong>Ajout / Modification</strong> : Si votre rôle le permet, des menus dédiés permettent le téléversement (upload) de nouveaux fichiers pour enrichir la base de connaissances et l'historique de l'équipement.</li>
+                    <li><strong>Viewing</strong>: You can view and download existing attachments (images, manuals, PDF reports).</li>
+                    <li><strong>Adding / Editing</strong>: If your role permits, dedicated menus let you upload new files to enrich the knowledge base and the equipment history.</li>
                   </ul>
                 </v-expansion-panel-text>
               </v-expansion-panel>
@@ -143,14 +143,14 @@
              <v-expansion-panels multiple variant="accordion" class="doc-page">
                <v-expansion-panel>
                 <v-expansion-panel-title class="text-success">
-                  Directives et conseils d'utilisation
+                  Guidelines and Usage Tips
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
                    <ul class="ml-4">
-                    <li class="mb-2"><strong>Qualité de l'information :</strong> Rédigez des descriptions précises (titres et corps) dans vos Demandes d'Intervention ou comptes-rendus. Cela aide le Responsable à qualifier le travail et fait gagner un temps précieux aux Techniciens.</li>
-                    <li class="mb-2"><strong>Gestion des Sessions :</strong> Si vous utilisez GIMAO sur un poste partagé (atelier, magasin), pensez toujours à <strong>vous déconnecter</strong> à la fin de votre session pour éviter qu'une action ne soit réalisée en votre nom.</li>
-                    <li class="mb-2"><strong>Temps réel :</strong> Renseignez vos actions au plus près de leur réalisation (saisie des temps, utilisation d'articles) pour conserver une exactitude dans le stock et dans l'historique d'intervention.</li>
-                    <li class="mb-2"><strong>Mots de passe sécurisés :</strong> Modifiez votre mot de passe temporaire dès votre première connexion, et ne le communiquez pas.</li>
+                    <li class="mb-2"><strong>Information Quality:</strong> Write precise descriptions (titles and body) in your Intervention Requests or reports. This helps the Manager assess the work and saves valuable time for Technicians.</li>
+                    <li class="mb-2"><strong>Session Management:</strong> If you use SmartHospital on a shared workstation (workshop, warehouse), always remember to <strong>sign out</strong> at the end of your session so no action is taken in your name.</li>
+                    <li class="mb-2"><strong>Real-Time Updates:</strong> Record your actions as close as possible to when they occur (logging time, using parts) to keep inventory and intervention history accurate.</li>
+                    <li class="mb-2"><strong>Secure Passwords:</strong> Change your temporary password on your first sign-in and never share it.</li>
                   </ul>
                 </v-expansion-panel-text>
               </v-expansion-panel>

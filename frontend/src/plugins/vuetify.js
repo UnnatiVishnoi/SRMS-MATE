@@ -34,8 +34,8 @@ const vuetify = createVuetify({
         colors: {
           background: '#f6f8fc',
           surface: '#ffffff',
-          primary: '#5d5fef',
-          secondary: '#05004E',
+          primary: '#0d9488',
+          secondary: '#0f172a',
           error: '#ef4444',
           info: '#3b82f6',
           success: '#10b981',
@@ -47,8 +47,8 @@ const vuetify = createVuetify({
         colors: {
           background: '#101522',
           surface: '#1b2435',
-          primary: '#8f91ff',
-          secondary: '#c7d2fe',
+          primary: '#2dd4bf',
+          secondary: '#94a3b8',
           error: '#f87171',
           info: '#60a5fa',
           success: '#34d399',

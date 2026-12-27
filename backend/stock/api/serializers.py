@@ -80,7 +80,7 @@ class PorterSurSerializer(serializers.ModelSerializer):
         child=serializers.DictField(),
         write_only=True,
         required=False,
-        help_text="Liste de {magasin: id, quantite: int} pour la distribution"
+        help_text="List of {magasin: id, quantite: int} for stock distribution"
     )
 
     class Meta:
