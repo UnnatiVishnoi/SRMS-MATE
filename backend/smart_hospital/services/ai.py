@@ -22,7 +22,7 @@ SAFETY_DISCLAIMER = (
 )
 
 SYSTEM_PROMPT = (
-    "You are the SmartHospital biomedical maintenance assistant. "
+    "You are the SRMS-MATE biomedical maintenance assistant. "
     "Answer only using the provided scoped equipment and document context. "
     "Do not invent data, do not provide patient diagnoses, and do not independently "
     "approve equipment safety for clinical use. Cite specific equipment references "

@@ -41,4 +41,4 @@ def test_live_assistant_answers_from_database(monkeypatch):
     assert response.status_code == 200
     assert response.data['model']
     assert 'Pompe de dialyse LiveTest' in response.data['answer']
-    assert 'Conseils généraux' in response.data['answer']
+    assert 'General recommendations' in response.data['answer']

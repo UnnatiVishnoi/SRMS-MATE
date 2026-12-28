@@ -11,16 +11,16 @@ from maintenance.api.viewsets import BonTravailViewSet
 from tasks.views import SeedDemoDataView, RunScheduledTasksView
 
 # ---- Personnalisation de l'interface d'administration ----
-admin.site.site_header = "SmartHospital — Administration"
-admin.site.site_title  = "SmartHospital Admin"
+admin.site.site_header = "SRMS-MATE — Administration"
+admin.site.site_title  = "SRMS-MATE Admin"
 admin.site.index_title = "Administration Dashboard"
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="SmartHospital API",
+        title="SRMS-MATE API",
         default_version='v1',
-        description="SmartHospital API — AI-Powered Biomedical Equipment Management System",
-        contact=openapi.Contact(email="contact@gimao.local"),
+        description="SRMS-MATE API — AI-Powered Biomedical Equipment and Maintenance Management System",
+        contact=openapi.Contact(email="contact@srms-mate.local"),
         license=openapi.License(name="GNU Affero General Public License v3"),
     ),
     public=True,

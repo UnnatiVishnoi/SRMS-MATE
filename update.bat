@@ -1,31 +1,31 @@
 @echo off
 chcp 65001 >nul
-title Mise a jour GIMAO
+title SRMS-MATE Update
 
 echo.
 echo  ==========================================
-echo            MISE A JOUR GIMAO
+echo             SRMS-MATE UPDATE
 echo  ==========================================
 echo.
 
 docker info >nul 2>&1
 if errorlevel 1 (
-    echo  ERREUR : Docker Desktop n'est pas lance.
+    echo  ERROR: Docker Desktop is not running.
     pause
     exit /b 1
 )
 
-echo  Telechargement de la nouvelle version...
+echo  Downloading the new version...
 docker compose -f docker-compose.prod.yml pull
 
 echo.
-echo  Redemarrage de l'application...
+echo  Restarting the application...
 docker compose -f docker-compose.prod.yml down
 docker compose -f docker-compose.prod.yml up -d
 
 echo.
 echo  ==========================================
-echo          MISE A JOUR TERMINEE !
+echo            UPDATE COMPLETE!
 echo  ==========================================
 echo.
 timeout /t 3 /nobreak >nul

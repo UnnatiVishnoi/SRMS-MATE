@@ -15,7 +15,7 @@
         <v-col cols="12" sm="6"><div class="text-caption text-medium-emphasis">Username</div><div class="font-weight-medium">{{ user.nomUtilisateur }}</div></v-col>
         <v-col cols="12" sm="6"><div class="text-caption text-medium-emphasis">Full name</div><div class="font-weight-medium">{{ user.prenom }} {{ user.nomFamille }}</div></v-col>
         <v-col cols="12" sm="6"><div class="text-caption text-medium-emphasis">Email</div><div class="font-weight-medium">{{ user.email }}</div></v-col>
-        <v-col cols="12" sm="6"><div class="text-caption text-medium-emphasis">Role</div><div class="font-weight-medium">{{ user.role?.nomRole }}</div></v-col>
+        <v-col cols="12" sm="6"><div class="text-caption text-medium-emphasis">Role</div><div class="font-weight-medium">{{ displayRoleName(user.role?.nomRole) }}</div></v-col>
       </v-row>
     </v-card>
 
@@ -61,6 +61,7 @@ import { computed, reactive, ref } from 'vue'
 import { useStore } from 'vuex'
 import vuetify from '@/plugins/vuetify'
 import { toggleTheme } from '@/utils/theme'
+import { displayRoleName } from '@/utils/roles'
 import { useApi } from '@/composables/useApi'
 import { API_BASE_URL } from '@/utils/constants'
 

@@ -19,30 +19,30 @@ import random
 
 
 class Command(BaseCommand):
-    help = "Réinitialise la base de données avec des données de démonstration pour le TP"
+    help = "Reset the database and load demonstration data"
 
     def add_arguments(self, parser):
         parser.add_argument(
             '--flush',
             action='store_true',
-            help='Supprime toutes les données existantes avant le seed (défaut : oui)',
+            help='Delete all existing data before seeding (default: yes)',
         )
 
     def handle(self, *args, **options):
-        self.stdout.write(self.style.WARNING("=== SEED DONNÉES TP ==="))
-        self.stdout.write("Suppression des données existantes...")
+        self.stdout.write(self.style.WARNING("=== SEED DEMONSTRATION DATA ==="))
+        self.stdout.write("Deleting existing data...")
         self._flush_data()
-        self.stdout.write("Création des données de référence (rôles, permissions)...")
+        self.stdout.write("Creating reference data (roles, permissions)...")
         self._init_reference_data()
         # create_initial_data() crée un "responsable" sans mot de passe — on le supprime
         # pour que _create_users() puisse créer le compte complet
         from utilisateur.models import Utilisateur
         Utilisateur.objects.filter(nomUtilisateur='responsable').delete()
 
-        self.stdout.write("Création des données TP...")
+        self.stdout.write("Creating demonstration data...")
         with transaction.atomic():
             self._seed()
-        self.stdout.write(self.style.SUCCESS("=== SEED TERMINÉ AVEC SUCCÈS ==="))
+        self.stdout.write(self.style.SUCCESS("=== SEED COMPLETED SUCCESSFULLY ==="))
         self._print_summary()
 
     # ------------------------------------------------------------------
@@ -83,7 +83,7 @@ class Command(BaseCommand):
             count = model.objects.count()
             if count:
                 model.objects.all().delete()
-                self.stdout.write(f"  Supprimé {count} {model.__name__}")
+                self.stdout.write(f"  Deleted {count} {model.__name__}")
 
         # Supprimer les adresses orphelines après coup
         Adresse.objects.all().delete()
@@ -107,7 +107,7 @@ class Command(BaseCommand):
                     RolePermission.objects.get_or_create(role=tech_maint, permission=perm)
                 except Permission.DoesNotExist:
                     pass
-            self.stdout.write("  Rôle 'Technicien maintenance' créé")
+            self.stdout.write("  Created 'Technicien maintenance' role")
 
     # ------------------------------------------------------------------
     # 3. SEED PRINCIPAL
@@ -159,7 +159,7 @@ class Command(BaseCommand):
             u.save()
             self.users[nom] = u
 
-        self.stdout.write(f"  {len(self.users)} utilisateurs créés")
+        self.stdout.write(f"  {len(self.users)} users created")
 
     # ------------------------------------------------------------------
     # LIEUX
@@ -181,7 +181,7 @@ class Command(BaseCommand):
             "magasin_pces":  Lieu.objects.create(nomLieu="Magasin Pièces",       typeLieu="Entrepôt", lieuParent=bat_c),
             "zone_stock":    Lieu.objects.create(nomLieu="Zone Stockage Général", typeLieu="Entrepôt", lieuParent=bat_c),
         }
-        self.stdout.write(f"  {Lieu.objects.count()} lieux créés")
+        self.stdout.write(f"  {Lieu.objects.count()} locations created")
 
     # ------------------------------------------------------------------
     # FABRICANTS & FOURNISSEURS
@@ -244,7 +244,7 @@ class Command(BaseCommand):
                 serviceApresVente=True,
             ),
         }
-        self.stdout.write(f"  {len(self.fabricants)} fabricants, {len(self.fournisseurs)} fournisseurs créés")
+        self.stdout.write(f"  {len(self.fabricants)} manufacturers, {len(self.fournisseurs)} suppliers created")
 
     # ------------------------------------------------------------------
     # FAMILLES & MODÈLES D'ÉQUIPEMENT
@@ -270,7 +270,7 @@ class Command(BaseCommand):
             "pompe": ModeleEquipement.objects.create(
                 nom="Pompe CM10-2", fabricant=self.fabricants["grundfos"]),
         }
-        self.stdout.write(f"  {len(self.modeles)} modèles d'équipement créés")
+        self.stdout.write(f"  {len(self.modeles)} equipment models created")
 
     # ------------------------------------------------------------------
     # ÉQUIPEMENTS
@@ -398,7 +398,7 @@ class Command(BaseCommand):
             equipement=self.equipements["AC-GA15-2019-042"],
         )
 
-        self.stdout.write(f"  {len(self.equipements)} équipements créés")
+        self.stdout.write(f"  {len(self.equipements)} equipment items created")
 
     # ------------------------------------------------------------------
     # CONSOMMABLES, MAGASINS & STOCKS
@@ -455,7 +455,7 @@ class Command(BaseCommand):
         Stocker.objects.create(consommable=self.consommables[4], magasin=mag_elec, quantite=80)
         Stocker.objects.create(consommable=self.consommables[5], magasin=mag_elec, quantite=15)
 
-        self.stdout.write(f"  {len(self.consommables)} consommables, {Magasin.objects.count()} magasins créés")
+        self.stdout.write(f"  {len(self.consommables)} consumables, {Magasin.objects.count()} stores created")
 
     # ------------------------------------------------------------------
     # DEMANDES D'INTERVENTION & BONS DE TRAVAIL
@@ -690,7 +690,7 @@ class Command(BaseCommand):
                     bt.utilisateur_assigne.set(bt_data["techniciens"])
                 nb_bt += 1
 
-        self.stdout.write(f"  {nb_di} DI, {nb_bt} BT créés")
+        self.stdout.write(f"  {nb_di} intervention requests, {nb_bt} work orders created")
 
     # ------------------------------------------------------------------
     # RÉSUMÉ
@@ -700,7 +700,7 @@ class Command(BaseCommand):
 
         self.stdout.write("")
         self.stdout.write(self.style.SUCCESS("╔══════════════════════════════════════╗"))
-        self.stdout.write(self.style.SUCCESS("║       COMPTES UTILISATEURS TP        ║"))
+        self.stdout.write(self.style.SUCCESS("║      DEMONSTRATION USER ACCOUNTS     ║"))
         self.stdout.write(self.style.SUCCESS("╠══════════════════════════════════════╣"))
         accounts = [
             ("responsable.gmao", "Responsable1!", "Responsable GMAO"),

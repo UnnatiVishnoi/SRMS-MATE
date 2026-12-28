@@ -252,7 +252,7 @@ class PredictionApplyRecommendationView(APIView):
             if not user_has_permission(user, 'mp:create'):
                 return Response({'detail': 'You do not have permission to create preventive plans.'},
                                 status=status.HTTP_403_FORBIDDEN)
-            plan_type, _ = TypePlanMaintenance.objects.get_or_create(libelle='Préventive systématique')
+            plan_type, _ = TypePlanMaintenance.objects.get_or_create(libelle='Systematic preventive')
             plan = PlanMaintenance.objects.create(
                 nom=f"Predictive inspection — {snapshot.equipment.designation}"[:255],
                 commentaire=f"Created from {snapshot.model_version} assessment ({snapshot.risk_category}): {rec_text}",

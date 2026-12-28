@@ -6,88 +6,88 @@ export const BREADCRUMBS = {
     // Dashboard
     Dashboard: "Dashboard",
 
-    // Gestion des comptes
+    // Account management
     UserList: "Account Management",
     UserDetail: "User",
     EditUser: "Edit User",
     CreateUser: "Create User",
 
-    // Rôles
+    // Roles
     RoleList: "Role Management",
-    // Permissions utilisateur
+    // User permissions
     UserPermissions: "Permissions",
 
 
-    // Stocks & Consommables
+    // Inventory & Consumables
     Stocks: "Inventory",
     CreateConsumable: "Create Consumable",
     EditConsumable: "Edit Consumable",
     ConsumableDetail: "Consumable",
     DeleteConsumable: "Delete Consumable",
 
-    // Magasins
+    // Warehouses
     MagasinList: "Warehouses",
     MagasinDetail: "Warehouse",
     CreateMagasin: "Create Warehouse",
     EditMagasin: "Edit Warehouse",
     DeleteMagasin: "Delete Warehouse",
 
-    // Fabricants
+    // Manufacturers
     ManufacturerList: "Manufacturers",
     CreateManufacturer: "Create Manufacturer",
     ManufacturerDetail: "Manufacturer",
     EditManufacturer: "Edit Manufacturer",
 
-    // Fournisseurs
+    // Suppliers
     SupplierList: "Suppliers",
     CreateSupplier: "Create Supplier",
     SupplierDetail: "Supplier",
     EditSupplier: "Edit Supplier",
 
-    // Gestion des données
+    // Data management
     DataManagement: "Data Management",
     ExportData: "Data Export",
 
-    // Lieux
+    // Locations
     LocationList: "Locations",
     CreateLocation: "Create Location",
     LocationDetail: "Location",
 
-    // Bons de travail
+    // Work orders
     InterventionList: "Work Orders",
     InterventionDetail: "Work Order",
     CreateIntervention: "Create Work Order",
     EditIntervention: "Edit Work Order",
     AddDocumentIntervention: "Add Documents",
 
-    // Équipements
+    // Equipment
     EquipmentList: "Equipment",
     EquipmentDetail: "Equipment",
     CreateEquipment: "Create Equipment",
     EditEquipment: "Edit Equipment",
     CounterDetail: "Counter",
 
-    // Demandes d'intervention
+    // Intervention requests
     FailureList: "Intervention Requests",
     CreateFailure: "Create Intervention Request",
     FailureDetail: "Intervention Request",
     EditFailure: "Edit Intervention Request",
     AddDocumentFailure: "Add Documents",
 
-    // Modèles d'équipements
+    // Equipment models
     ModelEquipmentList: "Equipment Models",
     CreateModelEquipment: "Create Equipment Model",
     ModelEquipmentDetail: "Equipment Model",
     EditModelEquipment: "Edit Equipment Model",
 
-    // Notices
+    // User guides
     Notice: "User Guides",
-    // Calendrier
+    // Calendar
     Calendar: "Calendar",
-    // Maintenance préventive
+    // Preventive maintenance
     PreventiveMaintenance: "Preventive Maintenance",
 
-    // SmartHospital
+    // SRMS-MATE
     QrTracking: "QR Equipment Tracking",
     QrScan: "QR Equipment Lookup",
     AiAssistant: "AI Maintenance Assistant",

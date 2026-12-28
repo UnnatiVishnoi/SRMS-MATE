@@ -1,10 +1,10 @@
 <template>
   <v-container class="doc-page">
 
-    <!-- UTILISATEURS -->
+    <!-- USERS -->
     <h4 class="mb-2">User Management</h4>
     <div class="text-body-2 mt-2 mb-4">
-      As a GMAO Manager, you can create, view, and edit user accounts in the application.
+      As an SRMS-MATE Manager, you can create, view, and edit user accounts in the application.
       Open the list from the <strong>Users</strong> menu.
       <br /><br />
 
@@ -23,7 +23,7 @@
         <ZoomImage v-if="boutonAjouterImg" :src="boutonAjouterImg" alt="Add User Button" />
 
         <li>Enter the username, first name, last name, email address, and temporary password.</li>
-        <li>Select the appropriate role: Opérateur prod, Technicien prod, Technicien maintenance, Magasinier, or Responsable GMAO.</li>
+        <li>Select the appropriate role: Production Operator, Production Technician, Maintenance Technician, Warehouse Storekeeper, or SRMS-MATE Manager.</li>
         <li>Submit: the user can now sign in with their credentials.</li>
       </ul>
 
@@ -36,16 +36,16 @@
         <ZoomImage v-if="boutonModifierImg" :src="boutonModifierImg" alt="Edit User Button" />
 
         <li>You can change their role, personal information, or reset their password.</li>
-        <li>On first sign-in, the user chooses their own password. Afterwards, only the GMAO Manager can reset it from this interface.</li>
+        <li>On first sign-in, the user chooses their own password. Afterwards, only the SRMS-MATE Manager can reset it from this interface.</li>
       </ul>
 
       <ZoomImage v-if="modifierUtilisateurImg" :src="modifierUtilisateurImg" alt="Editing a User" />
     </div>
 
-    <!-- RÔLES -->
+    <!-- ROLES -->
     <h4 class="mb-2 mt-4">Role Management</h4>
     <div class="text-body-2 mt-2 mb-4">
-      Roles define each user's access permissions in SmartHospital.
+      Roles define each user's access permissions in SRMS-MATE.
       Open role management from the <strong>Roles</strong> menu.
       <br /><br />
 
@@ -53,11 +53,11 @@
 
       <strong>The five available roles:</strong>
       <ul class="ml-4 mt-2 mb-4">
-        <li><strong>Opérateur prod</strong>: can create and track their own Intervention Requests.</li>
-        <li><strong>Technicien prod</strong>: receives and carries out Work Orders, and views equipment and inventory.</li>
-        <li><strong>Technicien maintenance</strong>: has the same permissions as Technicien prod, plus access to the maintenance calendar and to creating preventive maintenance plans.</li>
-        <li><strong>Magasinier</strong>: manages inventory and warehouses, and approves consumable requests.</li>
-        <li><strong>Responsable GMAO</strong>: full access to all application features.</li>
+        <li><strong>Production Operator</strong>: can create and track their own Intervention Requests.</li>
+        <li><strong>Production Technician</strong>: receives and carries out Work Orders, and views equipment and inventory.</li>
+        <li><strong>Maintenance Technician</strong>: has the same permissions as Production Technician, plus access to the maintenance calendar and to creating preventive maintenance plans.</li>
+        <li><strong>Warehouse Storekeeper</strong>: manages inventory and warehouses, and approves consumable requests.</li>
+        <li><strong>SRMS-MATE Manager</strong>: full access to all application features.</li>
       </ul>
 
       <ZoomImage v-if="listeRolesImg" :src="listeRolesImg" alt="Role List" />
@@ -67,7 +67,7 @@
       Each role groups a set of specific permissions (view, create, edit, delete) for each module.
       Clicking on a role displays the details of its permissions.
       <br /><br />
-      The five roles (Responsable GMAO, Technicien prod, Technicien maintenance, Magasinier, Opérateur prod) are default roles: they cannot be deleted, but you can edit their permissions or duplicate them to create new custom roles with more or fewer permissions.
+      The five roles (SRMS-MATE Manager, Production Technician, Maintenance Technician, Warehouse Storekeeper, Production Operator) are default roles: they cannot be deleted, but you can edit their permissions or duplicate them to create new custom roles with more or fewer permissions.
     </div>
 
   </v-container>

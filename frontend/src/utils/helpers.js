@@ -5,22 +5,22 @@ import {
 } from "./constants";
 
 // ============================================
-// FONCTIONS DE COULEURS
+// COLOR FUNCTIONS
 // ============================================
 
 /**
- * Retourne la couleur associée à un statut d'équipement
- * @param {string} status - Le statut de l'équipement
- * @returns {string} La couleur correspondante
+ * Returns the color associated with an equipment status
+ * @param {string} status - The equipment status
+ * @returns {string} The corresponding color
  */
 export function getStatusColor(code) {
   return EQUIPMENT_STATUS_COLORS[code] || "grey";
 }
 
 /**
- * Retourne le libellé associé à un code de statut d'équipement
- * @param {string} code 
- * @returns  {string} Le libellé du statut
+ * Returns the label associated with an equipment status code
+ * @param {string} code
+ * @returns  {string} The status label
  */
 export function getStatusLabel(code) {
   return EQUIPMENT_STATUS[code] || "Unknown";
@@ -28,16 +28,16 @@ export function getStatusLabel(code) {
 
 
 /**
- * Retourne la couleur associée à un niveau de défaillance
- * @param {string} level - Le niveau de défaillance
- * @returns {string} La couleur correspondante
+ * Returns the color associated with a failure level
+ * @param {string} level - The failure level
+ * @returns {string} The corresponding color
  */
 export function getFailureLevelColor(level) {
   return EQUIPMENT_STATUS_COLORS[level] || "grey";
 }
 
 /**
- * Retourne la couleur (token Vuetify) associée à un statut de bon de travail
+ * Returns the color (Vuetify token) associated with a work order status
  * @param {string} statusCode
  * @returns {string}
  */
@@ -46,13 +46,13 @@ export function getInterventionStatusColor(statusCode) {
 }
 
 // ============================================
-// FONCTIONS DE FORMATAGE
+// FORMATTING FUNCTIONS
 // ============================================
 
 /**
- * Formate une date au format français (JJ/MM/AAAA)
- * @param {string} dateString - La date à formater
- * @returns {string} La date formatée
+ * Formats a date in US format (MM/DD/YYYY)
+ * @param {string} dateString - The date to format
+ * @returns {string} The formatted date
  */
 export function formatDate(dateString) {
   if (!dateString) return "Not specified";
@@ -65,9 +65,9 @@ export function formatDate(dateString) {
 }
 
 /**
- * Formate une date avec l'heure au format français
- * @param {string} dateString - La date à formater
- * @returns {string} La date et l'heure formatées
+ * Formats a date and time in US format
+ * @param {string} dateString - The date to format
+ * @returns {string} The formatted date and time
  */
 export function formatDateTime(dateString) {
   if (!dateString) return "Not specified";
@@ -84,9 +84,9 @@ export function formatDateTime(dateString) {
 
 
 /**
- * Formate un timedelta (en secondes) en une chaîne lisible (ex: "1h 30m")
- * @param {timedelta} hour - La durée à formater au format HH:MM:SS
- * @returns {string} La durée formatée
+ * Formats a duration (HH:MM:SS) into a readable string (e.g. "1h 30m")
+ * @param {timedelta} hour - The duration to format in HH:MM:SS
+ * @returns {string} The formatted duration
  */
 export function formatDuration(duration) {
   if (!duration) return "Not specified";
@@ -112,9 +112,9 @@ export function formatDuration(duration) {
 }
 
 /**
- * Convertit une durée au format "X jours Y:MM" en "HH:MM" pour les inputs de type time
- * @param {string} value - La durée à convertir
- * @returns {string} La durée au format "HH:MM" ou une chaîne vide si le format est invalide
+ * Converts a duration in "X days Y:MM" format to "HH:MM" for time inputs
+ * @param {string} value - The duration to convert
+ * @returns {string} The duration in "HH:MM" format, or an empty string if the format is invalid
  */
 export const toTimeInputValue = (value) => {
 	if (value === null || value === undefined) return '';

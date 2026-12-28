@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="sQ76edB6mhlj67tamvZ-5wGyBd5Zg5J-H33UsU0UzjU" />
-  <title>GIMAO : application GMAO open-source (Django, Vue.js, Docker)</title>
-  <meta name="description" content="GIMAO est une application web de GMAO (gestion de maintenance assistee par ordinateur) : suivi des equipements, demandes d'intervention, bons de travail, maintenance preventive, stocks et gestion des roles. Open-source, deployable avec Docker.">
-  <meta property="og:title" content="GIMAO : application GMAO open-source">
-  <meta property="og:description" content="Suivi des equipements, demandes d'intervention, bons de travail, maintenance preventive, stocks et gestion des roles. Django REST Framework, Vue 3, Vuetify, Docker.">
+  <title>SRMS-MATE — Biomedical Equipment Management (Django, Vue.js, Docker)</title>
+  <meta name="description" content="SRMS-MATE is a biomedical equipment management web application: equipment tracking, intervention requests, work orders, preventive maintenance, inventory and role management. Based on the open-source GIMAO CMMS, deployable with Docker.">
+  <meta property="og:title" content="SRMS-MATE — Biomedical Equipment Management">
+  <meta property="og:description" content="Equipment tracking, intervention requests, work orders, preventive maintenance, inventory and role management. Django REST Framework, Vue 3, Vuetify, Docker.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aminata11052000.github.io/GIMAO/">
   <style>
@@ -96,90 +96,90 @@
 <body>
 
 <header>
-  <h1>GIMAO</h1>
-  <p class="tagline">Application web open-source de GMAO (gestion de maintenance assistee par ordinateur) : equipements, interventions, maintenance preventive, stocks et roles utilisateurs.</p>
-  <a class="btn btn-primary" href="https://github.com/Aminata11052000/GIMAO">Voir le code sur GitHub</a>
-  <a class="btn btn-secondary" href="https://github.com/Aminata11052000/GIMAO#installation-rapide">Guide d'installation</a>
+  <h1>SRMS-MATE</h1>
+  <p class="tagline">Biomedical equipment management web application: equipment, intervention requests, work orders, preventive maintenance, inventory and user roles. Based on the open-source GIMAO CMMS.</p>
+  <a class="btn btn-primary" href="https://github.com/Aminata11052000/GIMAO">View upstream source on GitHub</a>
+  <a class="btn btn-secondary" href="https://github.com/Aminata11052000/GIMAO#installation-rapide">Installation Guide</a>
 </header>
 
 <main>
 
   <section>
-    <h2>Apercu</h2>
-    <img class="screenshot" src="assets/dashboard.png" alt="Tableau de bord de GIMAO montrant les statistiques de maintenance, les demandes d'intervention et les bons de travail">
+    <h2>Overview</h2>
+    <img class="screenshot" src="assets/dashboard.png" alt="SRMS-MATE dashboard showing maintenance statistics, intervention requests and work orders">
   </section>
 
   <section>
-    <h2>Fonctionnalites</h2>
+    <h2>Features</h2>
     <div class="grid">
       <div class="card">
-        <h3>Demandes d'intervention</h3>
-        <p>Les operateurs signalent les pannes avec description et photo. Le responsable accepte, refuse ou transforme la demande en bon de travail.</p>
+        <h3>Intervention Requests</h3>
+        <p>Operators report failures with a description and photo. The manager accepts, rejects, or converts the request into a work order.</p>
       </div>
       <div class="card">
-        <h3>Bons de travail</h3>
-        <p>Assignation aux techniciens, suivi des statuts (en attente, en cours, termine, cloture), compte-rendu, consommables et documents joints.</p>
+        <h3>Work Orders</h3>
+        <p>Technician assignment, status tracking (pending, in progress, completed, closed), intervention reports, consumables and attached documents.</p>
       </div>
       <div class="card">
-        <h3>Maintenance preventive</h3>
-        <p>Plans de maintenance avec compteurs numeriques ou calendaires. Les bons de travail preventifs sont generes automatiquement a echeance.</p>
+        <h3>Preventive Maintenance</h3>
+        <p>Maintenance plans with numeric or calendar-based counters. Preventive work orders are generated automatically when a threshold is reached.</p>
       </div>
       <div class="card">
-        <h3>Equipements</h3>
-        <p>Catalogue complet avec localisation, fabricant, modele, statuts, indicateurs MTBF et MTTR, historique des etats et documents.</p>
+        <h3>Equipment</h3>
+        <p>Complete catalog with location, manufacturer, model, statuses, MTBF and MTTR indicators, status history and documents.</p>
       </div>
       <div class="card">
-        <h3>Stocks</h3>
-        <p>Consommables par magasin, achats, transferts, alertes de seuil et validation des demandes de pieces sur les interventions.</p>
+        <h3>Inventory</h3>
+        <p>Consumables by warehouse, purchases, transfers, low-stock alerts and validation of parts requests on work orders.</p>
       </div>
       <div class="card">
-        <h3>Roles et permissions</h3>
-        <p>Cinq roles par defaut (Responsable GMAO, Technicien prod, Technicien maintenance, Magasinier, Operateur prod) avec permissions personnalisables par utilisateur.</p>
+        <h3>Roles and Permissions</h3>
+        <p>Five default roles (SRMS-MATE Manager, Production Technician, Maintenance Technician, Warehouse Storekeeper, Production Operator) with customizable permissions per user.</p>
       </div>
       <div class="card">
-        <h3>Import Excel</h3>
-        <p>Chargement en masse des equipements et des donnees de reference depuis un modele Excel fourni, avec rapport detaille et protection contre les doublons.</p>
+        <h3>Excel Import</h3>
+        <p>Bulk loading of equipment and reference data from a provided Excel template, with a detailed report and duplicate protection.</p>
       </div>
       <div class="card">
         <h3>Exports</h3>
-        <p>Export Excel des equipements, interventions, stocks et utilisateurs. Documentation interactive de l'API via Swagger.</p>
+        <p>Excel export of equipment, interventions, inventory and users. Interactive API documentation via Swagger.</p>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Architecture technique</h2>
+    <h2>Technical Architecture</h2>
     <table>
-      <tr><th>Couche</th><th>Technologie</th></tr>
+      <tr><th>Layer</th><th>Technology</th></tr>
       <tr><td>Backend</td><td>Python, Django, Django REST Framework</td></tr>
       <tr><td>Frontend</td><td>Vue 3, Vuetify 3</td></tr>
-      <tr><td>Base de donnees</td><td>MariaDB</td></tr>
-      <tr><td>Serveur web</td><td>Nginx</td></tr>
-      <tr><td>Deploiement</td><td>Docker, Docker Compose (images multi-architecture)</td></tr>
-      <tr><td>Tests</td><td>pytest, Vitest, integration continue GitHub Actions</td></tr>
+      <tr><td>Database</td><td>MariaDB</td></tr>
+      <tr><td>Web server</td><td>Nginx</td></tr>
+      <tr><td>Deployment</td><td>Docker, Docker Compose (multi-architecture images)</td></tr>
+      <tr><td>Tests</td><td>pytest, Vitest, GitHub Actions continuous integration</td></tr>
     </table>
   </section>
 
   <section>
-    <h2>Installation en bref</h2>
+    <h2>Installation at a Glance</h2>
     <ol class="steps">
-      <li>Installer <a href="https://www.docker.com/products/docker-desktop">Docker Desktop</a> et le lancer.</li>
-      <li>Recuperer le projet depuis <a href="https://github.com/Aminata11052000/GIMAO">le depot GitHub</a>.</li>
-      <li>Sous Windows, double-cliquer sur <code>install.bat</code> a la racine du projet.</li>
-      <li>L'application s'ouvre sur <code>http://localhost</code> avec un compte Responsable GMAO pret a l'emploi.</li>
+      <li>Install <a href="https://www.docker.com/products/docker-desktop">Docker Desktop</a> and launch it.</li>
+      <li>Get the project from <a href="https://github.com/Aminata11052000/GIMAO">the GitHub repository</a>.</li>
+      <li>On Windows, double-click <code>install.bat</code> in the project root.</li>
+      <li>The application opens at <code>http://localhost</code> with a ready-to-use SRMS-MATE Manager account.</li>
     </ol>
-    <p>La procedure complete, la configuration manuelle et les commandes de gestion sont detaillees dans le <a href="https://github.com/Aminata11052000/GIMAO#sommaire">README du depot</a>.</p>
+    <p>The full procedure, manual configuration and management commands are detailed in the <a href="https://github.com/Aminata11052000/GIMAO#sommaire">upstream repository README</a>.</p>
   </section>
 
   <section>
-    <h2>Licence</h2>
-    <p>GIMAO est distribue sous licence <a href="https://github.com/Aminata11052000/GIMAO/blob/main/LICENSE">GNU AGPL v3</a> : le code source est libre, et toute version modifiee mise a disposition d'utilisateurs doit egalement publier ses sources.</p>
+    <h2>License</h2>
+    <p>SRMS-MATE is based on GIMAO, distributed under the <a href="https://github.com/Aminata11052000/GIMAO/blob/main/LICENSE">GNU AGPL v3</a> license: the source code is free, and any modified version made available to users must also publish its source code.</p>
   </section>
 
 </main>
 
 <footer>
-  <p>GIMAO, application GMAO open-source. <a href="https://github.com/Aminata11052000/GIMAO">Code source sur GitHub</a></p>
+  <p>SRMS-MATE — Biomedical Equipment Management, based on the open-source GIMAO project. <a href="https://github.com/Aminata11052000/GIMAO">Upstream source code on GitHub</a></p>
 </footer>
 
 </body>

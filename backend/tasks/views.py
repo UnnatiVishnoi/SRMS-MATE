@@ -24,7 +24,7 @@ class SeedDemoDataView(APIView):
 
         if role != "Responsable GMAO":
             return Response(
-                {"error": "Only the Responsable GMAO can load demonstration data."},
+                {"error": "Only the SRMS-MATE Manager can load demonstration data."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 

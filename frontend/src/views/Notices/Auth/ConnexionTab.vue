@@ -1,7 +1,7 @@
 <template>
     <v-expansion-panels multiple variant="accordion" class="doc-page">
 
-        <!-- CONNEXION -->
+        <!-- SIGN IN -->
         <v-expansion-panel>
             <v-expansion-panel-title>
                 Signing In to the Application
@@ -12,7 +12,7 @@
                     <strong>Accessing the application:</strong><br /><br />
 
                     On the sign-in page:<br />
-                    - Enter the username provided by the GMAO Manager<br />
+                    - Enter the username provided by your SRMS-MATE Manager<br />
                     - Click <strong>Sign In</strong>
                 </div>
 
@@ -45,7 +45,7 @@
             </v-expansion-panel-text>
         </v-expansion-panel>
 
-        <!-- DÉCONNEXION -->
+        <!-- SIGN OUT -->
         <v-expansion-panel>
             <v-expansion-panel-title>
                 Signing Out

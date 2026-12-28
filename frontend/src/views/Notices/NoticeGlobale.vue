@@ -7,12 +7,12 @@
       </v-card-title>
       <v-card-text class="pt-4">
         <p class="text-body-1">
-          Welcome to <strong>SmartHospital</strong> (Computerized Maintenance Management System).
+          Welcome to <strong>SRMS-MATE — Biomedical Equipment Management</strong> (Computerized Maintenance Management System).
           <br />This general documentation covers cross-cutting concepts, the user interface, and best practices for using the application.
         </p>
 
         <v-alert type="info" variant="tonal" class="mt-4 mb-4">
-          SmartHospital is built around 4 distinct roles, each with specific permissions. To read the guide for your role, open the documentation from the left-hand menu.
+          SRMS-MATE is built around 4 distinct roles, each with specific permissions. To read the guide for your role, open the documentation from the left-hand menu.
         </v-alert>
 
         <v-divider class="my-4"></v-divider>
@@ -33,7 +33,7 @@
         </v-tabs>
 
         <v-window v-model="tab" class="mt-4">
-          <!-- ONGLET : LES RÔLES -->
+          <!-- TAB: ROLES -->
           <v-window-item value="roles">
             <v-expansion-panels multiple variant="accordion" class="doc-page">
               <v-expansion-panel>
@@ -42,7 +42,7 @@
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
                   <p class="mb-3">
-                    SmartHospital is organized around specific roles. Each role grants access to the menus and views that match your responsibilities.
+                    SRMS-MATE is organized around specific roles. Each role grants access to the menus and views that match your responsibilities.
                   </p>
                   
                   <v-list lines="two">
@@ -68,7 +68,7 @@
                     </v-list-item>
 
                     <v-list-item>
-                      <v-list-item-title class="font-weight-bold">GMAO Manager (Global Administrator)</v-list-item-title>
+                      <v-list-item-title class="font-weight-bold">SRMS-MATE Manager (Global Administrator)</v-list-item-title>
                       <v-list-item-subtitle>
                         The supervisor. They hold all viewing and administration permissions, including global configuration, Work Order creation, inventory management, and intervention approval.
                       </v-list-item-subtitle>
@@ -79,12 +79,12 @@
             </v-expansion-panels>
           </v-window-item>
 
-          <!-- ONGLET : CONNEXION -->
+          <!-- TAB: SIGN IN -->
           <v-window-item value="connexion">
             <ConnexionTab :hasMenu="true" />
           </v-window-item>
 
-          <!-- ONGLET : NAVIGATION -->
+          <!-- TAB: NAVIGATION -->
           <v-window-item value="navigation">
             <v-expansion-panels multiple variant="accordion" class="doc-page">
               <v-expansion-panel>
@@ -108,7 +108,7 @@
                 <v-expansion-panel-text class="pa-4">
                   <p>The following are always available at the top of the screen:</p>
                   <ul class="ml-4 mb-4">
-                    <li><strong>Breadcrumb</strong>: located at the top left, it shows the hierarchy of the current screen (e.g., "SmartHospital / Equipment / Details").</li>
+                    <li><strong>Breadcrumb</strong>: located at the top left, it shows the hierarchy of the current screen (e.g., "SRMS-MATE / Equipment / Details").</li>
                     <li><strong>Dark Mode Button</strong>: sun/moon icon to switch the display theme.</li>
                     <li><strong>Documentation Button</strong>: the question mark icon (<v-icon size="small">mdi-help-circle</v-icon>) opens the guide for the current section directly.</li>
                     <li><strong>Profile / Avatar Menu</strong>: located at the top right, it gives access to your account information.</li>
@@ -128,7 +128,7 @@
                   Document Management
                 </v-expansion-panel-title>
                 <v-expansion-panel-text class="pa-4">
-                  <p class="mb-2">SmartHospital lets you attach documents to multiple entities (Equipment, Intervention Requests, Work Orders, etc.).</p>
+                  <p class="mb-2">SRMS-MATE lets you attach documents to multiple entities (Equipment, Intervention Requests, Work Orders, etc.).</p>
                   <ul class="ml-4">
                     <li><strong>Viewing</strong>: You can view and download existing attachments (images, manuals, PDF reports).</li>
                     <li><strong>Adding / Editing</strong>: If your role permits, dedicated menus let you upload new files to enrich the knowledge base and the equipment history.</li>
@@ -138,7 +138,7 @@
             </v-expansion-panels>
           </v-window-item>
 
-          <!-- ONGLET : BONNES PRATIQUES -->
+          <!-- TAB: BEST PRACTICES -->
           <v-window-item value="bonnes_pratiques">
              <v-expansion-panels multiple variant="accordion" class="doc-page">
                <v-expansion-panel>
@@ -148,7 +148,7 @@
                 <v-expansion-panel-text class="pa-4">
                    <ul class="ml-4">
                     <li class="mb-2"><strong>Information Quality:</strong> Write precise descriptions (titles and body) in your Intervention Requests or reports. This helps the Manager assess the work and saves valuable time for Technicians.</li>
-                    <li class="mb-2"><strong>Session Management:</strong> If you use SmartHospital on a shared workstation (workshop, warehouse), always remember to <strong>sign out</strong> at the end of your session so no action is taken in your name.</li>
+                    <li class="mb-2"><strong>Session Management:</strong> If you use SRMS-MATE on a shared workstation (workshop, warehouse), always remember to <strong>sign out</strong> at the end of your session so no action is taken in your name.</li>
                     <li class="mb-2"><strong>Real-Time Updates:</strong> Record your actions as close as possible to when they occur (logging time, using parts) to keep inventory and intervention history accurate.</li>
                     <li class="mb-2"><strong>Secure Passwords:</strong> Change your temporary password on your first sign-in and never share it.</li>
                   </ul>

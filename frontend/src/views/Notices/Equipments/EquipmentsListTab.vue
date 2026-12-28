@@ -37,7 +37,7 @@
       <div class="text-body-2 mt-4 mb-4">
         A report is displayed after the import, showing for each tab the number of rows created, already
         existing, and any errors along with their row numbers. Re-importing the same file does not create
-        duplicates: equipment already present (identified by its GMAO Code) is simply skipped.
+        duplicates: equipment already present (identified by its SRMS-MATE code) is simply skipped.
       </div>
       <ZoomImage v-if="importResultatImg" :src="importResultatImg" alt="Excel Import Result" />
     </div>

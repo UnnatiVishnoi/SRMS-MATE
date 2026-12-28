@@ -319,7 +319,7 @@ const computedTableHeaders = computed(() => {
 });
 
 const fullHeaders = [
-  { title: "GMAO Code", key: "reference", sortable: true, align: "start" },
+  { title: "SRMS-MATE Code", key: "reference", sortable: true, align: "start" },
   { title: "Description", key: "designation", sortable: true, align: "start" },
   { title: "Location", key: "lieu.nomLieu", sortable: false, align: "start" },
   { title: "Model", key: "modele", sortable: false, align: "start" },
@@ -336,7 +336,7 @@ const fullHeaders = [
 ];
 
 const compactHeaders = [
-  { title: "GMAO Code", key: "reference", align: "start" },
+  { title: "SRMS-MATE Code", key: "reference", align: "start" },
   { title: "Description", key: "designation", align: "start" },
   { title: "Status", key: "statut.statut", align: "start" },
 ];

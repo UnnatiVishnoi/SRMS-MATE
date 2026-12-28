@@ -13,15 +13,15 @@
         At the top of the screen, you will find several indicators:
         <br /><br />
 
-        - <strong>Your DIs</strong>: the total number of Intervention Requests you have created.<br />
-        - <strong>Your Pending DIs</strong>: requests that have not yet been processed by the GMAO Manager.<br />
-        - <strong>Your Accepted DIs</strong>: approved requests awaiting a diagnostic or assignment.<br /><br />
+        - <strong>Your Intervention Requests</strong>: the total number of Intervention Requests you have created.<br />
+        - <strong>Your Pending Requests</strong>: requests that have not yet been processed by the SRMS-MATE Manager.<br />
+        - <strong>Your Accepted Requests</strong>: approved requests awaiting a diagnostic or assignment.<br /><br />
 
         The dashboard also provides access to the main features directly as sections:
         <br /><br />
 
         - A panel dedicated to your Intervention Requests, described in the
-        <em>Intervention Request &gt; Viewing Your DIs</em> tab.<br />
+        <em>Intervention Request &gt; Viewing Your Intervention Requests</em> tab.<br />
 
         - A list of the company's equipment, described in the
         <em>Equipment &gt; Equipment List</em> tab.<br /><br />

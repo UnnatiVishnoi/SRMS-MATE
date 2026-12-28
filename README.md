@@ -1,14 +1,14 @@
-# SmartHospital — AI-Powered Biomedical Equipment Management Platform
+# SRMS-MATE — Biomedical Equipment Management Platform
 
-SmartHospital is a customized evolution of the open-source **GIMAO** CMMS
+SRMS-MATE is a customized evolution of the open-source **GIMAO** CMMS
 (Gestion Informatisée de la Maintenance Assistée par Ordinateur), transformed into a
 modern healthcare technology platform for biomedical equipment management.
 
 It combines a Django REST backend, a Vue 3 + Vuetify single-page frontend, MariaDB,
-and three SmartHospital intelligence modules: **AI Maintenance Assistant**,
+and three SRMS-MATE intelligence modules: **AI Maintenance Assistant**,
 **Predictive Maintenance Intelligence**, and **QR Equipment Tracking**.
 
-> **Attribution & licence:** Based on [GIMAO](https://github.com/Aminata11052000/GIMAO)
+> **Attribution & License:** Based on [GIMAO](https://github.com/Aminata11052000/GIMAO)
 > by Iban ARANDIA, Eneko ARBELBIDE, Aminata BA, François BARLIC, Gabriel BELTZER,
 > Andoni BERHO, Maxime BOURCIEZ, Rafael DUCASSE, Rafael MASSON,
 > Alexandre PICOULET-SONDER and Juan David RODRIGUEZ SINCLAIR (UPPA / SIGLIS-UPPA).
@@ -31,7 +31,7 @@ and three SmartHospital intelligence modules: **AI Maintenance Assistant**,
 - Role-based permissions, user management, audit logs, Swagger API documentation
 - Self-registration (`/register`) creating a least-privilege Operator account
 
-**SmartHospital modules**
+**SRMS-MATE modules**
 1. **AI Maintenance Assistant** — OpenAI-compatible provider (Groq by default via env),
    deterministic offline fallback, permission-scoped context, retrieval QA over uploaded
    manuals with citations, conversation history, hourly rate limit and safety guard.
@@ -70,7 +70,7 @@ cp .env.prod .env
 docker compose -f docker-compose.prod.yml up -d --build db backend nginx
 ```
 
-The app is served at **http://localhost**. The `responsable` (Responsable GMAO)
+The app is served at **http://localhost**. The `responsable` (SRMS-MATE Manager)
 account is created automatically by `python manage.py init_data` with **no initial
 password** — enter `responsable` on the sign-in page and set your own password at
 `/set-password`. A Django Admin superuser is created from `DJANGO_SUPERUSER_*`.

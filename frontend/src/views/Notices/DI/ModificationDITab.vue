@@ -20,14 +20,14 @@
             located in the bottom right corner of the screen.
         </div>
 
-        <ZoomImage v-if="detailDiEditImg" :src="detailDiEditImg" alt="Editing a DI" />
+        <ZoomImage v-if="detailDiEditImg" :src="detailDiEditImg" alt="Editing an Intervention Request" />
 
         <div class="text-body-2 mb-4">
             After making your changes, click "Save Changes". You will then be
-            redirected to the updated details page of your DI.
+            redirected to the updated details page of your intervention request.
         </div>
 
-        <ZoomImage v-if="modifDiImg" :src="modifDiImg" alt="Confirming DI Changes" />
+        <ZoomImage v-if="modifDiImg" :src="modifDiImg" alt="Confirming Intervention Request Changes" />
 
     </v-container>
 </template>

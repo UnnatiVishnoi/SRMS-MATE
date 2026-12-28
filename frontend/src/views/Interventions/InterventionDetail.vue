@@ -584,7 +584,7 @@ const formattedEquipement = computed(() => {
   const e = equipement.value;
   if (!e) return {};
   return {
-    "GMAO Code": e.reference || "Not specified",
+    "SRMS-MATE Code": e.reference || "Not specified",
     Designation: e.designation || "Not specified",
     Location: e.lieu || "Not specified",
     Status: e.dernier_statut?.statut || "Not specified",

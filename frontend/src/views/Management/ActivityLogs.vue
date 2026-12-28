@@ -12,7 +12,7 @@
       <div class="d-flex flex-wrap align-center gap-2 pa-4 pb-2">
         <v-text-field v-model="search" placeholder="Search table or action…" density="compact" variant="outlined"
           prepend-inner-icon="mdi-magnify" clearable hide-details style="max-width: 260px" />
-        <v-select v-model="typeFilter" :items="['All', 'création', 'modification', 'suppression']"
+        <v-select v-model="typeFilter" :items="actionOptions"
           label="Action" density="compact" variant="outlined" hide-details style="max-width: 180px" />
         <v-spacer />
         <span class="text-caption text-medium-emphasis">{{ items.length }} event(s)</span>
@@ -20,7 +20,7 @@
       <v-data-table :headers="headers" :items="filtered" :loading="loading" :items-per-page="15"
         no-data-text="No activity recorded.">
         <template #item.type="{ item }">
-          <span class="sh-badge" :class="badge(item.type)">{{ item.type }}</span>
+          <span class="sh-badge" :class="badge(item.type)">{{ actionLabel(item.type) }}</span>
         </template>
         <template #item.date="{ item }">{{ formatDate(item.date) }}</template>
       </v-data-table>
@@ -46,11 +46,24 @@ const headers = [
   { title: 'Record', value: 'idCible' },
   { title: 'User', value: 'utilisateur' },
 ]
+// Display labels for the action types stored in the database
+const ACTION_LABELS = {
+  création: 'Creation',
+  modification: 'Modification',
+  suppression: 'Deletion',
+}
+const actionLabel = (t) => ACTION_LABELS[t] || t || '—'
+const actionOptions = [
+  { title: 'All', value: 'All' },
+  ...Object.entries(ACTION_LABELS).map(([value, title]) => ({ title, value })),
+]
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
   return items.value.filter((i) => {
     if (typeFilter.value !== 'All' && i.type !== typeFilter.value) return false
-    return !q || (i.nomTable || '').toLowerCase().includes(q) || (i.type || '').toLowerCase().includes(q)
+    return !q || (i.nomTable || '').toLowerCase().includes(q)
+      || (i.type || '').toLowerCase().includes(q)
+      || actionLabel(i.type).toLowerCase().includes(q)
   })
 })
 const badge = (t) => ({ création: 'success', modification: 'info', suppression: 'danger' }[t] || 'neutral')

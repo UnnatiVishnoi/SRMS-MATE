@@ -28,8 +28,8 @@ def delete_useless_tokens():
         deleted_count = useless_tokens.count()
         if deleted_count:
             useless_tokens.delete()
-            logger.info(f"{deleted_count} token(s) d'API expiré(s) ou révoqué(s) supprimé(s).")
+            logger.info(f"{deleted_count} expired or revoked API token(s) deleted.")
         return deleted_count
     except DatabaseError:
-        logger.exception("Erreur dans le cron delete_useless_tokens")
+        logger.exception("Error in delete_useless_tokens cron job")
         return 0

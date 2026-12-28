@@ -6,7 +6,7 @@ from django.conf import settings
 
 def health_view(request):
     """Lightweight health endpoint for Render and load balancers."""
-    return JsonResponse({'status': 'ok', 'service': 'SmartHospital'})
+    return JsonResponse({'status': 'ok', 'service': 'SRMS-MATE'})
 
 
 def spa_view(request):
@@ -31,7 +31,7 @@ def home_view(request):
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SmartHospital - Home</title>
+        <title>SRMS-MATE - Home</title>
         <style>
             * {{
                 margin: 0;
@@ -148,13 +148,13 @@ def home_view(request):
     </head>
     <body>
         <div class="container">
-            <h1>🏥 SmartHospital</h1>
-            <p class="subtitle">AI-Powered Biomedical Equipment Management System</p>
+            <h1>🏥 SRMS-MATE</h1>
+            <p class="subtitle">AI-Powered Biomedical Equipment and Maintenance Management System</p>
             
             <div class="links-grid">
                 <a href="{frontend_url}" class="link-card app" target="_blank">
                     <div class="link-icon">🚀</div>
-                    <div class="link-title">SmartHospital Application</div>
+                    <div class="link-title">SRMS-MATE Application</div>
                     <div class="link-description">Main management interface</div>
                 </a>
                 
@@ -167,12 +167,12 @@ def home_view(request):
                 <a href="/swagger/" class="link-card swagger">
                     <div class="link-icon">📚</div>
                     <div class="link-title">API Documentation</div>
-                    <div class="link-description">Documentation Swagger/OpenAPI</div>
+                    <div class="link-description">Swagger/OpenAPI documentation</div>
                 </a>
             </div>
             
             <div class="footer">
-                <p>Version 1.0 | © 2026 SmartHospital</p>
+                <p>Version 1.0 | © 2026 SRMS-MATE</p>
             </div>
         </div>
     </body>

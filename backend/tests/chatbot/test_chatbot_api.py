@@ -204,10 +204,10 @@ def test_uses_authorized_database_records_read_only(authorized_user, sample_data
     assert 'Réparation vanne' in prompt
     assert 'Joint torique remplacé' in prompt
     # Contexte de la session et garde-fous
-    assert 'HISTORIQUE DE LA CONVERSATION' in prompt
+    assert 'CONVERSATION HISTORY' in prompt
     assert 'Bonjour' in prompt
-    assert 'LECTURE SEULE' in system_instruction
-    assert 'Conseils généraux' in system_instruction
+    assert 'READ-ONLY' in system_instruction
+    assert 'General recommendations' in system_instruction
     # Aucune écriture en base
     counts_after = (
         EquipementFactory._meta.model.objects.count(),
@@ -259,4 +259,4 @@ def test_gemini_error_returns_service_error(authorized_user, sample_data, monkey
 
     assert response.status_code == 502
     assert response.data['code'] == 'service_error'
-    assert 'indisponible' in response.data['error']
+    assert 'unavailable' in response.data['error']

@@ -2,7 +2,7 @@
   <v-card elevation="2" class="mb-4 pa-4">
     <div class="d-flex flex-wrap align-center justify-space-between mb-3">
       <div>
-        <h2 class="text-h6 font-weight-bold">SmartHospital Intelligence</h2>
+        <h2 class="text-h6 font-weight-bold">SRMS-MATE Intelligence</h2>
         <p class="text-caption text-medium-emphasis mb-0">
           Biomedical equipment alerts, calibration reminders and quick tools
         </p>
@@ -108,6 +108,6 @@ onMounted(async () => {
       )
     }
     await Promise.all(jobs)
-  } catch { /* dashboard remains usable if SmartHospital data is unavailable */ }
+  } catch { /* dashboard remains usable if SRMS-MATE data is unavailable */ }
 })
 </script>

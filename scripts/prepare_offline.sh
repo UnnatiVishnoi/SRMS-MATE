@@ -1,10 +1,10 @@
 #!/bin/bash
 # ============================================================
-# SCRIPT PROFESSEUR — À lancer UNE SEULE FOIS sur une machine
-# connectée à Internet pour préparer les images Docker.
+# INSTRUCTOR SCRIPT — Run ONCE on a machine with Internet
+# access to prepare the Docker images.
 #
-# Résultat : dossier images/ contenant 4 fichiers .tar
-# À copier sur une clé USB ou un partage réseau.
+# Result: images/ folder containing 4 .tar files
+# To be copied to a USB drive or network share.
 # ============================================================
 
 set -e
@@ -17,15 +17,15 @@ cd "$ROOT_DIR"
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║     PRÉPARATION IMAGES GIMAO (offline)   ║"
+echo "║     SRMS-MATE OFFLINE IMAGES (PREP)      ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 
 mkdir -p "$IMAGES_DIR"
 
-# ── Création du .env.prod minimal pour le build ──────────────
+# ── Create a minimal .env.prod for the build ─────────────────
 if [ ! -f .env.prod ]; then
-    echo "Création du fichier .env.prod temporaire..."
+    echo "Creating a temporary .env.prod file..."
     cat > .env.prod << 'EOF'
 MYSQL_ROOT_PASSWORD=rootpass123
 MYSQL_DATABASE=gimao
@@ -38,23 +38,23 @@ DJANGO_SUPERUSER_EMAIL=admin@gimao.fr
 EOF
 fi
 
-# ── Build des images backend et nginx ────────────────────────
-echo "[1/4] Build de l'image backend..."
+# ── Build backend and nginx images ───────────────────────────
+echo "[1/4] Building the backend image..."
 docker compose -f docker-compose.prod.yml build backend
 
-echo "[2/4] Build de l'image nginx..."
+echo "[2/4] Building the nginx image..."
 docker compose -f docker-compose.prod.yml build nginx
 
-# ── Pull des images externes ──────────────────────────────────
-echo "[3/4] Téléchargement de mariadb:10.6..."
+# ── Pull external images ─────────────────────────────────────
+echo "[3/4] Downloading mariadb:10.6..."
 docker pull mariadb:10.6
 
-echo "[4/4] Téléchargement de phpmyadmin..."
+echo "[4/4] Downloading phpmyadmin..."
 docker pull phpmyadmin/phpmyadmin
 
-# ── Export des images en fichiers .tar ───────────────────────
+# ── Export images to .tar files ──────────────────────────────
 echo ""
-echo "Exportation des images..."
+echo "Exporting images..."
 
 docker save gimao/backend:latest   -o "$IMAGES_DIR/backend.tar"
 echo "  ✔ backend.tar"
@@ -70,8 +70,8 @@ echo "  ✔ phpmyadmin.tar"
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║              TERMINÉ                     ║"
-echo "║  Copier le dossier images/ sur les       ║"
-echo "║  machines étudiants (clé USB, réseau...) ║"
+echo "║                DONE                      ║"
+echo "║  Copy the images/ folder to student      ║"
+echo "║  machines (USB drive, network, ...)      ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""

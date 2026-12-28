@@ -15,7 +15,7 @@ const app = createApp(App);
 const link = document.createElement('link');
 link.setAttribute('rel', 'icon');
 link.setAttribute('type', 'image/svg+xml');
-link.setAttribute('href', require('@/assets/images/SmartHospitalLogo.svg'));
+link.setAttribute('href', require('@/assets/images/SRMS-MATELogo.svg'));
 document.head.appendChild(link);
 
 // Utilisez le store Vuex

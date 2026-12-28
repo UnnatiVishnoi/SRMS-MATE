@@ -140,7 +140,7 @@ class QRPrintSheetView(APIView):
             labels.append(build_printable_label(eq, token.token, build_qr_svg(url), url))
         html_doc = (
             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            '<title>SmartHospital QR Labels</title><style>'
+            '<title>SRMS-MATE QR Labels</title><style>'
             '@page { size: A4; margin: 10mm; } body { font-family: Arial, sans-serif; }'
             '.sheet { display: flex; flex-wrap: wrap; gap: 6mm; }'
             '.sheet > html, .sheet > div { page-break-inside: avoid; }'
@@ -153,7 +153,7 @@ class QRPrintSheetView(APIView):
             + '</div></body></html>'
         )
         response = HttpResponse(html_doc, content_type='text/html; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="smarthospital-qr-labels.html"'
+        response['Content-Disposition'] = 'attachment; filename="srms-mate-qr-labels.html"'
         return response
 
 
@@ -335,7 +335,7 @@ class CalibrationDetailView(APIView):
 
 
 class CalibrationRemindersView(APIView):
-    """Overdue and soon-due calibrations for the SmartHospital dashboard."""
+    """Overdue and soon-due calibrations for the SRMS-MATE dashboard."""
 
     @require_permissions('eq:viewList')
     def get(self, request):

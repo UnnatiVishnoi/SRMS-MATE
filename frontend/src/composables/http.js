@@ -1,11 +1,11 @@
 /**
- * Instance Axios préconfigurée pour l'API GIMAO.
+ * Preconfigured Axios instance for the SRMS-MATE API.
  *
- * Comportements automatiques :
- *  - Ajoute l'en-tête `Authorization: Bearer <token>` si un token est présent dans localStorage.
- *  - Redirige vers `/login` et purge le localStorage en cas de réponse 401.
+ * Automatic behaviors:
+ *  - Adds the `Authorization: Bearer <token>` header if a token is present in localStorage.
+ *  - Redirects to `/login` and clears localStorage on a 401 response.
  *
- * Ne pas utiliser cette instance directement dans les composants : passer par `useApi`.
+ * Do not use this instance directly in components: use `useApi` instead.
  */
 import axios from "axios";
 import { API_BASE_URL } from "@/utils/constants";
@@ -14,7 +14,7 @@ const api = axios.create({
   baseURL: API_BASE_URL || "/api/",
 });
 
-// 🔐 Ajout automatique du token
+// 🔐 Automatically attach the token
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
 
@@ -25,7 +25,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Gestion des erreurs globales
+// Global error handling
 api.interceptors.response.use(
   (response) => response,
   (error) => {

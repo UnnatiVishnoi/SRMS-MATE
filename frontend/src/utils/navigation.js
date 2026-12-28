@@ -1,4 +1,4 @@
-// SmartHospital navigation model — one source of truth for desktop sidebar and mobile drawer.
+// SRMS-MATE navigation model — one source of truth for desktop sidebar and mobile drawer.
 // Every entry maps to an existing route and is shown only when the user holds the permission.
 export const NAVIGATION_SECTIONS = [
   {

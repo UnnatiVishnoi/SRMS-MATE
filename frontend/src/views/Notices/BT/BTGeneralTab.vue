@@ -1,7 +1,7 @@
 <template>
   <v-expansion-panels multiple variant="accordion" class="doc-page">
 
-    <!-- LISTE BT -->
+    <!-- WORK ORDER LIST -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
       <v-expansion-panel-title>
         Viewing Your Work Orders
@@ -12,7 +12,7 @@
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- ASSIGNER / MODIFIER BT -->
+    <!-- CARRY OUT / UPDATE WORK ORDERS -->
     <v-expansion-panel v-if="roleIsAbove('Technicien prod')">
       <v-expansion-panel-title>
         Carrying Out and Documenting an Intervention
@@ -23,7 +23,7 @@
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- ASSIGNER UN TECHNICIEN (Responsable GMAO uniquement) -->
+    <!-- ASSIGN A TECHNICIAN (SRMS-MATE Manager only) -->
     <v-expansion-panel v-if="props.role === 'Responsable GMAO'">
       <v-expansion-panel-title>
         Assigning a Technician to a Work Order
@@ -32,14 +32,14 @@
       <v-expansion-panel-text>
         <div class="text-body-2 mb-4">
           From a work order's details page, select one or more technicians in the
-          <strong>Assigned Technicians</strong> section. Only accounts with the <strong>Technicien maintenance</strong>
+          <strong>Assigned Technicians</strong> section. Only accounts with the <strong>Maintenance Technician</strong>
           role appear in this list: they are the ones who carry out interventions and document work orders.
         </div>
         <ZoomImage v-if="assignerTechnicienImg" :src="assignerTechnicienImg" alt="Assigning a Technician" />
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- CALENDRIER ET PLANS DE MAINTENANCE (Technicien maintenance et Responsable GMAO) -->
+    <!-- CALENDAR AND MAINTENANCE PLANS (Maintenance Technician and SRMS-MATE Manager) -->
     <v-expansion-panel v-if="props.role === 'Technicien maintenance' || props.role === 'Responsable GMAO'">
       <v-expansion-panel-title>
         Calendar and Preventive Maintenance Plans

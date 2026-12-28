@@ -18,5 +18,5 @@ class ChatbotRequestSerializer(serializers.Serializer):
 
     def validate_history(self, value):
         if len(value) > 10:
-            raise serializers.ValidationError("L'historique est limité à 10 messages.")
+            raise serializers.ValidationError("Conversation history is limited to 10 messages.")
         return value

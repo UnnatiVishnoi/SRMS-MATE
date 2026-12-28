@@ -1,7 +1,7 @@
 <template>
   <v-expansion-panels multiple variant="accordion" class="doc-page">
 
-    <!-- CONSULTER STOCKS -->
+    <!-- VIEW INVENTORY -->
     <v-expansion-panel>
       <v-expansion-panel-title>
         Viewing Inventory
@@ -12,7 +12,7 @@
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- DETAIL CONSOMMABLE -->
+    <!-- CONSUMABLE DETAILS -->
     <v-expansion-panel>
       <v-expansion-panel-title>
         Consumable Details

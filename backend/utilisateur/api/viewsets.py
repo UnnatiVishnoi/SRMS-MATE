@@ -443,7 +443,7 @@ class UtilisateurViewSet(GimaoModelViewSet):
         """
         technicien_roles = Role.objects.filter(nomRole__istartswith='Technicien')
         if not technicien_roles.exists():
-            return Response({"detail": "No 'Technicien' role found"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "No technician roles found"}, status=status.HTTP_404_NOT_FOUND)
 
         techniciens = Utilisateur.objects.filter(role__in=technicien_roles, actif=True).order_by('nomUtilisateur')
         serializer = UtilisateurSimpleSerializer(techniciens, many=True)

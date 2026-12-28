@@ -48,7 +48,7 @@
             </div>
             <div class="sh-detail-row">
               <span class="sh-detail-label">Role</span>
-              <span class="sh-badge sh-badge--info">{{ data.role?.nomRole || '-' }}</span>
+              <span class="sh-badge sh-badge--info">{{ displayRoleName(data.role?.nomRole) || '-' }}</span>
             </div>
             <div class="sh-detail-row">
               <span class="sh-detail-label">Active</span>
@@ -125,6 +125,7 @@ import { useStore } from 'vuex';
 import BaseDetailView from '@/components/common/BaseDetailView.vue';
 import { useApi } from '@/composables/useApi';
 import { API_BASE_URL, MEDIA_BASE_URL, BASE_URL } from '@/utils/constants.js';
+import { displayRoleName } from '@/utils/roles';
 
 const route = useRoute();
 const router = useRouter();

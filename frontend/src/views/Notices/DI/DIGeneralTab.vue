@@ -1,7 +1,7 @@
 <template>
     <v-expansion-panels multiple variant="accordion" class="doc-page">
 
-      <!-- CONSULTER DI -->
+      <!-- VIEW INTERVENTION REQUESTS -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title v-if="role === 'Opérateur prod'">
           Viewing Your Intervention Requests
@@ -16,7 +16,7 @@
         </v-expansion-panel-text>
       </v-expansion-panel>
 
-      <!-- CRÉER DI -->
+      <!-- CREATE INTERVENTION REQUEST -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title>
           Creating an Intervention Request
@@ -27,7 +27,7 @@
         </v-expansion-panel-text>
       </v-expansion-panel>
 
-      <!-- MODIFIER DI -->
+      <!-- EDIT INTERVENTION REQUEST -->
       <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
         <v-expansion-panel-title>
           Editing an Intervention Request

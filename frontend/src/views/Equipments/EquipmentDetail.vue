@@ -606,7 +606,7 @@ const hasViewListPermission = computed(() => store.getters.hasPermission('eq:vie
 const qrImageUrl = computed(() => `/api/smart-hospital/qr/${route.params.id}/image/`);
 const qrLabelUrl = computed(() => `/api/smart-hospital/qr/${route.params.id}/label/`);
 
-// Calibration record (existing SmartHospital endpoint)
+// Calibration record (existing SRMS-MATE endpoint)
 const calibration = ref(null);
 const calibrationLoading = ref(false);
 
@@ -897,7 +897,7 @@ const fetchEquipmentData = async () => {
 
 const formatLabel = (key) => {
   const labels = {
-    reference: 'GMAO Code',
+    reference: 'SRMS-MATE Code',
     designation: 'Description',
     type: "Equipment Type",
     dateMiseEnService: 'Commissioning Date',

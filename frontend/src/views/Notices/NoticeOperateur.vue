@@ -5,7 +5,7 @@
       As an operator, your main responsibility is to report failures observed on equipment and track how they are handled. You do not have access to inventory or account management.
     </div>
 
-    <!-- Onglets -->
+    <!-- Tabs -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
       <v-tab value="connexion">Sign In</v-tab>
       <v-tab value="dashboard">Dashboard</v-tab>

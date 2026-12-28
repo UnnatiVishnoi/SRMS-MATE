@@ -1,7 +1,7 @@
 <template>
   <v-expansion-panels multiple variant="accordion" class="doc-page">
 
-    <!-- LISTE -->
+    <!-- LIST -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')" >
       <v-expansion-panel-title>
         Equipment List
@@ -12,7 +12,7 @@
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- DÉTAIL -->
+    <!-- DETAILS -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
       <v-expansion-panel-title>
         Equipment Details
@@ -23,7 +23,7 @@
       </v-expansion-panel-text>
     </v-expansion-panel>
 
-    <!-- DÉFAILLANCE -->
+    <!-- FAILURE REPORTING -->
     <v-expansion-panel v-if="roleIsAbove('Opérateur prod')">
       <v-expansion-panel-title>
         Reporting a Failure

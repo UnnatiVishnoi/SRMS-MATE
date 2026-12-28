@@ -6,7 +6,7 @@
         <h1 class="sh-title">User Permissions</h1>
         <p v-if="utilisateur" class="sh-subtitle">
           {{ utilisateur.prenom }} {{ utilisateur.nomFamille }}
-          <span class="sh-badge sh-badge--info ml-1">{{ utilisateur.role?.nomRole }}</span>
+          <span class="sh-badge sh-badge--info ml-1">{{ displayRoleName(utilisateur.role?.nomRole) }}</span>
           <span v-if="utilisateur.a_permissions_personnalisees" class="sh-badge sh-badge--warning ml-1">
             Custom Permissions
           </span>
@@ -44,7 +44,7 @@
             <div class="sh-section-title mb-2">Current permission source</div>
             <div class="d-flex align-center flex-wrap ga-2">
               <span class="sh-badge" :class="utilisateur.a_permissions_personnalisees ? 'sh-badge--warning' : 'sh-badge--info'">
-                {{ utilisateur.a_permissions_personnalisees ? 'Custom' : `Role: ${utilisateur.role?.nomRole}` }}
+                {{ utilisateur.a_permissions_personnalisees ? 'Custom' : `Role: ${displayRoleName(utilisateur.role?.nomRole)}` }}
               </span>
               <span class="sh-subtitle sh-numeric" style="margin: 0;">
                 {{ selectedIds.length }} permission(s) selected out of {{ allPermissions.length }}
@@ -78,6 +78,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useApi } from '@/composables/useApi'
 import { API_BASE_URL } from '@/utils/constants'
+import { displayRoleName } from '@/utils/roles'
 import PermissionSelector from '@/components/PermissionSelector.vue'
 
 const props = defineProps({

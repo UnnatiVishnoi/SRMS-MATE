@@ -94,7 +94,7 @@ const props = defineProps({
 
 const emit = defineEmits(['filter-change']);
 
-// Statistiques de stock
+// Stock statistics
 const horsStockCount = computed(() => {
   if (props.summary && Number.isFinite(Number(props.summary.hors_stock_count))) {
     return Number(props.summary.hors_stock_count);

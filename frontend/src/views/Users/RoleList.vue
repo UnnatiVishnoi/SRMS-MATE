@@ -34,7 +34,7 @@
       <v-col v-for="role in roles" :key="role.id" cols="12" md="6" lg="4">
         <v-card class="pa-5 d-flex flex-column role-card" style="min-height: 210px;">
           <div class="d-flex align-center justify-space-between ga-2">
-            <span class="sh-section-title" style="font-size: 1rem;">{{ role.nomRole }}</span>
+            <span class="sh-section-title" style="font-size: 1rem;">{{ displayRoleName(role.nomRole) }}</span>
             <span v-if="role.estDefaut" class="sh-badge sh-badge--info">Default</span>
           </div>
 
@@ -146,7 +146,7 @@
       <v-card>
         <v-card-title class="pa-5 pb-2"><span class="sh-section-title">Delete Role</span></v-card-title>
         <v-card-text class="pa-5 pt-2">
-          Are you sure you want to delete the role <strong>{{ roleToDelete?.nomRole }}</strong>?
+          Are you sure you want to delete the role <strong>{{ displayRoleName(roleToDelete?.nomRole) }}</strong>?
           This action cannot be undone.
         </v-card-text>
         <v-card-actions class="pa-4 pt-0 justify-end ga-2">
@@ -171,6 +171,7 @@
 import { ref, onMounted } from 'vue'
 import { useApi } from '@/composables/useApi'
 import { API_BASE_URL } from '@/utils/constants'
+import { displayRoleName } from '@/utils/roles'
 import PermissionSelector from '@/components/PermissionSelector.vue'
 
 const api = useApi(API_BASE_URL)
@@ -351,7 +352,7 @@ const deleteRole = async () => {
   deleting.value = true
   try {
     await api.remove(`roles/${roleToDelete.value.id}/`)
-    successMessage.value = `Role "${roleToDelete.value.nomRole}" deleted.`
+    successMessage.value = `Role "${displayRoleName(roleToDelete.value.nomRole)}" deleted.`
     setTimeout(() => { successMessage.value = '' }, 4000)
     deleteDialog.value = false
     await fetchData()
@@ -368,7 +369,7 @@ const dupliquerRole = async (role) => {
     const nouveau = await api.post(`roles/${role.id}/dupliquer/`, {
       nomRole: `Copy of ${role.nomRole}`
     })
-    successMessage.value = `Role "${nouveau.nomRole}" created successfully.`
+    successMessage.value = `Role "${displayRoleName(nouveau.nomRole)}" created successfully.`
     setTimeout(() => { successMessage.value = '' }, 4000)
     await fetchData()
   } catch (e) {

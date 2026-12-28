@@ -1,11 +1,11 @@
 <template>
   <v-container class="doc-page">
     <div class="text-body-2 mt-2">
-      Secondary data consists of the base reference lists used in SmartHospital: locations, suppliers, manufacturers, and equipment models.
+      Secondary data consists of the base reference lists used in SRMS-MATE: locations, suppliers, manufacturers, and equipment models.
       They are accessible from their corresponding menus and must be entered before creating equipment.
       <br /><br />
 
-      <!-- LIEUX -->
+      <!-- LOCATIONS -->
       <h4 class="mb-2">Locations</h4>
       Locations represent the physical hierarchy of your company (buildings, workshops, areas).
       They allow you to pinpoint the location of each piece of equipment.
@@ -18,7 +18,7 @@
       <ZoomImage v-if="rubriqueLieuImg" :src="rubriqueLieuImg" alt="Locations Section in the Menu" />
       <ZoomImage v-if="listeLieuxImg" :src="listeLieuxImg" alt="Location List" />
 
-      <!-- FOURNISSEURS -->
+      <!-- SUPPLIERS -->
       <h4 class="mb-2 mt-4">Suppliers</h4>
       Suppliers are the companies from which you purchase equipment or spare parts.
       <ul class="ml-4 mt-2 mb-4">
@@ -30,7 +30,7 @@
       <ZoomImage v-if="rubriqueFournisseursImg" :src="rubriqueFournisseursImg" alt="Suppliers Section in the Menu" />
       <ZoomImage v-if="listeFournisseursImg" :src="listeFournisseursImg" alt="Supplier List" />
 
-      <!-- FABRICANTS -->
+      <!-- MANUFACTURERS -->
       <h4 class="mb-2 mt-4">Manufacturers</h4>
       Manufacturers are the makers of the equipment in your asset base.
       <ul class="ml-4 mt-2 mb-4">
@@ -41,7 +41,7 @@
       <ZoomImage v-if="rubriqueFabricantsImg" :src="rubriqueFabricantsImg" alt="Manufacturers Section in the Menu" />
       <ZoomImage v-if="listeFabricantsImg" :src="listeFabricantsImg" alt="Manufacturer List" />
 
-      <!-- MODÈLES D'ÉQUIPEMENT -->
+      <!-- EQUIPMENT MODELS -->
       <h4 class="mb-2 mt-4">Equipment Models</h4>
       Models group the characteristics shared by several pieces of equipment of the same type (manufacturer reference, associated manufacturer).
       <ul class="ml-4 mt-2 mb-4">

@@ -926,7 +926,7 @@ const buildBulkReserveItems = (bt) => {
 
   return { items, insuffisants };
 };
-// Filtrer les BT qui ont des consommables non distribués
+// Filter work orders that have undistributed consumables
 const pendingBons = computed(() => {
   return bonsTravail.value.filter(bt => {
     const hasConsommables = (bt.consommables || []).length > 0;
@@ -945,13 +945,13 @@ const recoveredBons = computed(() => {
   return bonsTravail.value.filter(bt => bt.pieces_recuperees === true);
 });
 
-// Émettre les compteurs globaux retournés par l'API paginée
+// Emit the global counters returned by the paginated API
 watch([pendingCount, reservedCount, recoveredCount], ([pending, reserved, recovered]) => {
   emit('count-updated', pending);
   emit('counts-updated', { pending, reserved, recovered });
 }, { immediate: true });
 
-// Récupérer les consommables non distribués d'un BT
+// Retrieve undistributed consumables for a work order
 const getPendingConsommables = (bt) => {
   return bt.consommables?.filter(c => !isReserved(c)) || [];
 };

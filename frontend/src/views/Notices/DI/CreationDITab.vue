@@ -1,11 +1,11 @@
 <template>
   <v-container class="doc-page">
-    <h4>Creating a DI</h4>
+    <h4>Creating an Intervention Request</h4>
 
     <div class="text-body-2 mb-4" v-if="role === 'Opérateur prod'">
       If you want to report a new failure on a piece of equipment,
       you can do so directly from the dashboard.
-      It provides a <strong>"Create a DI"</strong> button
+      It provides a <strong>"Create Intervention Request (DI)"</strong> button
       for reporting the failure.
     </div>
     <div class="text-body-2 mb-4" v-else>
@@ -13,7 +13,7 @@
       To do this, go to the Intervention Requests page and click the "+" button in the bottom right corner.
     </div>
 
-    <ZoomImage v-if="listeCreerDiImg" :src="listeCreerDiImg" alt="Create DI Button" />
+    <ZoomImage v-if="listeCreerDiImg" :src="listeCreerDiImg" alt="Create Intervention Request Button" />
 
     <div class="text-body-2 mb-4">
       Clicking it takes you to a form to fill out
@@ -21,7 +21,7 @@
       disposal to the Maintenance Manager.
     </div>
 
-    <ZoomImage v-if="creerDiImg" :src="creerDiImg" alt="DI Form" />
+    <ZoomImage v-if="creerDiImg" :src="creerDiImg" alt="Intervention Request Form" />
 
     <div class="text-body-2 mb-4">
       The various form fields have the following meanings:<br />

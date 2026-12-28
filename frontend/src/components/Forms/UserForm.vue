@@ -168,6 +168,7 @@ import ProfilPicForm from '@/components/Forms/ProfilPicForm.vue';
 import { useApi } from '@/composables/useApi';
 import { API_BASE_URL } from '@/utils/constants';
 import { getUserCreateErrorMessage } from '@/utils/drfErrors';
+import { displayRoleName } from '@/utils/roles';
 
 const props = defineProps({
 	title: {
@@ -238,7 +239,7 @@ const removeExistingPhoto = ref(false);
 // Options de rôles formatées
 const roleOptions = computed(() =>
 	(props.roles || []).map((r) => ({
-		label: r.nomRole,
+		label: displayRoleName(r.nomRole),
 		value: r.id,
 	}))
 );

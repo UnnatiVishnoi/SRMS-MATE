@@ -1,7 +1,7 @@
 /**
- * Outils de traduction d'erreurs Django REST Framework (DRF) -> messages lisibles en français.
+ * Utilities for translating Django REST Framework (DRF) errors into readable English messages.
  *
- * Objectif: exploiter err.response.data (axios) pour afficher un message utile à l'utilisateur.
+ * Goal: use err.response.data (axios) to display a helpful message to the user.
  */
 
 const FIELD_LABELS = {
@@ -70,15 +70,15 @@ function firstMeaningfulMessage(errors) {
 }
 
 /**
- * Retourne un message en français adapté au POST /utilisateurs/.
- * Couvre notamment:
- * - nomUtilisateur déjà pris
- * - email déjà pris
- * - les deux à la fois
- * - champs requis manquants
- * - email invalide
- * - rôle invalide
- * - indisponibilité serveur
+ * Returns an English message tailored to POST /utilisateurs/.
+ * Covers in particular:
+ * - username already taken
+ * - email already taken
+ * - both at once
+ * - missing required fields
+ * - invalid email
+ * - invalid role
+ * - server unavailability
  */
 export function getUserCreateErrorMessage(err) {
   const response = err?.response;
@@ -95,7 +95,7 @@ export function getUserCreateErrorMessage(err) {
   const data = response.data;
   const errors = normalizeDrfErrorData(data);
 
-  // DRF peut renvoyer un format {detail: "..."}
+  // DRF may return a {detail: "..."} format
   const detail = typeof data?.detail === "string" ? data.detail : null;
 
   const usernameErrors = errors.nomUtilisateur || [];
@@ -123,7 +123,7 @@ export function getUserCreateErrorMessage(err) {
     return "Invalid role. Please select an existing role.";
   }
 
-  // Erreurs mots de passe (si fournis) : mismatch / longueur
+  // Password errors (when provided): mismatch / length
   const pwdConfirmErrors = errors.motDePasse_confirmation || [];
   if (anyMatch(pwdConfirmErrors, /(ne correspondent pas|do not match|correspond)/i)) {
     return "Passwords do not match.";
@@ -133,27 +133,27 @@ export function getUserCreateErrorMessage(err) {
     return "The password is too short.";
   }
 
-  // Champs requis manquants
+  // Missing required fields
   const requiredFields = Object.entries(errors)
     .filter(([_, messages]) => isRequiredViolation(messages))
     .map(([field]) => FIELD_LABELS[field] || field);
 
   if (requiredFields.length) {
-    // Petites améliorations d'UX
+    // Minor UX improvements
     if (requiredFields.length === 1) {
       return `The ${requiredFields[0]} field is required.`;
     }
     return `Missing required fields: ${requiredFields.join(", ")}.`;
   }
 
-  // non_field_errors (ou autre)
+  // non_field_errors (or other)
   const nonField = errors.non_field_errors || [];
   if (nonField.length) {
     return nonField[0];
   }
 
   if (detail) {
-    // On garde detail si déjà lisible. Sinon on met un fallback FR.
+    // Keep detail if already readable. Otherwise use an English fallback.
     if (/not found|not authenticated|permission/i.test(detail)) {
       return "Access denied or session expired.";
     }

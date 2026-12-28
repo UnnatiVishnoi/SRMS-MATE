@@ -416,7 +416,7 @@ class EquipementImporter:
             num_serie = _normalize(cell(11))
 
             if not reference:
-                result.add_error(row_number, "GMAO Code is required.")
+                result.add_error(row_number, "SRMS-MATE Code is required.")
                 continue
             if not designation:
                 result.add_error(row_number, "Designation is required.")

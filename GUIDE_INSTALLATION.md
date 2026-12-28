@@ -1,60 +1,60 @@
-# Guide d'installation — GIMAO
+# Installation Guide — SRMS-MATE
 
-Ce guide explique comment installer l'application GIMAO sur un ordinateur, sans connaissances techniques particulières.
+This guide explains how to install SRMS-MATE on a computer, without any special technical knowledge.
 
-## 1. Prérequis : installer Docker Desktop
+## 1. Prerequisites: install Docker Desktop
 
-GIMAO fonctionne grâce à un logiciel appelé **Docker Desktop**, qui permet de faire tourner l'application sans installation complexe.
+SRMS-MATE runs thanks to a piece of software called **Docker Desktop**, which lets the application run without a complex installation.
 
-1. Télécharger Docker Desktop depuis le site officiel : https://www.docker.com/products/docker-desktop
-2. Installer le logiciel en suivant les instructions à l'écran (redémarrage de l'ordinateur possible).
-3. Lancer Docker Desktop et attendre que l'icône de la baleine, en bas à droite de l'écran, soit stable (ne clignote plus). Cela signifie que Docker est prêt.
+1. Download Docker Desktop from the official website: https://www.docker.com/products/docker-desktop
+2. Install the software by following the on-screen instructions (your computer may need to restart).
+3. Launch Docker Desktop and wait until the whale icon in the bottom-right corner of the screen is stable (no longer blinking). This means Docker is ready.
 
-Cette étape n'est à faire qu'une seule fois.
+You only need to perform this step once.
 
-## 2. Installer GIMAO
+## 2. Install SRMS-MATE
 
-1. Dézipper le dossier `GIMAO_installation.zip` reçu, à l'endroit de votre choix sur l'ordinateur (par exemple sur le Bureau).
-2. Ouvrir le dossier obtenu.
-3. Vérifier que Docker Desktop est bien lancé (icône baleine stable).
-4. Double-cliquer sur le fichier **`install.bat`**.
-5. Une fenêtre noire s'ouvre et affiche la progression de l'installation (téléchargement, démarrage, initialisation de la base de données). Cela peut prendre plusieurs minutes selon la connexion internet, surtout la première fois.
-6. À la fin, l'application s'ouvre automatiquement dans le navigateur, à l'adresse **http://localhost**.
+1. Unzip the `GIMAO_installation.zip` folder you received, anywhere you like on your computer (for example, on the Desktop).
+2. Open the extracted folder.
+3. Check that Docker Desktop is running (stable whale icon).
+4. Double-click **`install.bat`**.
+5. A black window opens and shows the installation progress (download, startup, database initialization). This may take several minutes depending on your internet connection, especially the first time.
+6. When finished, the application opens automatically in your browser at **http://localhost**.
 
-Si une fenêtre affiche une erreur mentionnant Docker, cela signifie que Docker Desktop n'est pas lancé : ouvrez-le, attendez que l'icône baleine soit stable, puis relancez `install.bat`.
+If a window displays an error mentioning Docker, Docker Desktop is not running: open it, wait until the whale icon is stable, then run `install.bat` again.
 
-## 3. Se connecter
+## 3. Sign in
 
-Un seul compte est créé automatiquement lors de l'installation, avec le rôle **Responsable GMAO** (accès complet) :
+A single account is created automatically during installation, with the **SRMS-MATE Manager** role (full access):
 
-- Adresse : http://localhost
-- Identifiant : `responsable`
-- Aucun mot de passe n'est défini au départ : à la première connexion, l'application invite à en créer un.
+- Address: http://localhost
+- Username: `responsable`
+- No password is set initially: on your first sign-in, the application prompts you to create one.
 
-Aucune autre donnée (équipements, utilisateurs, interventions...) n'est préchargée : la base démarre vide, prête à recevoir les données réelles de l'entreprise.
+No other data (equipment, users, interventions, etc.) is preloaded: the database starts empty, ready to receive your organization's real data.
 
-### Charger un jeu de données de démonstration (optionnel)
+### Load a demo dataset (optional)
 
-Pour une utilisation en formation ou en salle de TP, un jeu de données factices (équipements, utilisateurs, interventions, stocks) peut être chargé depuis l'application elle-même : une fois connecté avec le compte Responsable GMAO, un bouton **« Précharger les données de démo »** est disponible sur le tableau de bord.
+For training or classroom use, a sample dataset (equipment, users, interventions, stock) can be loaded from within the application itself: once signed in with the SRMS-MATE Manager account, the **Load Demo Data** button is available on the dashboard.
 
-Attention : cette action **supprime toutes les données existantes** avant de charger le jeu de démonstration. Une confirmation est demandée avant toute exécution. À ne jamais utiliser sur une base contenant des données réelles.
+Warning: this action **deletes all existing data** before loading the demo dataset. A confirmation is requested before it runs. Never use it on a database containing real data.
 
-## 4. Utilisation au quotidien
+## 4. Day-to-day use
 
-Une fois installée, l'application reste disponible tant que Docker Desktop est lancé. Il suffit d'ouvrir un navigateur et d'aller sur **http://localhost**, aucun script à relancer.
+Once installed, the application remains available as long as Docker Desktop is running. Simply open a browser and go to **http://localhost**; no script needs to be run again.
 
-## 5. Mettre à jour l'application
+## 5. Update the application
 
-Quand une nouvelle version est disponible :
+When a new version is available:
 
-1. Vérifier que Docker Desktop est lancé.
-2. Double-cliquer sur **`update.bat`**, dans le même dossier.
-3. Attendre la fin du message "Mise à jour terminée", puis l'application se rouvre automatiquement dans le navigateur.
+1. Check that Docker Desktop is running.
+2. Double-click **`update.bat`** in the same folder.
+3. Wait for the "Update complete" message; the application then reopens automatically in your browser.
 
-Les données déjà enregistrées (équipements, interventions, utilisateurs...) sont conservées lors d'une mise à jour, elles ne sont jamais supprimées par ce processus.
+Data already saved (equipment, interventions, users, etc.) is preserved during an update and is never deleted by this process.
 
-## En cas de problème
+## Troubleshooting
 
-Contactez la personne qui vous a transmis ce guide en précisant :
-- le message d'erreur affiché à l'écran (si possible une capture d'écran) ;
-- l'étape du guide à laquelle le problème est survenu.
+Contact the person who gave you this guide and include:
+- the error message shown on screen (a screenshot, if possible);
+- the step of the guide where the problem occurred.

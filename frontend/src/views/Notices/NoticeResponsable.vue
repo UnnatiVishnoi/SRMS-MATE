@@ -2,10 +2,10 @@
   <div class="py-2">
     <!-- Intro -->
     <div class="text-body-2 mb-4">
-      As a GMAO Manager, you have full access to the application: managing intervention requests, scheduling work orders, overseeing equipment and inventory, administering users, and configuring other settings.
+      As an SRMS-MATE Manager, you have full access to the application: managing intervention requests, scheduling work orders, overseeing equipment and inventory, administering users, and configuring other settings.
     </div>
 
-    <!-- Onglets -->
+    <!-- Tabs -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
       <v-tab value="connexion">Sign In</v-tab>
       <v-tab value="dashboard">Dashboard</v-tab>

@@ -136,7 +136,7 @@ class Compteur(models.Model):
     """
     Représente un compteur ou indicateur lié à un équipement pour la maintenance.
     """
-    nomCompteur = models.CharField(max_length=100, null=False, default="Compteur sans nom", help_text="Counter name")
+    nomCompteur = models.CharField(max_length=100, null=False, default="Unnamed counter", help_text="Counter name")
     valeurCourante = models.FloatField(help_text="Current value of the counter")
     unite = models.CharField(max_length=50, help_text="Unit of measurement of the counter", default="jours")
     estPrincipal = models.BooleanField(default=False, help_text="Indicates whether this is the main counter for the equipment")

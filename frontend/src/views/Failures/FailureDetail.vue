@@ -456,7 +456,7 @@ const formattedEquipmentLabel = computed(() => {
   if (!defaillance.value?.equipement) return {};
   const eq = defaillance.value.equipement;
   return {
-    'GMAO Code': eq.reference || 'Not specified',
+    'SRMS-MATE Code': eq.reference || 'Not specified',
     'Description': eq.designation || 'Not specified',
     'Location': eq.lieu || 'Not specified',
     'Status': eq.dernier_statut?.statut || 'Not specified'

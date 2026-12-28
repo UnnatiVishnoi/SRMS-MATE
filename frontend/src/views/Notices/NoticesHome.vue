@@ -14,7 +14,7 @@
       <v-list-item class="text-center py-4 logo-item" @click="goBack">
         <v-img :src="logo" contain max-width="80" class="mx-auto mb-2" />
         <v-list-item-title v-if="displayTitles" class="font-weight-bold text-h6">
-          SmartHospital
+          SRMS-MATE
         </v-list-item-title>
         <v-list-item-subtitle v-if="displayTitles" class="text-caption text-medium-emphasis">
           User Guides
@@ -41,7 +41,7 @@
         </v-list-item>
       </v-list>
 
-      <!-- Toggle + Retour -->
+      <!-- Toggle + Back -->
       <template #append>
         <div v-if="!isMobile" class="menu-toggle-wrapper">
           <v-btn variant="tonal" color="primary" class="menu-toggle-btn" @click="toggleMini">
@@ -62,10 +62,10 @@
       </template>
     </v-navigation-drawer>
 
-    <!-- Contenu -->
+    <!-- Content -->
     <div class="notices-content">
       <div class="notices-topbar">
-        <!-- Hamburger sur mobile -->
+        <!-- Mobile menu button -->
         <v-btn v-if="isMobile" icon @click="drawerOpen = !drawerOpen" class="mr-2">
           <v-icon>mdi-menu</v-icon>
         </v-btn>
@@ -101,7 +101,7 @@ import NoticeResponsable from '@/views/Notices/NoticeResponsable.vue'
 import vuetify from '@/plugins/vuetify'
 import { toggleTheme } from '@/utils/theme'
 
-import logo from '@/assets/images/SmartHospitalLogo.svg'
+import logo from '@/assets/images/SRMS-MATELogo.svg'
 
 const noticeItems = [
   { value: 'global', label: 'General', icon: 'mdi-book-open-variant' },

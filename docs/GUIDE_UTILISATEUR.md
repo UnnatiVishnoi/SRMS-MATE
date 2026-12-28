@@ -1,378 +1,378 @@
-# Guide utilisateur — GIMAO
+# User Guide — SRMS-MATE
 
-Ce guide décrit les fonctionnalités disponibles pour chaque rôle de l'application GIMAO.
-
----
-
-## Sommaire
-
-- [Connexion](#connexion)
-- [Opérateur prod](#operateur-prod)
-- [Technicien prod](#technicien-prod)
-- [Technicien maintenance](#technicien-maintenance)
-- [Magasinier](#magasinier)
-- [Responsable GMAO](#responsable-gmao)
+This guide describes the features available for each role in SRMS-MATE — Biomedical Equipment Management.
 
 ---
 
-## Connexion
+## Contents
 
-### Première connexion
-
-Lors de votre première connexion, votre compte ne possède pas encore de mot de passe.
-
-1. Saisir votre nom d'utilisateur et cliquer sur **Connexion**.
-2. L'application vous invite à définir un mot de passe.
-3. Saisir et confirmer votre nouveau mot de passe, puis valider.
-4. Vous êtes connecté et redirigé vers votre tableau de bord.
-
-### Connexions suivantes
-
-1. Saisir votre nom d'utilisateur et votre mot de passe.
-2. Cliquer sur **Connexion**.
-
-### Changer son mot de passe
-
-Depuis le menu en haut à droite, accéder à votre profil puis cliquer sur **Changer le mot de passe**.
+- [Sign In](#sign-in)
+- [Production Operator](#production-operator)
+- [Production Technician](#production-technician)
+- [Maintenance Technician](#maintenance-technician)
+- [Warehouse Storekeeper](#warehouse-storekeeper)
+- [SRMS-MATE Manager](#srms-mate-manager)
 
 ---
 
-## Opérateur prod
+## Sign In
 
-Le rôle Opérateur prod permet de signaler des anomalies sur les équipements et de suivre l'avancement des demandes créées.
+### First sign-in
 
-### Tableau de bord
+On your first sign-in, your account does not yet have a password.
 
-A l'ouverture, le tableau de bord affiche :
-- vos demandes d'intervention en cours,
-- la liste des équipements disponibles,
-- des statistiques sur vos demandes.
+1. Enter your username and click **Sign In**.
+2. The application prompts you to set a password.
+3. Enter and confirm your new password, then submit.
+4. You are signed in and redirected to your dashboard.
 
-### Créer une demande d'intervention
+### Subsequent sign-ins
 
-1. Dans le menu, cliquer sur **Demandes d'intervention**.
-2. Cliquer sur **Nouvelle demande**.
-3. Renseigner les champs :
-   - **Nom** : titre court décrivant l'anomalie.
-   - **Équipement** : sélectionner l'équipement concerné.
-   - **Statut supposé** : indiquer l'état perçu de l'équipement (dégradé, à l'arrêt, hors service).
-   - **Commentaire** : décrire l'anomalie en détail.
-   - **Documents** (optionnel) : joindre une photo ou un fichier.
-4. Cliquer sur **Enregistrer**.
+1. Enter your username and password.
+2. Click **Sign In**.
 
-La demande est créée avec le statut **En attente**.
+### Change your password
 
-### Suivre ses demandes d'intervention
-
-1. Aller dans **Demandes d'intervention**.
-2. La liste affiche toutes vos demandes avec leur statut actuel.
-
-Les statuts possibles sont :
-
-| Statut | Signification |
-|--------|--------------|
-| En attente | La demande est soumise, en attente de traitement par le responsable |
-| Acceptée | Le responsable a pris en charge la demande |
-| Refusée | Le responsable a refusé la demande (motif visible dans le détail) |
-| Transformée | Un bon de travail a été créé à partir de cette demande |
-
-### Modifier une demande
-
-Une demande peut être modifiée uniquement si elle est encore **En attente** et si vous en êtes l'auteur.
-
-1. Ouvrir la demande concernée.
-2. Cliquer sur **Modifier**.
-3. Apporter les modifications et enregistrer.
-
-### Consulter les équipements
-
-1. Aller dans **Équipements**.
-2. Cliquer sur un équipement pour voir ses informations : localisation, modèle, statut actuel, documents associés.
+From the menu in the top-right corner, open your profile and click **Change Password**.
 
 ---
 
-## Technicien prod
+## Production Operator
 
-Le rôle Technicien prod permet de consulter et traiter les bons de travail assignés, et de déclarer des interventions.
+The **Production Operator** role lets you report equipment anomalies and track the progress of the requests you create.
 
-### Tableau de bord
+### Dashboard
 
-Le tableau de bord affiche :
-- les bons de travail qui vous sont assignés,
-- la liste des équipements,
-- des statistiques sur vos interventions.
+When you open the dashboard, it displays:
+- your ongoing intervention requests,
+- the list of available equipment,
+- statistics about your requests.
 
-### Consulter ses bons de travail
+### Create an intervention request
 
-1. Aller dans **Bons de travail**.
-2. La liste affiche tous les BT, avec un filtre possible par statut ou par équipement.
-3. Cliquer sur un BT pour voir son détail : équipement concerné, diagnostic, consommables requis, documents.
+1. In the menu, click **Intervention Requests**.
+2. Click **New intervention request**.
+3. Fill in the fields:
+   - **Name**: a short title describing the anomaly.
+   - **Equipment**: select the equipment concerned.
+   - **Assumed Status**: indicate the observed state of the equipment (degraded, stopped, out of service).
+   - **Comments**: describe the anomaly in detail.
+   - **Documents** (optional): attach a photo or file.
+4. Click **Save**.
 
-### Démarrer un bon de travail
+The request is created with the **Pending** status.
 
-Lorsqu'une intervention commence physiquement :
+### Track your intervention requests
 
-1. Ouvrir le bon de travail concerné.
-2. Cliquer sur **Démarrer**.
-3. Le statut passe à **En cours** et la date de début est enregistrée automatiquement.
+1. Go to **Intervention Requests**.
+2. The list shows all your requests with their current status.
 
-### Renseigner un bon de travail en cours
+The possible statuses are:
 
-Pendant l'intervention :
+| Status | Meaning |
+|--------|---------|
+| Pending | The request has been submitted and is awaiting review by the manager |
+| Accepted | The manager has taken charge of the request |
+| Rejected | The manager rejected the request (reason visible in the details) |
+| Converted | A work order has been created from this request |
 
-1. Ouvrir le BT en cours.
-2. Cliquer sur **Modifier**.
-3. Renseigner ou mettre à jour :
-   - **Diagnostic** : description technique du problème constaté.
-   - **Consommables utilisés** : sélectionner les pièces ou fournitures consommées et indiquer les quantités.
-   - **Documents** : joindre des photos ou comptes rendus.
-4. Enregistrer.
+### Edit a request
 
-### Clôturer un bon de travail
+A request can only be edited while it is still **Pending** and if you are its author.
 
-Lorsque l'intervention est terminée :
+1. Open the request.
+2. Click **Edit**.
+3. Make your changes and save.
 
-1. Ouvrir le bon de travail.
-2. Vérifier que le diagnostic et les consommables sont renseignés.
-3. Cliquer sur **Clôturer**.
-4. Le statut passe à **Terminé** et la date de fin est enregistrée. Le responsable est notifié pour validation.
+### View equipment
 
-> Si le responsable refuse la clôture, un commentaire de refus est visible dans le détail du BT. Corriger les informations demandées et soumettre à nouveau.
-
-### Consulter les équipements
-
-1. Aller dans **Équipements**.
-2. Consulter les informations d'un équipement : statut, compteurs de maintenance, plans de maintenance, historique des états, KPI.
-3. Il est possible de modifier les informations d'un équipement et d'y attacher des documents.
-
-### Consulter les compteurs de maintenance
-
-1. Depuis le détail d'un équipement, accéder à l'onglet **Compteurs**.
-2. Les compteurs affichent la valeur courante et la prochaine échéance de maintenance.
-3. Il est possible de mettre à jour la valeur d'un compteur après une intervention.
-
-### Déclarer une demande d'intervention
-
-Un technicien peut également créer une DI s'il constate une anomalie pendant sa tournée, selon la même procédure que l'opérateur.
+1. Go to **Equipment**.
+2. Click on a piece of equipment to view its information: location, model, current status and associated documents.
 
 ---
 
-## Technicien maintenance
+## Production Technician
 
-Le rôle Technicien maintenance dispose des mêmes actions que le [Technicien prod](#technicien-prod) (consultation et traitement des bons de travail assignés, déclaration d'interventions, consultation des équipements et des compteurs), avec deux capacités supplémentaires :
+The **Production Technician** role lets you view and process work orders assigned to you, and report interventions.
 
-### Accéder au calendrier des maintenances
+### Dashboard
 
-1. Aller dans **Calendrier**.
-2. Le calendrier affiche les interventions planifiées (BT avec date prévue) et les prochaines échéances de maintenance préventive.
+The dashboard displays:
+- the work orders assigned to you,
+- the equipment list,
+- statistics about your interventions.
 
-### Créer et modifier des plans de maintenance préventive
+### View your work orders
 
-1. Aller dans **Équipements** et ouvrir un équipement.
-2. Accéder à l'onglet **Plans de maintenance**.
-3. Créer un plan en renseignant le nom, le type, les habilitations requises, les consommables nécessaires et les documents associés.
-4. Ajouter des compteurs de déclenchement (compteur numérique ou calendaire) avec leur seuil et leur périodicité.
+1. Go to **Work Orders**.
+2. The list shows all work orders, with filters by status or equipment.
+3. Click a work order to view its details: equipment concerned, diagnosis, required consumables and documents.
 
----
+### Start a work order
 
-## Magasinier
+When an intervention physically begins:
 
-Le rôle Magasinier permet de gérer les stocks de consommables, les magasins, et de valider les demandes de consommables sur les bons de travail.
+1. Open the work order.
+2. Click **Start**.
+3. The status changes to **In Progress** and the start date is recorded automatically.
 
-### Tableau de bord
+### Complete a work order in progress
 
-Le tableau de bord affiche un résumé des niveaux de stock par magasin.
+During the intervention:
 
-### Gérer les consommables
+1. Open the work order in progress.
+2. Click **Edit**.
+3. Fill in or update:
+   - **Diagnosis**: technical description of the problem observed.
+   - **Consumables used**: select the parts or supplies consumed and indicate the quantities.
+   - **Documents**: attach photos or reports.
+4. Save.
 
-#### Créer un consommable
+### Close a work order
 
-1. Aller dans **Stocks > Consommables**.
-2. Cliquer sur **Nouveau consommable**.
-3. Renseigner la désignation, le seuil de stock faible, et éventuellement une image.
-4. Enregistrer.
+When the intervention is finished:
 
-#### Modifier ou supprimer un consommable
+1. Open the work order.
+2. Verify that the diagnosis and consumables have been filled in.
+3. Click **Finish**.
+4. The status changes to **Completed** and the end date is recorded. The manager is notified for approval.
 
-1. Ouvrir le consommable concerné.
-2. Cliquer sur **Modifier** ou **Supprimer**.
+> If the manager rejects the closure, a rejection comment is visible in the work order details. Correct the requested information and submit it again.
 
-### Gérer les magasins
+### View equipment
 
-#### Créer un magasin
+1. Go to **Equipment**.
+2. View equipment information: status, maintenance counters, maintenance plans, status history and KPIs.
+3. You can edit equipment information and attach documents.
 
-1. Aller dans **Stocks > Magasins**.
-2. Cliquer sur **Nouveau magasin**.
-3. Renseigner le nom, indiquer s'il est mobile, et éventuellement l'adresse.
-4. Enregistrer.
+### View maintenance counters
 
-### Enregistrer un achat
+1. From the equipment details, open the **Counters** tab.
+2. Counters display the current value and the next maintenance due date.
+3. You can update a counter value after an intervention.
 
-Lorsqu'une livraison de consommables est reçue :
+### Report an intervention request
 
-1. Aller dans **Stocks > Consommables** et ouvrir le consommable concerné.
-2. Cliquer sur **Enregistrer un achat**.
-3. Renseigner :
-   - la date,
-   - la quantité achetée,
-   - le prix unitaire,
-   - le fournisseur et le fabricant.
-4. À l'étape suivante, distribuer la quantité achetée entre les différents magasins.
-5. Confirmer l'achat. Les stocks des magasins sont mis à jour automatiquement.
-
-### Transférer du stock entre magasins
-
-1. Depuis le détail d'un consommable, cliquer sur **Transférer du stock**.
-2. Sélectionner le magasin source, le magasin destination et la quantité.
-3. Confirmer.
-
-### Valider une demande de consommable sur un BT
-
-Lorsqu'un technicien a déclaré des consommables sur un bon de travail, le magasinier doit confirmer la remise physique des pièces :
-
-1. Aller dans **Bons de travail**.
-2. Ouvrir le BT concerné et accéder à l'onglet **Consommables**.
-3. Pour chaque consommable à remettre, cliquer sur **Valider la remise**.
-4. Le stock du magasin concerné est décrémenté automatiquement.
-
-### Surveiller les alertes de stock
-
-Les consommables dont le stock est inférieur au seuil défini apparaissent en alerte dans la liste des consommables. Enregistrer un achat pour réapprovisionner.
+A technician can also create an intervention request if they notice an anomaly during their rounds, following the same procedure as an operator.
 
 ---
 
-## Responsable GMAO
+## Maintenance Technician
 
-Le rôle Responsable GMAO dispose de l'ensemble des droits sur l'application : traitement des demandes, gestion des interventions, des équipements, des utilisateurs et des données de référence.
+The **Maintenance Technician** role has the same actions as [Production Technician](#production-technician) (viewing and processing assigned work orders, reporting interventions, viewing equipment and counters), with two additional capabilities:
 
-### Tableau de bord
+### Access the maintenance calendar
 
-Le tableau de bord affiche une vue globale :
-- toutes les demandes d'intervention en cours,
-- tous les bons de travail et leur statut,
-- les équipements et les alertes de stock,
-- des statistiques complètes de maintenance.
+1. Go to **Calendar**.
+2. The calendar displays scheduled interventions (work orders with a due date) and upcoming preventive maintenance due dates.
 
-### Traiter une demande d'intervention
+### Create and edit preventive maintenance plans
 
-1. Aller dans **Demandes d'intervention**.
-2. Ouvrir une demande **En attente**.
-3. Examiner la description et les documents joints.
-4. Choisir l'action :
-   - **Accepter** : la demande est prise en charge.
-   - **Refuser** : saisir un motif de refus.
-   - **Transformer en bon de travail** : crée directement un BT à partir de la demande (renseigner le diagnostic initial et mettre à jour le statut de l'équipement si nécessaire).
+1. Go to **Equipment** and open a piece of equipment.
+2. Open the **Maintenance Plans** tab.
+3. Create a plan by entering its name, type, required certifications, required consumables and associated documents.
+4. Add trigger counters (numeric or calendar-based) with their threshold and periodicity.
 
-### Créer et gérer les bons de travail
+---
 
-#### Créer un bon de travail manuellement
+## Warehouse Storekeeper
 
-1. Aller dans **Bons de travail**.
-2. Cliquer sur **Nouveau bon de travail**.
-3. Renseigner le nom, le type (correctif ou préventif), la date prévue, la durée prévisionnelle, le diagnostic initial et la demande d'intervention associée.
-4. Enregistrer.
+The **Warehouse Storekeeper** role lets you manage consumable inventory and warehouses, and approve consumable requests on work orders.
 
-#### Assigner des techniciens
+### Dashboard
 
-1. Ouvrir le bon de travail.
-2. Dans la section **Techniciens assignés**, sélectionner un ou plusieurs techniciens.
-3. Enregistrer. Les techniciens concernés voient le BT apparaître dans leur liste.
+The dashboard displays a summary of stock levels by warehouse.
 
-#### Valider ou refuser la clôture d'un BT
+### Manage consumables
 
-Lorsqu'un technicien soumet un BT pour clôture (statut **Terminé**) :
+#### Create a consumable
 
-1. Ouvrir le BT.
-2. Vérifier le diagnostic, les consommables et les documents.
-3. Choisir :
-   - **Accepter la clôture** : le BT passe au statut **Clôturé**.
-   - **Refuser la clôture** : saisir un commentaire indiquant ce qui doit être complété. Le BT repasse **En cours**.
+1. Go to **Inventory > Consumables**.
+2. Click **New consumable**.
+3. Enter the description, the low-stock alert threshold, and optionally an image.
+4. Save.
 
-### Gérer les équipements
+#### Edit or delete a consumable
 
-#### Créer un équipement
+1. Open the consumable.
+2. Click **Edit** or **Delete**.
 
-1. Aller dans **Équipements**.
-2. Cliquer sur **Nouvel équipement**.
-3. Renseigner : désignation, numéro de série, référence, lieu, modèle, fabricant, fournisseur, date de mise en service, prix d'achat.
-4. Enregistrer.
+### Manage warehouses
 
-#### Archiver un équipement
+#### Create a warehouse
 
-L'archivage d'un équipement clôture automatiquement toutes ses DI et BT en cours.
+1. Go to **Inventory > Warehouses**.
+2. Click **New warehouse**.
+3. Enter its name, indicate whether it is mobile, and optionally its address.
+4. Save.
 
-1. Ouvrir l'équipement.
-2. Cliquer sur **Archiver**.
+### Record a purchase
 
-#### Consulter les indicateurs de performance (KPI)
+When a delivery of consumables is received:
 
-Depuis le détail d'un équipement, l'onglet **KPI** affiche :
-- le nombre de pannes,
-- le MTBF (temps moyen entre pannes),
-- le MTTR (temps moyen de réparation).
+1. Go to **Inventory > Consumables** and open the consumable.
+2. Click **Record a purchase**.
+3. Enter:
+   - the date,
+   - the quantity purchased,
+   - the unit price,
+   - the supplier and the manufacturer.
+4. In the next step, distribute the purchased quantity among the warehouses.
+5. Confirm the purchase. Warehouse stock levels are updated automatically.
 
-#### Consulter l'historique des états
+### Transfer stock between warehouses
 
-Depuis le détail d'un équipement, l'onglet **Historique des états** affiche un diagramme de Gantt représentant les périodes de fonctionnement, de dégradation, d'arrêt et hors service.
+1. From the consumable details, click **Transfer stock**.
+2. Select the source warehouse, the destination warehouse and the quantity.
+3. Confirm.
 
-### Gérer les plans de maintenance préventive
+### Approve a consumable request on a work order
 
-1. Aller dans **Équipements** et ouvrir un équipement.
-2. Accéder à l'onglet **Plans de maintenance**.
-3. Créer un plan en renseignant le nom, le type, les habilitations requises, les consommables nécessaires et les documents associés.
-4. Ajouter des compteurs de déclenchement (compteur numérique ou calendaire) avec leur seuil et leur périodicité.
+When a technician has requested consumables on a work order, the storekeeper must confirm the physical handover of the parts:
 
-### Consulter le calendrier des maintenances
+1. Go to **Work Orders**.
+2. Open the work order and go to the **Consumables** tab.
+3. For each consumable to hand over, click **Validate**.
+4. The stock in the corresponding warehouse is decremented automatically.
 
-1. Aller dans **Calendrier**.
-2. Le calendrier affiche toutes les interventions planifiées (BT avec date prévue) et les prochaines échéances de maintenance préventive.
-3. Il est possible de filtrer par période ou par technicien.
+### Monitor stock alerts
 
-### Gérer les utilisateurs
+Consumables whose stock is below the defined threshold appear as alerts in the consumables list. Record a purchase to restock.
 
-#### Créer un utilisateur
+---
 
-1. Aller dans **Utilisateurs**.
-2. Cliquer sur **Nouvel utilisateur**.
-3. Renseigner le nom, le prénom, l'email, le nom d'utilisateur et le rôle.
-4. Enregistrer. L'utilisateur définira son mot de passe à sa première connexion.
+## SRMS-MATE Manager
 
-#### Modifier les permissions d'un utilisateur
+The **SRMS-MATE Manager** role has full rights in the application: processing requests, managing interventions, equipment, users and reference data.
 
-Les permissions peuvent être personnalisées utilisateur par utilisateur, indépendamment du rôle :
+### Dashboard
 
-1. Ouvrir le profil de l'utilisateur.
-2. Aller dans l'onglet **Permissions**.
-3. Cocher ou décocher les permissions souhaitées.
-4. Enregistrer. Ces permissions personnalisées prennent le dessus sur celles du rôle.
+The dashboard displays an overall view:
+- all ongoing intervention requests,
+- all work orders and their statuses,
+- equipment and stock alerts,
+- complete maintenance statistics.
 
-Pour revenir aux permissions du rôle, cliquer sur **Réinitialiser les permissions**.
+### Process an intervention request
 
-#### Désactiver un utilisateur
+1. Go to **Intervention Requests**.
+2. Open a **Pending** request.
+3. Review the description and attached documents.
+4. Choose an action:
+   - **Accept**: the request is taken charge of.
+   - **Reject**: enter a reason for rejection.
+   - **Convert to work order**: creates a work order directly from the request (enter the initial diagnosis and update the equipment status if needed).
 
-1. Ouvrir le profil de l'utilisateur.
-2. Cliquer sur **Désactiver le compte**. L'utilisateur ne peut plus se connecter mais ses données sont conservées.
+### Create and manage work orders
 
-### Gérer les données de référence
+#### Create a work order manually
 
-Dans le menu **Gestion des données**, il est possible de gérer :
-- les **lieux** (hiérarchie site / bâtiment / salle),
-- les **fabricants** et **fournisseurs**,
-- les **modèles d'équipement**,
-- les **types de documents**,
-- les **rôles** et leurs permissions.
+1. Go to **Work Orders**.
+2. Click **New work order**.
+3. Enter the name, type (corrective or preventive), due date, estimated duration, initial diagnosis and associated intervention request.
+4. Save.
 
-#### Créer un rôle
+#### Assign technicians
 
-1. Aller dans **Gestion des données > Rôles**.
-2. Cliquer sur **Nouveau rôle**.
-3. Nommer le rôle et sélectionner les permissions associées.
-4. Il est possible de **dupliquer** un rôle existant pour partir d'un modèle.
+1. Open the work order.
+2. In the **Assigned Technicians** section, select one or more technicians.
+3. Save. The selected technicians see the work order appear in their list.
 
-### Exporter les données
+#### Approve or reject a work order closure
 
-Depuis le menu **Exports**, il est possible d'exporter au format Excel :
-- les équipements, statuts, compteurs, seuils,
-- les demandes d'intervention et bons de travail,
-- les consommables, stocks, magasins, historiques d'achats,
-- les utilisateurs, fournisseurs, fabricants, lieux.
+When a technician submits a work order for closure (**Completed** status):
+
+1. Open the work order.
+2. Check the diagnosis, consumables and documents.
+3. Choose:
+   - **Accept closure**: the work order moves to **Closed**.
+   - **Reject closure**: enter a comment indicating what must be completed. The work order returns to **In Progress**.
+
+### Manage equipment
+
+#### Create a piece of equipment
+
+1. Go to **Equipment**.
+2. Click **New equipment**.
+3. Enter: description, serial number, reference, location, model, manufacturer, supplier, commissioning date and purchase price.
+4. Save.
+
+#### Archive a piece of equipment
+
+Archiving equipment automatically closes all its ongoing intervention requests and work orders.
+
+1. Open the equipment.
+2. Click **Archive**.
+
+#### View performance indicators (KPIs)
+
+From the equipment details, the **KPI** tab displays:
+- the number of failures,
+- MTBF (mean time between failures),
+- MTTR (mean time to repair).
+
+#### View status history
+
+From the equipment details, the **Status History** tab displays a Gantt chart representing operational, degraded, stopped and out-of-service periods.
+
+### Manage preventive maintenance plans
+
+1. Go to **Equipment** and open a piece of equipment.
+2. Open the **Maintenance Plans** tab.
+3. Create a plan by entering its name, type, required certifications, required consumables and associated documents.
+4. Add trigger counters (numeric or calendar-based) with their threshold and periodicity.
+
+### View the maintenance calendar
+
+1. Go to **Calendar**.
+2. The calendar displays all scheduled interventions (work orders with a due date) and upcoming preventive maintenance due dates.
+3. You can filter by period or by technician.
+
+### Manage users
+
+#### Create a user
+
+1. Go to **Users**.
+2. Click **New user**.
+3. Enter the last name, first name, email, username and role.
+4. Save. The user will set their password on their first sign-in.
+
+#### Edit a user's permissions
+
+Permissions can be customized user by user, independently of the role:
+
+1. Open the user's profile.
+2. Go to the **Permissions** tab.
+3. Check or uncheck the desired permissions.
+4. Save. These custom permissions override those of the role.
+
+To revert to the role's permissions, click **Reset Permissions**.
+
+#### Deactivate a user
+
+1. Open the user's profile.
+2. Click **Deactivate account**. The user can no longer sign in, but their data is preserved.
+
+### Manage reference data
+
+From the **Data Management** menu, you can manage:
+- **Locations** (site / building / room hierarchy),
+- **Manufacturers** and **Suppliers**,
+- **Equipment Models**,
+- **Document Types**,
+- **Roles** and their permissions.
+
+#### Create a role
+
+1. Go to **Data Management > Roles**.
+2. Click **New role**.
+3. Name the role and select the associated permissions.
+4. You can **duplicate** an existing role as a starting template.
+
+### Export data
+
+From the **Exports** menu, you can export to Excel:
+- equipment, statuses, counters and thresholds,
+- intervention requests and work orders,
+- consumables, stock, warehouses and purchase history,
+- users, suppliers, manufacturers and locations.

@@ -245,6 +245,6 @@ class SmartHospitalAudit(models.Model):
 
     class Meta:
         db_table = 'gimao_sh_audit'
-        verbose_name = 'SmartHospital audit event'
-        verbose_name_plural = 'SmartHospital audit events'
+        verbose_name = 'SRMS-MATE audit event'
+        verbose_name_plural = 'SRMS-MATE audit events'
         ordering = ['-created_at']

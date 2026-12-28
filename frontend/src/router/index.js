@@ -231,7 +231,7 @@ const routes = [
     path: '/DataManagement',
     name: 'DataManagement',
     component: () => import('@/views/DataManagement/DataManagement.vue'),
-    // meta: { title: 'Gestion des données', requiresPermissions: ['loc:viewList'] }
+    // meta: { title: 'Data Management', requiresPermissions: ['loc:viewList'] }
     meta: { title: 'Data Management', requiresPermissions: ['menu:dataManagement'] }
   },
 
@@ -556,7 +556,7 @@ router.beforeEach((to, from, next) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title ? `SmartHospital - ${to.meta.title}` : 'SmartHospital'
+  document.title = to.meta.title ? `SRMS-MATE - ${to.meta.title}` : 'SRMS-MATE'
 })
 
 export default router

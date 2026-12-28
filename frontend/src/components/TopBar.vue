@@ -4,8 +4,8 @@
     <v-app-bar app :color="isDarkTheme ? 'surface' : 'white'" elevation="0" class="sh-topbar">
       <v-app-bar-nav-icon class="d-flex d-md-none" @click="drawer = !drawer" />
       <div class="sh-topbar-brand d-flex d-md-none align-center gap-2">
-        <img :src="logo" alt="SmartHospital" width="28" height="28" />
-        <span class="font-weight-bold">SmartHospital</span>
+        <img :src="logo" alt="SRMS-MATE" width="28" height="28" />
+        <span class="font-weight-bold">SRMS-MATE</span>
       </div>
 
       <v-spacer />
@@ -88,10 +88,10 @@
     <!-- Mobile navigation drawer -->
     <v-navigation-drawer v-model="drawer" temporary app width="280" class="sh-mobile-drawer">
       <div class="sh-mobile-brand">
-        <img :src="logo" alt="SmartHospital" width="36" height="36" />
+        <img :src="logo" alt="SRMS-MATE" width="36" height="36" />
         <div>
-          <div class="font-weight-bold">SmartHospital</div>
-          <div class="text-caption text-medium-emphasis">Biomedical Platform</div>
+          <div class="font-weight-bold">SRMS-MATE</div>
+          <div class="text-caption text-medium-emphasis">Biomedical Equipment Management</div>
         </div>
       </div>
       <v-divider />
@@ -156,6 +156,7 @@ import vuetify from '@/plugins/vuetify'
 import { toggleTheme } from '@/utils/theme'
 import { BASE_URL, MEDIA_BASE_URL } from '@/utils/constants'
 import { flatNavigation } from '@/utils/navigation'
+import { displayRoleName } from '@/utils/roles'
 import { useApi } from '@/composables/useApi'
 
 export default {
@@ -167,7 +168,7 @@ export default {
   data() {
     return {
       drawer: false,
-      logo: require('@/assets/images/SmartHospitalLogo.svg'),
+      logo: require('@/assets/images/SRMS-MATELogo.svg'),
       searchOpen: false,
       searchQuery: '',
       searching: false,
@@ -196,7 +197,7 @@ export default {
       return {
         id: u.id,
         name: `${u.prenom || ''} ${u.nomFamille || ''}`.trim() || 'User',
-        role: u.role?.nomRole || 'User',
+        role: displayRoleName(u.role?.nomRole) || 'User',
         photoProfil: u.photoProfil || null,
       }
     },

@@ -7,13 +7,13 @@
       The application distinguishes two technician profiles: the <strong>Production Technician</strong>, who handles the work orders assigned to them, and the <strong>Maintenance Technician</strong>, who also has access to the maintenance calendar and to creating preventive maintenance plans.
     </div>
 
-    <!-- Sélecteur de sous-profil -->
+    <!-- Sub-profile selector -->
     <v-btn-toggle v-model="subRole" mandatory color="primary" class="mb-4" density="comfortable">
       <v-btn value="Technicien prod">Production Technician</v-btn>
       <v-btn value="Technicien maintenance">Maintenance Technician</v-btn>
     </v-btn-toggle>
 
-    <!-- Onglets -->
+    <!-- Tabs -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
       <v-tab value="connexion">Sign In</v-tab>
       <v-tab value="dashboard">Dashboard</v-tab>

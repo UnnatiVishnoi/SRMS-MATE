@@ -161,7 +161,7 @@ class Log(models.Model):
     """
     type = models.CharField(
         max_length=50,
-        help_text="Log type (e.g., création, modification, suppression)"
+        help_text="Log type (e.g., creation, modification, deletion)"
     )
     nomTable = models.CharField(
         max_length=50,
@@ -248,7 +248,7 @@ class Permission(models.Model):
 
     nomPermission = models.CharField(
         max_length=100,
-        help_text="Permission name (e.g., ajouter_utilisateur, supprimer_equipement)",
+        help_text="Permission name (e.g., add_user, delete_equipment)",
         unique=True
     )
 

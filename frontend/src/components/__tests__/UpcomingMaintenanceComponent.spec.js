@@ -55,9 +55,9 @@ describe('UpcomingMaintenanceComponent.vue', () => {
     expect(text).toContain('Pompe A');
     expect(text).toContain('Compresseur B');
     expect(text).toContain('Moteur C');
-    expect(text).toContain('En retard');
-    expect(text).toContain('Bientôt due');
-    expect(text).toContain('Planifiée');
+    expect(text).toContain('Overdue');
+    expect(text).toContain('Due soon');
+    expect(text).toContain('Scheduled');
     expect(mockGet).toHaveBeenCalledWith('maintenance/');
   });
 
@@ -74,10 +74,10 @@ describe('UpcomingMaintenanceComponent.vue', () => {
 
     const text = wrapper.text();
     expect(text).toContain('Équipement anticipé');
-    expect(text).toContain('Déclenchement :');
-    expect(text).toContain('(10 j avant)');
-    expect(text).toContain("Aujourd'hui");
-    expect(text).toContain('Bientôt due');
+    expect(text).toContain('Trigger:');
+    expect(text).toContain('(10 days before)');
+    expect(text).toContain('Today');
+    expect(text).toContain('Due soon');
   });
 
   it('affiche un état vide quand aucune maintenance n’est renvoyée', async () => {
@@ -88,6 +88,6 @@ describe('UpcomingMaintenanceComponent.vue', () => {
     });
     await flushPromises();
 
-    expect(wrapper.text()).toContain('Aucune maintenance préventive planifiée.');
+    expect(wrapper.text()).toContain('No preventive maintenance scheduled.');
   });
 });

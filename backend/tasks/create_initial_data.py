@@ -13,45 +13,45 @@ def create_initial_data():
             role.save()
 
     # Création des types de plans de maintenance par défaut
-    types_plan_maintenance = ['Préventive systématique', 'Préventive conditionnelle', 'Corrective']
+    types_plan_maintenance = ['Systematic preventive', 'Condition-based preventive', 'Corrective']
     for type_name in types_plan_maintenance:
         TypePlanMaintenance.objects.get_or_create(libelle=type_name)
 
     # Création des types de documents par défaut
     types_document = [
-        "Manuel d'utilisation",
-        "Manuel de maintenance",
-        "Notice technique",
-        "Schéma technique",
-        "Contrat de maintenance",
-        "Garantie",
-        "Procédure de maintenance",
-        "Consigne de sécurité",
-        "Rapport d'intervention",
-        "Rapport de contrôle",
-        "Certificat de conformité",
-        "Devis / Facture"
+        "User manual",
+        "Maintenance manual",
+        "Technical datasheet",
+        "Technical diagram",
+        "Maintenance contract",
+        "Warranty",
+        "Maintenance procedure",
+        "Safety instruction",
+        "Intervention report",
+        "Inspection report",
+        "Certificate of conformity",
+        "Quote / Invoice"
     ]
     for doc_type in types_document:
         TypeDocument.objects.get_or_create(nomTypeDocument=doc_type)
 
     # Création des modules
     modules_data = {
-        'di': "Demandes d'intervention",
-        'bt': 'Bons de travail',
-        'eq': 'Équipements',
-        'cp': 'Compteurs',
-        'mp': 'Maintenances préventives',
-        'stock': 'Stocks',
-        'cons': 'Consommables',
-        'mag': 'Magasins',
-        'user': 'Utilisateurs',
-        'role': 'Rôles',
-        'loc': 'Lieux',
-        'sup': 'Fournisseurs',
-        'man': 'Fabricants',
-        'eqmod': "Modèles d'équipement",
-    'sh': "SmartHospital Intelligence",
+        'di': 'Intervention Requests',
+        'bt': 'Work Orders',
+        'eq': 'Equipment',
+        'cp': 'Counters',
+        'mp': 'Preventive Maintenance',
+        'stock': 'Stock',
+        'cons': 'Consumables',
+        'mag': 'Warehouses',
+        'user': 'Users',
+        'role': 'Roles',
+        'loc': 'Locations',
+        'sup': 'Suppliers',
+        'man': 'Manufacturers',
+        'eqmod': 'Equipment Models',
+        'sh': 'SRMS-MATE Intelligence',
         'export': 'Export',
         'menu': 'Menu',
         'dash': 'Dashboard',

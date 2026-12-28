@@ -1,14 +1,14 @@
 #!/bin/bash
 # ============================================================
-# SCRIPT ÉTUDIANT — Installation GIMAO sans compte Docker
+# STUDENT SCRIPT — Install SRMS-MATE without a Docker account
 #
-# Pré-requis :
-#   - Docker Desktop lancé
-#   - Git installé
-#   - Le dossier images/ présent à la racine du projet
-#     (fourni par le professeur sur clé USB ou réseau)
+# Prerequisites:
+#   - Docker Desktop running
+#   - Git installed
+#   - The images/ folder present in the project root
+#     (provided by the instructor on USB drive or network)
 #
-# Usage (Git Bash) :
+# Usage (Git Bash):
 #   bash scripts/install.sh
 # ============================================================
 
@@ -22,39 +22,39 @@ cd "$ROOT_DIR"
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║        INSTALLATION GIMAO — TP           ║"
+echo "║         SRMS-MATE INSTALLATION           ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 
-# ── Vérification Docker ───────────────────────────────────────
+# ── Docker check ──────────────────────────────────────────────
 if ! docker info > /dev/null 2>&1; then
-    echo "ERREUR : Docker Desktop n'est pas lancé."
-    echo "Lance Docker Desktop, attends que l'icône baleine soit stable,"
-    echo "puis relance ce script."
+    echo "ERROR: Docker Desktop is not running."
+    echo "Launch Docker Desktop, wait until the whale icon is stable,"
+    echo "then run this script again."
     exit 1
 fi
 
-# ── Vérification du dossier images/ ──────────────────────────
+# ── Check the images/ folder ──────────────────────────────────
 REQUIRED_IMAGES=("backend.tar" "nginx.tar" "mariadb.tar" "phpmyadmin.tar")
 for img in "${REQUIRED_IMAGES[@]}"; do
     if [ ! -f "$IMAGES_DIR/$img" ]; then
-        echo "ERREUR : fichier images/$img introuvable."
-        echo "Assure-toi d'avoir copié le dossier images/ fourni par le professeur."
+        echo "ERROR: file images/$img not found."
+        echo "Make sure you copied the images/ folder provided by the instructor."
         exit 1
     fi
 done
 
-# ── Chargement des images ─────────────────────────────────────
-echo "[1/5] Chargement des images Docker..."
+# ── Load images ───────────────────────────────────────────────
+echo "[1/5] Loading Docker images..."
 for img in "${REQUIRED_IMAGES[@]}"; do
-    echo "  Chargement de $img..."
+    echo "  Loading $img..."
     docker load -i "$IMAGES_DIR/$img"
 done
-echo "  ✔ Images chargées"
+echo "  ✔ Images loaded"
 
-# ── Création du fichier .env.prod ────────────────────────────
+# ── Create the .env.prod file ─────────────────────────────────
 echo ""
-echo "[2/5] Création du fichier de configuration..."
+echo "[2/5] Creating the configuration file..."
 cat > .env.prod << 'EOF'
 MYSQL_ROOT_PASSWORD=rootpass123
 MYSQL_DATABASE=gimao
@@ -66,34 +66,34 @@ DJANGO_SUPERUSER_PASSWORD=Admin1234!
 DJANGO_SUPERUSER_EMAIL=admin@gimao.fr
 EOF
 cp .env.prod .env
-echo "  ✔ .env.prod créé"
+echo "  ✔ .env.prod created"
 
-# ── Démarrage des conteneurs ──────────────────────────────────
+# ── Start containers ──────────────────────────────────────────
 echo ""
-echo "[3/5] Démarrage de l'application..."
+echo "[3/5] Starting the application..."
 docker compose -f docker-compose.prod.yml up -d
-echo "  ✔ Conteneurs démarrés"
+echo "  ✔ Containers started"
 
 # ── Migrations ────────────────────────────────────────────────
 echo ""
-echo "[4/5] Initialisation de la base de données..."
+echo "[4/5] Initializing the database..."
 docker compose -f docker-compose.prod.yml exec backend python manage.py migrate tasks --fake
 docker compose -f docker-compose.prod.yml exec backend python manage.py migrate
 docker compose -f docker-compose.prod.yml exec backend python manage.py init_data
-echo "  ✔ Base de données initialisée"
+echo "  ✔ Database initialized"
 
 # ── Seed ──────────────────────────────────────────────────────
 echo ""
-echo "[5/5] Chargement des données de démonstration..."
+echo "[5/5] Loading demonstration data..."
 docker compose -f docker-compose.prod.yml exec backend python manage.py seed_tp_data
-echo "  ✔ Données chargées"
+echo "  ✔ Data loaded"
 
-# ── Résumé ────────────────────────────────────────────────────
+# ── Summary ───────────────────────────────────────────────────
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║        INSTALLATION TERMINÉE !           ║"
+echo "║         INSTALLATION COMPLETE!           ║"
 echo "║                                          ║"
-echo "║  Ouvre ton navigateur sur :              ║"
+echo "║  Open your browser at:                   ║"
 echo "║  http://localhost                        ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""

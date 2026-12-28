@@ -64,7 +64,7 @@ def build_printable_label(equipment, token, qr_svg, target_url):
     short_token = html.escape(token[:8])
     safe_url = html.escape(target_url, quote=True)
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>QM Label — {designation}</title>
+<html lang="en"><head><meta charset="utf-8"><title>SRMS-MATE Label — {designation}</title>
 <style>
   @page {{ size: 80mm 50mm; margin: 0; }}
   body {{ font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 6mm; width: 80mm; box-sizing: border-box; }}
@@ -79,7 +79,7 @@ def build_printable_label(equipment, token, qr_svg, target_url):
 <div class="label">
   <div class="qr">{qr_svg}</div>
   <div class="meta">
-    <div class="brand">SMARTHOSPITAL · BIOMEDICAL EQUIPMENT</div>
+    <div class="brand">SRMS-MATE · BIOMEDICAL EQUIPMENT</div>
     <h1>{designation}</h1>
     <p><strong>Ref:</strong> {reference}</p>
     <p><strong>Dept/Location:</strong> {location}</p>

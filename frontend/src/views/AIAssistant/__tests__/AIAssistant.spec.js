@@ -47,8 +47,8 @@ describe('AIAssistant.vue', () => {
     });
     const text = wrapper.text();
     expect(text).toContain('Pompe A');
-    expect(text).toContain('Faits issus de la base de données autorisée');
-    expect(text).toContain('Conseils généraux (hors base de données)');
+    expect(text).toContain('Facts from the authorized database');
+    expect(text).toContain('General guidance (outside the database)');
     expect(text).toContain('Vérifier les joints');
   });
 
@@ -82,7 +82,7 @@ describe('AIAssistant.vue', () => {
     const chips = wrapper.findAll('.v-chip');
     await chips.find((c) => c.text() === 'Show overdue maintenance.').trigger('click');
 
-    expect(wrapper.text()).toContain("L'assistant analyse les données autorisées…");
+    expect(wrapper.text()).toContain('The assistant is analyzing the authorized data…');
 
     rejectPromise({
       response: { data: { error: "GEMINI_API_KEY n'est pas configurée sur le serveur." } },
@@ -99,11 +99,11 @@ describe('AIAssistant.vue', () => {
     await chips.find((c) => c.text() === 'Show overdue maintenance.').trigger('click');
     await flushPromises();
 
-    const clearBtn = wrapper.findAll('button').find((b) => b.text().includes('Effacer'));
+    const clearBtn = wrapper.findAll('button').find((b) => b.text().includes('Clear'));
     await clearBtn.trigger('click');
     await flushPromises();
 
-    expect(wrapper.text()).toContain("Posez une question sur l'état des équipements");
+    expect(wrapper.text()).toContain('Ask a question about equipment status and maintenance.');
     expect(wrapper.text()).not.toContain('Pompe A');
   });
 });

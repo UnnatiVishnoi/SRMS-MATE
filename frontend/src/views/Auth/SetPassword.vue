@@ -4,8 +4,8 @@
       <!-- Brand panel -->
       <aside class="sh-auth-brand">
         <div class="sh-auth-brand-top">
-          <img :src="logo" alt="SmartHospital" class="sh-auth-logo" />
-          <div class="sh-auth-brand-name">SmartHospital</div>
+          <img :src="logo" alt="SRMS-MATE" class="sh-auth-logo" />
+          <div class="sh-auth-brand-name">SRMS-MATE</div>
           <div class="sh-auth-brand-tag">BIOMEDICAL PLATFORM</div>
         </div>
 
@@ -25,9 +25,9 @@
       <!-- Form panel -->
       <div class="sh-auth-card">
         <div class="sh-auth-mobile-brand">
-          <img :src="logo" alt="SmartHospital" class="sh-auth-logo-sm" />
+          <img :src="logo" alt="SRMS-MATE" class="sh-auth-logo-sm" />
           <div>
-            <div class="sh-auth-mobile-name">SmartHospital</div>
+            <div class="sh-auth-mobile-name">SRMS-MATE</div>
             <div class="sh-auth-mobile-tag">BIOMEDICAL PLATFORM</div>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default {
   
   data() {
     return {
-      logo: require('@/assets/images/SmartHospitalLogo.svg'),
+      logo: require('@/assets/images/SRMS-MATELogo.svg'),
       username: this.$route.query.username || '',
       nouveau_motDePasse: '',
       confirmation: '',

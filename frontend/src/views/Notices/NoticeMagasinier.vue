@@ -5,7 +5,7 @@
       As a storekeeper, you manage the company's spare parts and consumables inventory.
     </div>
 
-    <!-- Onglets -->
+    <!-- Tabs -->
     <v-tabs v-model="tab" class="mb-4" show-arrows="always">
       <v-tab value="connexion">Sign In</v-tab>
       <v-tab value="dashboard">Dashboard</v-tab>

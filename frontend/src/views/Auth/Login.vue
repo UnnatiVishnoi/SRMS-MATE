@@ -4,8 +4,8 @@
       <!-- Brand panel -->
       <aside class="sh-auth-brand">
         <div class="sh-auth-brand-top">
-          <img :src="logo" alt="SmartHospital" class="sh-auth-logo" />
-          <div class="sh-auth-brand-name">SmartHospital</div>
+          <img :src="logo" alt="SRMS-MATE" class="sh-auth-logo" />
+          <div class="sh-auth-brand-name">SRMS-MATE</div>
           <div class="sh-auth-brand-tag">BIOMEDICAL PLATFORM</div>
         </div>
 
@@ -25,16 +25,16 @@
       <!-- Form panel -->
       <div class="sh-auth-card">
         <div class="sh-auth-mobile-brand">
-          <img :src="logo" alt="SmartHospital" class="sh-auth-logo-sm" />
+          <img :src="logo" alt="SRMS-MATE" class="sh-auth-logo-sm" />
           <div>
-            <div class="sh-auth-mobile-name">SmartHospital</div>
+            <div class="sh-auth-mobile-name">SRMS-MATE</div>
             <div class="sh-auth-mobile-tag">BIOMEDICAL PLATFORM</div>
           </div>
         </div>
 
         <div class="sh-eyebrow">Account access</div>
         <h1 class="sh-title">Sign in</h1>
-        <p class="sh-subtitle mb-6">Enter your credentials to access the SmartHospital workspace.</p>
+        <p class="sh-subtitle mb-6">Enter your credentials to access the SRMS-MATE workspace.</p>
 
         <v-alert v-if="message" type="warning" variant="tonal" density="compact" class="mb-4">
           {{ message }}
@@ -101,7 +101,7 @@ import { useStore } from "vuex";
 import { useApi } from "@/composables/useApi";
 import { API_BASE_URL } from "@/utils/constants";
 
-const logo = require("@/assets/images/SmartHospitalLogo.svg");
+const logo = require("@/assets/images/SRMS-MATELogo.svg");
 
 const router = useRouter();
 const store = useStore();

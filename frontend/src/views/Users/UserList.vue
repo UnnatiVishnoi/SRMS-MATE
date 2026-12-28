@@ -48,7 +48,7 @@
       </template>
 
       <template #item.role="{ item }">
-        <span class="sh-badge sh-badge--info">{{ item.role || '-' }}</span>
+        <span class="sh-badge sh-badge--info">{{ displayRoleName(item.role) || '-' }}</span>
       </template>
 
       <template #item.actif="{ item }">
@@ -91,6 +91,7 @@ import FloatingCreateButton from '@/components/common/FloatingCreateButton.vue';
 import ServerPaginationControls from '@/components/common/ServerPaginationControls.vue';
 import { useApi } from '@/composables/useApi';
 import { usePaginatedList } from '@/composables/usePaginatedList';
+import { displayRoleName } from '@/utils/roles';
 import { API_BASE_URL } from '@/utils/constants';
 
 const title = 'Account Management';
@@ -161,7 +162,7 @@ const loadRoles = async () => {
       ? response
         .map((role) => ({
           id: role?.id ?? null,
-          label: role?.nomRole ?? '',
+          label: displayRoleName(role?.nomRole) ?? '',
         }))
         .filter((role) => role.label)
       : [];

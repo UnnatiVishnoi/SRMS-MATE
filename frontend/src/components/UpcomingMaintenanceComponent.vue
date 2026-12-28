@@ -2,12 +2,12 @@
   <v-card elevation="2" class="mb-4">
     <v-card-title class="text-h6 d-flex align-center flex-wrap" style="gap: 8px;">
       <v-icon class="mr-1">mdi-calendar-clock</v-icon>
-      <span>Maintenances à venir</span>
+      <span>Upcoming Maintenance</span>
       <v-chip v-if="overdueCount" size="small" color="error" variant="tonal">
-        {{ overdueCount }} en retard
+        {{ overdueCount }} overdue
       </v-chip>
       <v-chip v-if="dueSoonCount" size="small" color="warning" variant="tonal">
-        {{ dueSoonCount }} bientôt
+        {{ dueSoonCount }} due soon
       </v-chip>
     </v-card-title>
     <v-divider></v-divider>
@@ -18,11 +18,11 @@
       </v-row>
 
       <v-alert v-else-if="error" type="error" variant="tonal">
-        Impossible de charger les maintenances à venir.
+        Unable to load upcoming maintenance.
       </v-alert>
 
       <p v-else-if="!entries.length" class="text-caption text-grey text-center py-4">
-        Aucune maintenance préventive planifiée.
+        No preventive maintenance scheduled.
       </p>
 
       <v-list v-else density="compact" class="py-0" style="max-height: 420px; overflow-y: auto;">
@@ -42,7 +42,7 @@
                 <div class="font-weight-medium">{{ entry.datePrevue }}</div>
                 <div class="text-caption text-grey">{{ entry.relativeLabel }}</div>
                 <div v-if="entry.anticipationJours" class="text-caption text-grey">
-                  Déclenchement : {{ entry.dateDeclenchement }} ({{ entry.anticipationJours }} j avant)
+                  Trigger: {{ entry.dateDeclenchement }} ({{ entry.anticipationJours }} days before)
                 </div>
                 <v-chip size="x-small" :color="entry.status.color" variant="tonal" class="mt-1">
                   {{ entry.status.label }}
@@ -64,7 +64,7 @@ import { API_BASE_URL } from '@/utils/constants';
 import { formatCalendarDate } from '@/utils/helpers';
 
 const DUE_SOON_DAYS = 7;
-const ORDINAL_EPOCH = 719162; // 1970-01-01 en nombre de jours depuis 01/01/0001 (base 0)
+const ORDINAL_EPOCH = 719162; // 1970-01-01 as number of days since 0001-01-01 (zero-based)
 
 const api = useApi(API_BASE_URL);
 const router = useRouter();
@@ -73,7 +73,7 @@ const loading = ref(false);
 const error = ref(null);
 const items = ref([]);
 
-// Nombre de jours écoulés depuis 01/01/0001 jusqu'à aujourd'hui (UTC), base 0
+// Number of days elapsed from 0001-01-01 to today (UTC), zero-based
 const todayOrdinal = () => {
   const now = new Date();
   const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -82,18 +82,18 @@ const todayOrdinal = () => {
 
 const getStatus = (daysUntil) => {
   if (daysUntil < 0) {
-    return { key: 'overdue', label: 'En retard', color: 'error', icon: 'mdi-alert-circle' };
+    return { key: 'overdue', label: 'Overdue', color: 'error', icon: 'mdi-alert-circle' };
   }
   if (daysUntil <= DUE_SOON_DAYS) {
-    return { key: 'dueSoon', label: 'Bientôt due', color: 'warning', icon: 'mdi-clock-alert' };
+    return { key: 'dueSoon', label: 'Due soon', color: 'warning', icon: 'mdi-clock-alert' };
   }
-  return { key: 'upcoming', label: 'Planifiée', color: 'info', icon: 'mdi-calendar-check' };
+  return { key: 'upcoming', label: 'Scheduled', color: 'info', icon: 'mdi-calendar-check' };
 };
 
 const getRelativeLabel = (daysUntil) => {
-  if (daysUntil < 0) return `Retard de ${Math.abs(daysUntil)} j`;
-  if (daysUntil === 0) return "Aujourd'hui";
-  return `Dans ${daysUntil} j`;
+  if (daysUntil < 0) return `${Math.abs(daysUntil)} days overdue`;
+  if (daysUntil === 0) return 'Today';
+  return `In ${daysUntil} days`;
 };
 
 const entries = computed(() => {
@@ -112,8 +112,8 @@ const entries = computed(() => {
 
       return {
         id: item.id,
-        equipementNom: item.equipement?.nom || 'Équipement inconnu',
-        planNom: item.planMaintenance?.nom || 'Maintenance préventive',
+        equipementNom: item.equipement?.nom || 'Unknown equipment',
+        planNom: item.planMaintenance?.nom || 'Preventive maintenance',
         compteurId: item.compteur?.id ?? null,
         datePrevue: formatCalendarDate(prochaine),
         dateDeclenchement: formatCalendarDate(declenchement),

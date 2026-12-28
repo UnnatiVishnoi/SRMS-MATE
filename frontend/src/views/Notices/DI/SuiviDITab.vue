@@ -9,13 +9,13 @@
 
         <div class="text-body-2 mb-4 mt-2">
             <template v-if="role === 'Opérateur prod'">
-                The "Your DIs" list shows all the Intervention Requests you have created.
+                The "Your Intervention Requests" list shows all the Intervention Requests you have created.
                 It gathers all the failures you have reported in the past and lets you view them at any time.
                 This list also helps you track the progress of your requests so you can
                 complete or edit them if needed.
             </template>
             <template v-else>
-                The DI list shows all Intervention Requests.
+                The intervention request list shows all Intervention Requests.
                 It gathers all reported failures. You can view the details of each request and track their progress
                 in order to carry out any necessary repairs or diagnostics.
             </template>
@@ -28,20 +28,20 @@
 
             <br />
 
-             - <strong>Pending</strong>: the DI has not yet been processed by your GMAO Manager.
+             - <strong>Pending</strong>: the intervention request has not yet been processed by your SRMS-MATE Manager.
 
             <br />
 
-             - <strong>Accepted</strong>: the DI has been approved by your manager and is awaiting a diagnostic by a technician.
+             - <strong>Accepted</strong>: the intervention request has been approved by your manager and is awaiting a diagnostic by a technician.
 
             <br />
 
              - <strong>Converted</strong>: a technician has intervened and determined that a repair was necessary.
-            The DI was then converted into a Work Order so the intervention can be handled.
+            The request was then converted into a Work Order so the intervention can be handled.
 
             <br />
 
-             - <strong>Rejected</strong>: the DI was reviewed by your manager, who determined that the failure did not require
+             - <strong>Rejected</strong>: the intervention request was reviewed by your manager, who determined that the failure did not require
             an intervention.
         </div>
     </v-container>

@@ -3,9 +3,9 @@
     @mouseleave="isHovered = false">
     <!-- Brand -->
     <div class="sh-brand" @click="$router.push({ name: 'Dashboard' })">
-      <img :src="logo" alt="SmartHospital" class="sh-brand-logo" />
+      <img :src="logo" alt="SRMS-MATE" class="sh-brand-logo" />
       <div v-if="!isMini" class="sh-brand-copy">
-        <div class="sh-brand-name">SmartHospital</div>
+        <div class="sh-brand-name">SRMS-MATE</div>
         <div class="sh-brand-tag">BIOMEDICAL PLATFORM</div>
       </div>
     </div>
@@ -69,9 +69,9 @@
   <v-dialog v-model="showAuthorsDialog" max-width="620" scrollable>
     <v-card class="sh-authors-card">
       <div class="sh-authors-header">
-        <img :src="logo" alt="SmartHospital" class="sh-authors-logo" />
-        <div class="text-h6 font-weight-bold text-white mt-3">SmartHospital</div>
-        <div class="text-caption text-white-70">AI-Powered Biomedical Equipment Management</div>
+        <img :src="logo" alt="SRMS-MATE" class="sh-authors-logo" />
+        <div class="text-h6 font-weight-bold text-white mt-3">SRMS-MATE</div>
+        <div class="text-caption text-white-70">SRMS-MATE — Biomedical Equipment Management</div>
       </div>
       <v-card-text class="pa-6">
         <div class="text-overline text-medium-emphasis text-center">Original GIMAO contributors</div>
@@ -101,6 +101,7 @@
 import ConfirmationModal from '@/components/common/ConfirmationModal.vue'
 import { BASE_URL, MEDIA_BASE_URL } from '@/utils/constants'
 import { visibleNavigationSections } from '@/utils/navigation'
+import { displayRoleName } from '@/utils/roles'
 import api from '@/composables/http'
 
 export default {
@@ -108,7 +109,7 @@ export default {
   components: { ConfirmationModal },
   data() {
     return {
-      logo: require('@/assets/images/SmartHospitalLogo.svg'),
+      logo: require('@/assets/images/SRMS-MATELogo.svg'),
       isMini: false,
       isHovered: false,
       showLogoutConfirm: false,
@@ -138,7 +139,7 @@ export default {
       return {
         id: u.id,
         name: `${u.prenom || ''} ${u.nomFamille || ''}`.trim() || 'User',
-        role: u.role?.nomRole || 'User',
+        role: displayRoleName(u.role?.nomRole) || 'User',
         photoProfil: u.photoProfil || null,
       }
     },

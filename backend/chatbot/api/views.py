@@ -42,16 +42,16 @@ class BearerApiTokenAuthentication(BaseAuthentication):
 
         token = auth[7:].strip()
         if not token:
-            raise AuthenticationFailed('Token invalide')
+            raise AuthenticationFailed('Invalid token')
 
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         try:
             api_token = ApiToken.objects.get(token_hash=token_hash)
         except ApiToken.DoesNotExist as exc:
-            raise AuthenticationFailed('Token invalide') from exc
+            raise AuthenticationFailed('Invalid token') from exc
 
         if not api_token.is_valid():
-            raise AuthenticationFailed('Token expiré ou révoqué')
+            raise AuthenticationFailed('Token expired or revoked')
         return (api_token.user, None)
 
     def authenticate_header(self, request):
@@ -72,7 +72,7 @@ class ChatbotView(APIView):
         perms = set(get_user_permissions(user))
         if not perms.intersection(READ_PERMISSIONS):
             return Response(
-                {"error": "Permission refusée : aucun accès en lecture aux données de maintenance."},
+                {"error": "Permission denied: no read access to maintenance data."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 
@@ -80,8 +80,8 @@ class ChatbotView(APIView):
             return Response(
                 {
                     "error": (
-                        "GEMINI_API_KEY n'est pas configurée sur le serveur. "
-                        "Définissez la variable d'environnement GEMINI_API_KEY pour activer l'assistant IA."
+                        "GEMINI_API_KEY is not configured on the server. "
+                        "Set the GEMINI_API_KEY environment variable to enable the AI assistant."
                     ),
                     "code": "not_configured",
                 },

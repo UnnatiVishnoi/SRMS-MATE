@@ -1,9 +1,9 @@
 // ============================================
-// CONSTANTES GÉNÉRALES
+// GENERAL CONSTANTS
 // ============================================
 
-// VUE_APP_API_URL : URL complete de l'API en production (ex. https://xxx.onrender.com/api/)
-// En developpement local, VUE_APP_BACKEND_BASE_URL ou l'origine courante (/api/) est utilisee.
+// VUE_APP_API_URL: complete API URL in production (e.g. https://xxx.onrender.com/api/)
+// In local development, VUE_APP_BACKEND_BASE_URL or the current origin (/api/) is used.
 const apiUrlEnv = (process.env.VUE_APP_API_URL || '').trim().replace(/\/+$/, '');
 const backendBaseEnv = (process.env.VUE_APP_BACKEND_BASE_URL || '').trim().replace(/\/+$/, '');
 
@@ -13,7 +13,7 @@ export const MEDIA_BASE_URL = "/media/";
 export const DEFAULT_ITEMS_PER_PAGE = 10;
 
 // ============================================
-// STATUTS D'ÉQUIPEMENT
+// EQUIPMENT STATUSES
 // ============================================
 
 export const EQUIPMENT_STATUS = {
@@ -46,7 +46,7 @@ export const EQUIPMENT_TYPES = [
 ];
 
 // ============================================
-// NIVEAUX DE DÉFAILLANCE
+// FAILURE LEVELS
 // ============================================
 
 export const FAILURE_STATUS = {
@@ -64,7 +64,7 @@ export const FAILURE_STATUS_COLORS = {
 };
 
 // ============================================
-// STATUTS D'INTERVENTION (BT)
+// WORK ORDER STATUSES
 // ============================================
 export const INTERVENTION_STATUS = {
     EN_ATTENTE: "Pending",
@@ -74,7 +74,7 @@ export const INTERVENTION_STATUS = {
     CLOTURE: "Closed",
 };
 
-// Couleurs (tokens Vuetify) associées aux statuts de BT
+// Colors (Vuetify tokens) associated with work order statuses
 export const INTERVENTION_STATUS_COLORS = {
     EN_ATTENTE: "orange",
     EN_COURS: "primary",
@@ -89,7 +89,7 @@ export const INTERVENTION_TYPE = {
 };
 
 // ============================================
-// Unités pour les compteurs
+// Counter units
 // ============================================
 export const COUNTER_UNITS = [
   { value: 'heures', title: 'Hours' },
@@ -121,12 +121,12 @@ export const LOCATION_TYPE_OPTIONS = Object.entries(LOCATION_TYPE_LABELS).map(
 );
 
 // ============================================
-// HEADERS DE TABLEAUX
+// TABLE HEADERS
 // ============================================
 
 export const TABLE_HEADERS = {
     /********************************
-     *  DEMANDES D'INTERVENTION
+     *  INTERVENTION REQUESTS
      *******************************/
 
     FAILURES_SUPER_LIGHT: [
@@ -205,7 +205,7 @@ export const TABLE_HEADERS = {
     ],
 
     /********************************
-     *  BONS DE TRAVAIL
+     *  WORK ORDERS
      *******************************/
 
     INTERVENTIONS: [
@@ -324,7 +324,7 @@ export const TABLE_HEADERS = {
     ],
 
     /********************************
-     *  ÉQUIPEMENTS
+     *  EQUIPMENT
      *******************************/
 
     EQUIPMENTS: [
@@ -511,7 +511,7 @@ export const TABLE_HEADERS = {
     ],
 
     /********************************
-     * DONNEES SECONDAIRES
+     * SECONDARY DATA
      *******************************/
     SUPPLIERS: [
         {

@@ -77,7 +77,7 @@ SHEET_DEFINITIONS = [
     (
         "Equipment",
         [
-            "GMAO Code *",
+            "SRMS-MATE Code *",
             "Designation *",
             "Type",
             "Status *",
@@ -124,8 +124,8 @@ def _build_instructions_sheet(workbook):
         f"{', '.join(code for code, _ in Equipement.TYPE_CHOICES)}.",
         f"6. Possible values for the Status column (Equipment sheet): "
         f"{', '.join(code for code, _ in StatutEquipement.STATUTS_CHOICES)}.",
-        "7. The GMAO Code uniquely identifies each piece of equipment: re-importing a file with the same "
-        "GMAO codes will not create duplicates (existing rows are ignored).",
+        "7. The SRMS-MATE Code uniquely identifies each piece of equipment: re-importing a file with the same "
+        "SRMS-MATE codes will not create duplicates (existing rows are ignored).",
         "8. Dates must be in DD/MM/YYYY format.",
         "9. Each sheet contains an example row (EXAMPLE) showing the expected format: "
         "it is ignored automatically during the import, even if you forget to delete it.",
