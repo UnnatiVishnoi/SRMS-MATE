@@ -108,21 +108,30 @@ def remove_module_fk(apps, schema_editor):
 
 
 def create_user_indexes(apps, schema_editor):
-    """Cree les index utilisateur/role avec la syntaxe du moteur actif."""
+    """
+    Cree les index utilisateur/role avec la syntaxe du moteur actif.
+
+    Les colonnes `nomRole` et `nomFamille` sont en casse mixte dans les
+    migrations initiales : sur PostgreSQL, un identifiant non entre guillemets
+    est replie en minuscules (`nomrole`) et n'existe pas. `quote_name` produit
+    les guillemets adaptes au moteur (`"nomRole"`, `` `nomRole` ``, ...).
+    """
     connection = schema_editor.connection
+    q = connection.ops.quote_name
     statements = [
-        ("CREATE INDEX IF NOT EXISTS role_nom_idx ON gimao_role (nomRole)", "role_nom_idx"),
-        ("CREATE INDEX IF NOT EXISTS user_name_list_idx ON gimao_utilisateur (nomFamille, prenom, id)", "user_name_list_idx"),
-        ("CREATE INDEX IF NOT EXISTS user_role_list_idx ON gimao_utilisateur (role_id, nomFamille, prenom, id)", "user_role_list_idx"),
+        f"CREATE INDEX IF NOT EXISTS role_nom_idx ON {q('gimao_role')} ({q('nomRole')})",
+        f"CREATE INDEX IF NOT EXISTS user_name_list_idx ON {q('gimao_utilisateur')} ({q('nomFamille')}, {q('prenom')}, {q('id')})",
+        f"CREATE INDEX IF NOT EXISTS user_role_list_idx ON {q('gimao_utilisateur')} ({q('role_id')}, {q('nomFamille')}, {q('prenom')}, {q('id')})",
     ]
     with connection.cursor() as cursor:
-        for sql, _ in statements:
+        for sql in statements:
             cursor.execute(sql)
 
 
 def drop_user_indexes(apps, schema_editor):
     """Supprime les index avec la syntaxe du moteur actif."""
     connection = schema_editor.connection
+    q = connection.ops.quote_name
     index_tables = [
         ('role_nom_idx', 'gimao_role'),
         ('user_name_list_idx', 'gimao_utilisateur'),
@@ -131,9 +140,9 @@ def drop_user_indexes(apps, schema_editor):
     with connection.cursor() as cursor:
         for name, table in index_tables:
             if connection.vendor == 'mysql':
-                cursor.execute(f"DROP INDEX IF EXISTS {name} ON {table}")
+                cursor.execute(f"DROP INDEX IF EXISTS {q(name)} ON {q(table)}")
             else:
-                cursor.execute(f"DROP INDEX IF EXISTS {name}")
+                cursor.execute(f"DROP INDEX IF EXISTS {q(name)}")
 
 
 class Migration(migrations.Migration):
@@ -206,7 +215,7 @@ class Migration(migrations.Migration):
                     index=models.Index(fields=['role', 'nomFamille', 'prenom', 'id'], name='user_role_list_idx'),
                 ),
             ],
-            database_operations=[],  # déjà gérés par le RunSQL IF NOT EXISTS ci-dessus
+            database_operations=[],  # déjà gérés par create_user_indexes ci-dessus
         ),
 
         # ── FK permission.module — ajout conditionnel via RunPython ─────────────

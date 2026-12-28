@@ -9,6 +9,8 @@ services:
     plan: free
     dockerfilePath: ./backend/Dockerfile.render
     dockerContext: ./backend
+    # Dockerfile.render pins python:3.11-slim (Django 4.2 does not support Python 3.14).
+    # backend/runtime.txt pins Python 3.11.9 if the service is ever switched to native Python.
     healthCheckPath: /health/
     envVars:
       - key: DATABASE_URL
